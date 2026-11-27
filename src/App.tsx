@@ -17,7 +17,6 @@ import {
   Menu,
   Search,
   ShieldCheck,
-  ShoppingBag,
   Smartphone,
   Sparkles,
   Speaker,
