@@ -1,4 +1,5 @@
 
+import { Router } from "./utils/router";
 import { applySecurityHeaders } from "./middleware/security";
 import {
   applyCorsHeaders,
@@ -12,21 +13,11 @@ interface Env {
   FRONTEND_ORIGIN?: string;
 }
 
-function notFoundResponse(): Response {
-  return new Response(
-    JSON.stringify({
-      success: false,
-      message: "API endpoint not found",
-    }),
-    {
-      status: 404,
-      headers: {
-        "Content-Type": "application/json; charset=utf-8",
-        "Cache-Control": "no-store",
-      },
-    }
-  );
-}
+const router = new Router<Env>();
+
+router.get("/api/v1/health", ({ request, env }) => {
+  return healthRoute(request, env);
+});
 
 export default {
   async fetch(
@@ -39,13 +30,7 @@ export default {
       if (request.method === "OPTIONS") {
         response = handleCorsPreflight(request, env);
       } else {
-        const url = new URL(request.url);
-
-        if (url.pathname === "/api/v1/health") {
-          response = healthRoute(request, env);
-        } else {
-          response = notFoundResponse();
-        }
+        response = await router.handle(request, env);
       }
 
       response = applyCorsHeaders(request, response, env);
