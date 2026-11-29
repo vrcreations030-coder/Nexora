@@ -1,13 +1,15 @@
 
+import { applySecurityHeaders } from "./middleware/security";
 import {
-  applySecurityHeaders,
-} from "./middleware/security";
-
+  applyCorsHeaders,
+  handleCorsPreflight,
+} from "./middleware/cors";
 import { handleError } from "./utils/errors";
 import { healthRoute } from "./routes/health";
 
 interface Env {
   APP_ENV?: string;
+  FRONTEND_ORIGIN?: string;
 }
 
 function notFoundResponse(): Response {
@@ -32,18 +34,30 @@ export default {
     env: Env
   ): Promise<Response> {
     try {
-      const url = new URL(request.url);
       let response: Response;
 
-      if (url.pathname === "/api/v1/health") {
-        response = healthRoute(request, env);
+      if (request.method === "OPTIONS") {
+        response = handleCorsPreflight(request, env);
       } else {
-        response = notFoundResponse();
+        const url = new URL(request.url);
+
+        if (url.pathname === "/api/v1/health") {
+          response = healthRoute(request, env);
+        } else {
+          response = notFoundResponse();
+        }
       }
 
+      response = applyCorsHeaders(request, response, env);
       return applySecurityHeaders(response);
     } catch (error) {
-      return applySecurityHeaders(handleError(error));
+      const response = applyCorsHeaders(
+        request,
+        handleError(error),
+        env
+      );
+
+      return applySecurityHeaders(response);
     }
   },
 } satisfies ExportedHandler<Env>;
