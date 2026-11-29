@@ -1,16 +1,13 @@
 
+import { applySecurityHeaders, methodNotAllowed } from "./middleware/security";
+import { handleError } from "./utils/errors";
+
 interface Env {
   APP_ENV?: string;
 }
 
-interface ApiResponse {
-  success: boolean;
-  message: string;
-  data?: Record<string, unknown>;
-}
-
 function jsonResponse(
-  body: ApiResponse,
+  body: Record<string, unknown>,
   status = 200
 ): Response {
   return new Response(JSON.stringify(body), {
@@ -18,47 +15,43 @@ function jsonResponse(
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
-      "X-Content-Type-Options": "nosniff",
-      "Referrer-Policy": "strict-origin-when-cross-origin",
     },
   });
 }
 
 export default {
-  async fetch(
-    request: Request,
-    env: Env
-  ): Promise<Response> {
-    const url = new URL(request.url);
+  async fetch(request: Request, env: Env): Promise<Response> {
+    try {
+      const url = new URL(request.url);
+      let response: Response;
 
-    if (url.pathname === "/api/v1/health") {
-      if (request.method !== "GET") {
-        return jsonResponse(
+      if (url.pathname === "/api/v1/health") {
+        if (request.method !== "GET") {
+          response = methodNotAllowed();
+        } else {
+          response = jsonResponse({
+            success: true,
+            message: "NEXORA API is running",
+            data: {
+              service: "nexora-api",
+              environment: env.APP_ENV ?? "development",
+              version: "1.0.0",
+            },
+          });
+        }
+      } else {
+        response = jsonResponse(
           {
             success: false,
-            message: "Method not allowed",
+            message: "API endpoint not found",
           },
-          405
+          404
         );
       }
 
-      return jsonResponse({
-        success: true,
-        message: "NEXORA API is running",
-        data: {
-          service: "nexora-api",
-          environment: env.APP_ENV ?? "development",
-          version: "1.0.0",
-        },
-      });
+      return applySecurityHeaders(response);
+    } catch (error) {
+      return applySecurityHeaders(handleError(error));
     }
-
-    return jsonResponse(
-      {
-        success: false,
-        message: "API endpoint not found",
-      },
-      404
-    );
   },
 } satisfies ExportedHandler<Env>;
