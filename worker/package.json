@@ -12,6 +12,7 @@
     "build": "tsc --noEmit"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^4.20261129.0",
     "typescript": "^5.9.0",
     "wrangler": "^4.50.0"
   }
