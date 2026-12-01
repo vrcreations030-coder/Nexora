@@ -1,4 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { ApiClientError, getProducts } from "./lib/api";
+import type { Product } from "./types/catalogue";
 import {
   ArrowRight,
   BarChart3,
@@ -81,6 +83,47 @@ function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [catalogueProducts, setCatalogueProducts] = useState<Product[]>([]);
+  const [catalogueLoading, setCatalogueLoading] = useState(false);
+  const [catalogueError, setCatalogueError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const query = searchQuery.trim();
+
+    if (query.length < 2) {
+      setCatalogueProducts([]);
+      setCatalogueError(null);
+      setCatalogueLoading(false);
+      return;
+    }
+
+    let isActive = true;
+    const timer = window.setTimeout(async () => {
+      setCatalogueLoading(true);
+      setCatalogueError(null);
+
+      try {
+        const page = await getProducts({ query, limit: 6 });
+        if (isActive) setCatalogueProducts(page.items);
+      } catch (error) {
+        if (isActive) {
+          setCatalogueProducts([]);
+          setCatalogueError(
+            error instanceof ApiClientError && error.code === "API_NOT_CONFIGURED"
+              ? "Live product search will be available after the catalogue API is connected."
+              : "Verified products could not be loaded right now."
+          );
+        }
+      } finally {
+        if (isActive) setCatalogueLoading(false);
+      }
+    }, 300);
+
+    return () => {
+      isActive = false;
+      window.clearTimeout(timer);
+    };
+  }, [searchQuery]);
 
   const searchItems = useMemo(() => {
     const allItems = [
@@ -286,6 +329,34 @@ function App() {
               <span>SEARCH</span>
             </div>
 
+            {searchQuery.trim().length >= 2 && (
+              <div className="live-product-results" aria-live="polite">
+                <span className="search-results-label">VERIFIED PRODUCTS</span>
+                {catalogueLoading && <p className="product-search-status">Searching verified catalogue...</p>}
+                {!catalogueLoading && catalogueError && (
+                  <p className="product-search-status">{catalogueError}</p>
+                )}
+                {!catalogueLoading && !catalogueError && catalogueProducts.length === 0 && (
+                  <p className="product-search-status">No verified products matched this search.</p>
+                )}
+                {catalogueProducts.map((product) => (
+                  <a
+                    className="live-product-result"
+                    href={product.source_url}
+                    key={product.id}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>
+                      <strong>{product.name}</strong>
+                      <small>{product.brand} · {product.category}</small>
+                    </span>
+                    <span className="product-source-label">SOURCE ↗</span>
+                  </a>
+                ))}
+              </div>
+            )}
+
             <div className="search-results">
               <span className="search-results-label">
                 {searchQuery ? "MATCHING RESULTS" : "POPULAR DESTINATIONS"}
@@ -314,7 +385,7 @@ function App() {
             </div>
 
             <p className="search-disclaimer">
-              Product search will connect to the live product catalogue in a later development phase.
+              Product matches are shown only when the connected catalogue confirms verified and recently checked data.
             </p>
           </div>
         </div>
