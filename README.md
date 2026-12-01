@@ -54,7 +54,7 @@ Build a trusted technology platform where users can discover products, compare s
 
 ## Development Status
 
-The project is currently in its foundation and frontend development phase.
+The project is in active foundation and catalogue integration development. The current verified checkpoint, completed work and external setup requirements are tracked in [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md).
 
 Features and infrastructure will be introduced incrementally and tested before production release.
 

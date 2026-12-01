@@ -1,4 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { ApiClientError, getDeals, getProducts } from "./lib/api";
+import type { Deal, Product } from "./types/catalogue";
 import {
   ArrowRight,
   BarChart3,
@@ -52,6 +54,14 @@ const platformLinks = [
   { label: "Tech Insights", href: "#insights", icon: BookOpen }
 ];
 
+function formatRupees(pricePaise: number): string {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 2,
+  }).format(pricePaise / 100);
+}
+
 const dealHighlights = [
   {
     number: "01",
@@ -81,6 +91,75 @@ function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [catalogueProducts, setCatalogueProducts] = useState<Product[]>([]);
+  const [catalogueLoading, setCatalogueLoading] = useState(false);
+  const [catalogueError, setCatalogueError] = useState<string | null>(null);
+  const [verifiedDeals, setVerifiedDeals] = useState<Deal[]>([]);
+  const [dealsLoading, setDealsLoading] = useState(true);
+  const [dealsError, setDealsError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let isActive = true;
+
+    getDeals(4)
+      .then((page) => {
+        if (isActive) setVerifiedDeals(page.items);
+      })
+      .catch((error: unknown) => {
+        if (isActive) {
+          setDealsError(
+            error instanceof ApiClientError && error.code === "API_NOT_CONFIGURED"
+              ? "Verified deals will appear after the live catalogue API is connected."
+              : "Verified deals could not be loaded right now."
+          );
+        }
+      })
+      .finally(() => {
+        if (isActive) setDealsLoading(false);
+      });
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    const query = searchQuery.trim();
+
+    if (query.length < 2) {
+      setCatalogueProducts([]);
+      setCatalogueError(null);
+      setCatalogueLoading(false);
+      return;
+    }
+
+    let isActive = true;
+    const timer = window.setTimeout(async () => {
+      setCatalogueLoading(true);
+      setCatalogueError(null);
+
+      try {
+        const page = await getProducts({ query, limit: 6 });
+        if (isActive) setCatalogueProducts(page.items);
+      } catch (error) {
+        if (isActive) {
+          setCatalogueProducts([]);
+          setCatalogueError(
+            error instanceof ApiClientError && error.code === "API_NOT_CONFIGURED"
+              ? "Live product search will be available after the catalogue API is connected."
+              : "Verified products could not be loaded right now."
+          );
+        }
+      } finally {
+        if (isActive) setCatalogueLoading(false);
+      }
+    }, 300);
+
+    return () => {
+      isActive = false;
+      window.clearTimeout(timer);
+    };
+  }, [searchQuery]);
 
   const searchItems = useMemo(() => {
     const allItems = [
@@ -286,6 +365,34 @@ function App() {
               <span>SEARCH</span>
             </div>
 
+            {searchQuery.trim().length >= 2 && (
+              <div className="live-product-results" aria-live="polite">
+                <span className="search-results-label">VERIFIED PRODUCTS</span>
+                {catalogueLoading && <p className="product-search-status">Searching verified catalogue...</p>}
+                {!catalogueLoading && catalogueError && (
+                  <p className="product-search-status">{catalogueError}</p>
+                )}
+                {!catalogueLoading && !catalogueError && catalogueProducts.length === 0 && (
+                  <p className="product-search-status">No verified products matched this search.</p>
+                )}
+                {catalogueProducts.map((product) => (
+                  <a
+                    className="live-product-result"
+                    href={product.source_url}
+                    key={product.id}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>
+                      <strong>{product.name}</strong>
+                      <small>{product.brand} · {product.category}</small>
+                    </span>
+                    <span className="product-source-label">SOURCE ↗</span>
+                  </a>
+                ))}
+              </div>
+            )}
+
             <div className="search-results">
               <span className="search-results-label">
                 {searchQuery ? "MATCHING RESULTS" : "POPULAR DESTINATIONS"}
@@ -314,7 +421,7 @@ function App() {
             </div>
 
             <p className="search-disclaimer">
-              Product search will connect to the live product catalogue in a later development phase.
+              Product matches are shown only when the connected catalogue confirms verified and recently checked data.
             </p>
           </div>
         </div>
@@ -444,6 +551,43 @@ function App() {
             <p>Get intelligent guidance to make more confident buying decisions.</p>
             <span className="feature-link">Discover AI <ArrowRight size={15} /></span>
           </a>
+        </div>
+
+        <div className="verified-deals-panel">
+          <div className="verified-deals-heading">
+            <div>
+              <span className="section-kicker">LIVE CATALOGUE</span>
+              <h3>Verified deals</h3>
+            </div>
+            <span className="verified-badge"><ShieldCheck size={14} /> SOURCE CHECKED</span>
+          </div>
+
+          {dealsLoading && <p className="deals-status">Checking the verified deals catalogue...</p>}
+          {!dealsLoading && dealsError && <p className="deals-status">{dealsError}</p>}
+          {!dealsLoading && !dealsError && verifiedDeals.length === 0 && (
+            <p className="deals-status">No active verified deals are available right now. We will not display unverified offers.</p>
+          )}
+
+          {verifiedDeals.length > 0 && (
+            <div className="verified-deal-grid">
+              {verifiedDeals.map((deal) => (
+                <article className="verified-deal-card" key={deal.id}>
+                  <span className="deal-merchant">{deal.merchant_name}</span>
+                  <h4>{deal.product_name}</h4>
+                  <div className="deal-price-row">
+                    <strong>{formatRupees(deal.price_paise)}</strong>
+                    {deal.original_price_paise !== null && (
+                      <del>{formatRupees(deal.original_price_paise)}</del>
+                    )}
+                  </div>
+                  <small>Checked {new Date(deal.last_checked_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</small>
+                  <a href={deal.offer_url} target="_blank" rel="noopener noreferrer">
+                    View offer <ArrowRight size={14} />
+                  </a>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

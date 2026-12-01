@@ -1,4 +1,3 @@
-
 import { Router } from "./utils/router";
 import { applySecurityHeaders } from "./middleware/security";
 import {
@@ -7,16 +6,27 @@ import {
 } from "./middleware/cors";
 import { handleError } from "./utils/errors";
 import { healthRoute } from "./routes/health";
+import { productsRoute } from "./routes/products";
+import { dealsRoute } from "./routes/deals";
 
 interface Env {
   APP_ENV?: string;
   FRONTEND_ORIGIN?: string;
+  DB?: D1Database;
 }
 
 const router = new Router<Env>();
 
 router.get("/api/v1/health", ({ request, env }) => {
   return healthRoute(request, env);
+});
+
+router.get("/api/v1/products", ({ request, env }) => {
+  return productsRoute(request, env);
+});
+
+router.get("/api/v1/deals", ({ request, env }) => {
+  return dealsRoute(request, env);
 });
 
 export default {

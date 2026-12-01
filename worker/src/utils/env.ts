@@ -1,4 +1,3 @@
-
 export type AppEnvironment =
   | "development"
   | "staging"
@@ -36,7 +35,11 @@ export function getFrontendOrigin(
 
   try {
     const url = new URL(value);
-    const isLocalhost = url.hostname === "localhost";
+    const isLocalhost = [
+      "localhost",
+      "127.0.0.1",
+      "[::1]",
+    ].includes(url.hostname);
 
     if (
       url.protocol !== "https:" &&
@@ -48,7 +51,9 @@ export function getFrontendOrigin(
     if (
       url.pathname !== "/" ||
       url.search.length > 0 ||
-      url.hash.length > 0
+      url.hash.length > 0 ||
+      url.username ||
+      url.password
     ) {
       return null;
     }
