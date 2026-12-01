@@ -1,4 +1,3 @@
-
 name: NEXORA Backend Build Check
 
 on:
@@ -7,6 +6,7 @@ on:
       - main
     paths:
       - "worker/**"
+      - "database/**"
       - ".github/workflows/backend.yml"
 
   pull_request:
@@ -14,6 +14,7 @@ on:
       - main
     paths:
       - "worker/**"
+      - "database/**"
       - ".github/workflows/backend.yml"
 
 permissions:
@@ -21,7 +22,7 @@ permissions:
 
 jobs:
   backend-build:
-    name: Verify Backend TypeScript
+    name: Verify Backend and Database Schema
     runs-on: ubuntu-latest
 
     defaults:
@@ -39,6 +40,10 @@ jobs:
 
       - name: Install backend dependencies
         run: npm install
+
+      - name: Validate D1 migration SQL
+        run: |
+          python3 -c "import pathlib, sqlite3; db = sqlite3.connect(':memory:'); db.executescript(pathlib.Path('../database/migrations/0001_initial_schema.sql').read_text()); print('D1 migration SQL is valid')"
 
       - name: Run backend type check
         run: npm run typecheck
