@@ -25,6 +25,13 @@ Last updated: 2026-12-01
 - Added D1 setup and deployment instructions.
 - Configured the real D1 binding `DB` and migration directory in Wrangler.
 
+## Design refinement checkpoint
+
+- Completed a first editorial visual refinement of the existing homepage styles.
+- Reduced generic neon/glow treatments and heavy gradients; introduced a more restrained dark editorial palette, clearer hierarchy, calmer surfaces, and consistent component borders.
+- Refined desktop and mobile spacing, hover states, focus visibility preservation, and reduced-motion handling.
+- This is a first visual pass, not a full product UX completion. Functional comparison, real catalogue browsing, admin review tools, and real content remain outstanding.
+
 ## Latest verification
 
 Previous verified commit: `cc6a5c89fac6deb9bebc042ef10ac5b0e80aa647`
