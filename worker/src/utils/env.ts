@@ -36,10 +36,19 @@ export function getFrontendOrigin(
 
   try {
     const url = new URL(value);
+    const isLocalhost = url.hostname === "localhost";
 
     if (
       url.protocol !== "https:" &&
-      url.hostname !== "localhost"
+      !(url.protocol === "http:" && isLocalhost)
+    ) {
+      return null;
+    }
+
+    if (
+      url.pathname !== "/" ||
+      url.search.length > 0 ||
+      url.hash.length > 0
     ) {
       return null;
     }
