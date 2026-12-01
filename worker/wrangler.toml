@@ -1,8 +1,13 @@
-
 name = "nexora-api"
 main = "src/index.ts"
 compatibility_date = "2026-11-29"
 workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nexora-db"
+database_id = "82ae74ae-401f-403b-8a65-3f3e611a0a2d"
+migrations_dir = "../database/migrations"
 
 [observability]
 enabled = true

@@ -8,6 +8,8 @@ Last updated: 2026-12-01
 - Review: Draft pull request #1 targeting `main`
 - Original main branch: unchanged by this implementation
 - Safety backup: `backup/pre-rewrite-2026-12-01`
+- Cloudflare D1 database `nexora-db` created in the owner's account.
+- Real D1 binding ID configured in `worker/wrangler.toml`; no credentials or tokens are stored.
 
 ## Completed in the current development branch
 
@@ -21,25 +23,24 @@ Last updated: 2026-12-01
 - Hardened CORS origin validation and restricted current preflight methods to GET.
 - Added SQL migration validation to the backend CI workflow.
 - Added D1 setup and deployment instructions.
+- Configured the real D1 binding `DB` and migration directory in Wrangler.
 
 ## Latest verification
 
-Commit: `dd75044b6bb9acecdb8342cbb001d355f34a0ef3`
+Previous verified commit: `cc6a5c89fac6deb9bebc042ef10ac5b0e80aa647`
 
 - Frontend TypeScript + Vite build: PASS
 - Backend TypeScript check/build: PASS
 - D1 migration SQL validation: PASS
 
-A successful build is not a production deployment or a complete security certification.
+The new account-specific Wrangler binding change still requires CI verification. A successful build is not a production deployment or a complete security certification.
 
 ## External setup still required
 
-1. Create the D1 database in the owner's Cloudflare account.
-2. Add the real D1 database binding named `DB` to `worker/wrangler.toml`.
-3. Configure `migrations_dir = "../database/migrations"` in that binding.
-4. Apply the initial migration.
-5. Configure the exact frontend origin and deploy the Worker.
-6. Set the frontend's public `VITE_API_BASE_URL` and rebuild.
+1. Apply the initial D1 migration from the Worker project.
+2. Configure the exact frontend origin as a Worker variable.
+3. Deploy the Worker and verify health/products/deals endpoints.
+4. Set the frontend's public `VITE_API_BASE_URL` and rebuild.
 
 See `docs/deployment/README.md`.
 
@@ -56,7 +57,7 @@ See `docs/deployment/README.md`.
 
 ## Next development sequence
 
-1. Complete D1 provisioning and migration after Cloudflare account access is available.
+1. Apply and verify the D1 migration.
 2. Build a protected admin authentication and product/deal review workflow before any write endpoints.
 3. Add approved, evidence-backed catalogue ingestion sources.
 4. Connect real product/deal data to the frontend.
