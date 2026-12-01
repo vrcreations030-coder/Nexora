@@ -551,6 +551,8 @@ function App() {
             <p>Get intelligent guidance to make more confident buying decisions.</p>
             <span className="feature-link">Discover AI <ArrowRight size={15} /></span>
           </a>
+        </div>
+
         <div className="verified-deals-panel">
           <div className="verified-deals-heading">
             <div>
