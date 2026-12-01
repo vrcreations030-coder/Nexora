@@ -16,12 +16,14 @@ interface DealRecord {
   offer_url: string;
   source_url: string;
   verified_at: string;
-  last_checked_at: string | null;
+  last_checked_at: string;
   starts_at: string | null;
   ends_at: string | null;
 }
 
+const DEFAULT_LIMIT = 12;
 const MAX_LIMIT = 24;
+const DEAL_FRESHNESS_HOURS = 24;
 
 export async function dealsRoute(
   request: Request,
@@ -36,7 +38,7 @@ export async function dealsRoute(
   }
 
   const url = new URL(request.url);
-  const rawLimit = Number(url.searchParams.get("limit") ?? 12);
+  const rawLimit = Number(url.searchParams.get("limit") ?? DEFAULT_LIMIT);
 
   if (!Number.isInteger(rawLimit) || rawLimit < 1) {
     return errorResponse("INVALID_LIMIT", "Limit must be a positive integer.", 400);
@@ -55,14 +57,18 @@ export async function dealsRoute(
       WHERE d.status = 'published'
         AND d.verification_status = 'verified'
         AND d.verified_at IS NOT NULL
+        AND d.last_checked_at IS NOT NULL
+        AND datetime(d.last_checked_at) >= datetime('now', ?)
         AND p.status = 'published'
         AND p.verification_status = 'verified'
+        AND p.data_checked_at IS NOT NULL
+        AND datetime(p.data_checked_at) >= datetime('now', '-90 days')
         AND (d.starts_at IS NULL OR d.starts_at <= ?)
         AND (d.ends_at IS NULL OR d.ends_at >= ?)
-      ORDER BY d.verified_at DESC
+      ORDER BY d.last_checked_at DESC
       LIMIT ?`
   )
-    .bind(now, now, limit)
+    .bind(`-${DEAL_FRESHNESS_HOURS} hours`, now, now, limit)
     .all<DealRecord>();
 
   return successResponse(
@@ -71,6 +77,7 @@ export async function dealsRoute(
       count: result.results.length,
       limit,
       checked_at: now,
+      freshness_window_hours: DEAL_FRESHNESS_HOURS,
     },
     "Verified active deals retrieved"
   );

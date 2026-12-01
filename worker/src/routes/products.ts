@@ -15,12 +15,14 @@ interface ProductRecord {
   specifications_json: string;
   source_name: string;
   verified_at: string;
-  data_checked_at: string | null;
+  data_checked_at: string;
 }
 
 const MAX_QUERY_LENGTH = 80;
+const MAX_CATEGORY_LENGTH = 60;
 const DEFAULT_LIMIT = 12;
 const MAX_LIMIT = 24;
+const PRODUCT_FRESHNESS_DAYS = 90;
 
 export async function productsRoute(
   request: Request,
@@ -43,7 +45,7 @@ export async function productsRoute(
     return errorResponse("INVALID_QUERY", "Search query is too long.", 400);
   }
 
-  if (category.length > 60) {
+  if (category.length > MAX_CATEGORY_LENGTH) {
     return errorResponse("INVALID_CATEGORY", "Category is too long.", 400);
   }
 
@@ -56,8 +58,12 @@ export async function productsRoute(
     "status = 'published'",
     "verification_status = 'verified'",
     "verified_at IS NOT NULL",
+    "data_checked_at IS NOT NULL",
+    "datetime(data_checked_at) >= datetime('now', ?)",
   ];
-  const bindings: (string | number)[] = [];
+  const bindings: (string | number)[] = [
+    `-${PRODUCT_FRESHNESS_DAYS} days`,
+  ];
 
   if (query) {
     conditions.push(
@@ -89,6 +95,7 @@ export async function productsRoute(
       items: result.results,
       count: result.results.length,
       limit,
+      freshness_window_days: PRODUCT_FRESHNESS_DAYS,
     },
     "Verified products retrieved"
   );
