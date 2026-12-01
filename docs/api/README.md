@@ -30,7 +30,7 @@ Optional query parameters:
 - `category`: exact category match, case-insensitive (maximum 60 characters).
 - `limit`: positive integer; defaults to 12 and is capped at 24.
 
-Only published products with verified status, a verification timestamp, and a data check within the previous 90 days are returned.
+Only published products with verified status, a verification timestamp, HTTPS source URL, and a data check within the previous 90 days are returned. Product image URLs must be HTTPS when present.
 
 ## Verified deals
 
@@ -44,6 +44,7 @@ Only published and verified deals are returned when:
 - The related product is also published and verified.
 - The deal has a verification timestamp and was checked within the previous 24 hours.
 - The product data was checked within the previous 90 days.
+- The offer, source and product source URLs use HTTPS.
 - The deal is within its configured start/end time window.
 
 Prices are integer paise (for example, ₹1,299.00 is `129900`) and currency is INR.

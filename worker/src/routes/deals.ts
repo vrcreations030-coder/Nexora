@@ -59,10 +59,14 @@ export async function dealsRoute(
         AND d.verified_at IS NOT NULL
         AND d.last_checked_at IS NOT NULL
         AND datetime(d.last_checked_at) >= datetime('now', ?)
+        AND lower(d.offer_url) LIKE 'https://%'
+        AND lower(d.source_url) LIKE 'https://%'
         AND p.status = 'published'
         AND p.verification_status = 'verified'
         AND p.data_checked_at IS NOT NULL
         AND datetime(p.data_checked_at) >= datetime('now', '-90 days')
+        AND lower(p.source_url) LIKE 'https://%'
+        AND (p.image_url IS NULL OR lower(p.image_url) LIKE 'https://%')
         AND (d.starts_at IS NULL OR d.starts_at <= ?)
         AND (d.ends_at IS NULL OR d.ends_at >= ?)
       ORDER BY d.last_checked_at DESC

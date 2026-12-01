@@ -14,6 +14,7 @@ interface ProductRecord {
   image_url: string | null;
   specifications_json: string;
   source_name: string;
+  source_url: string;
   verified_at: string;
   data_checked_at: string;
 }
@@ -60,6 +61,8 @@ export async function productsRoute(
     "verified_at IS NOT NULL",
     "data_checked_at IS NOT NULL",
     "datetime(data_checked_at) >= datetime('now', ?)",
+    "lower(source_url) LIKE 'https://%'",
+    "(image_url IS NULL OR lower(image_url) LIKE 'https://%')",
   ];
   const bindings: (string | number)[] = [
     `-${PRODUCT_FRESHNESS_DAYS} days`,
@@ -81,7 +84,7 @@ export async function productsRoute(
 
   const result = await env.DB.prepare(
     `SELECT id, slug, name, brand, category, description, image_url,
-            specifications_json, source_name, verified_at, data_checked_at
+            specifications_json, source_name, source_url, verified_at, data_checked_at
        FROM products
       WHERE ${conditions.join(" AND ")}
       ORDER BY updated_at DESC
