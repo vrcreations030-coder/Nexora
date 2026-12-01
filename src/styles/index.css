@@ -1442,3 +1442,131 @@ input:focus-visible {
     font-size: 12px;
   }
 }
+
+
+/* VERIFIED DEALS CATALOGUE */
+
+.verified-deals-panel {
+  margin-top: 34px;
+  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(16, 22, 41, .88), rgba(12, 17, 32, .72));
+}
+
+.verified-deals-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.verified-deals-heading h3 {
+  margin: 7px 0 0;
+  color: #f3f6ff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+}
+
+.verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border: 1px solid rgba(66, 232, 255, .2);
+  border-radius: 999px;
+  color: var(--cyan);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.deals-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.verified-deal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.verified-deal-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: rgba(8, 11, 22, .48);
+}
+
+.deal-merchant {
+  color: var(--cyan);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.verified-deal-card h4 {
+  margin: 12px 0;
+  color: #f3f6ff;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.deal-price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.deal-price-row strong {
+  color: #fff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+}
+
+.deal-price-row del {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.verified-deal-card > small {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.verified-deal-card > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 16px;
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  .verified-deals-panel {
+    padding: 18px;
+  }
+
+  .verified-deals-heading {
+    align-items: flex-start;
+  }
+
+  .verified-deal-grid {
+    grid-template-columns: 1fr;
+  }
+}
