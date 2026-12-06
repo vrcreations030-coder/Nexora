@@ -331,3 +331,34 @@ body,.site{background:#f4f6ff;color:#18213d}.trendTicker{background:linear-gradi
  .footerBottom span:nth-child(2){display:none}
 }
 @media(max-width:360px){.footerTop{column-gap:12px}.footer-brand-lockup .brandWord{font-size:18px}.footerCol>a,.footerCol>span{font-size:8px}}
+
+
+/* NEXORA wordmark — bold calligraphic display lettering */
+@import url('https://fonts.googleapis.com/css2?family=Berkshire+Swash&display=swap');
+.brandWord{
+  font-family:'Berkshire Swash','URW Chancery L','Brush Script MT',cursive;
+  font-size:25px;
+  font-weight:700;
+  letter-spacing:.45px;
+  line-height:1.08;
+  text-shadow:0 1px 0 rgba(255,255,255,.12),0 3px 10px rgba(44,67,190,.12);
+}
+.brandWord small{
+  display:block;
+  margin-top:5px;
+  font-family:'DM Sans',sans-serif;
+  font-size:7px;
+  font-weight:800;
+  letter-spacing:1.25px;
+  line-height:1.4;
+}
+.footer-brand-lockup .brandWord{font-size:28px;letter-spacing:.5px}
+.footer-brand-lockup .brandWord small{font-size:7px;letter-spacing:1.2px}
+@media(max-width:700px){
+  .brandWord{font-size:22px}
+  .footer-brand-lockup .brandWord{font-size:25px}
+}
+@media(max-width:360px){
+  .brandWord{font-size:20px}
+  .footer-brand-lockup .brandWord{font-size:22px}
+}
