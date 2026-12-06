@@ -233,6 +233,7 @@ export default function HomePage() {
     if (budgetFilter === "under999") return price < 1000;
     if (budgetFilter === "under10000") return price < 10000;
     if (budgetFilter === "halfOff") return original !== null && original > price && ((original-price)/original)*100 >= 50;
+    if (budgetFilter === "seventyOff") return original !== null && original > price && ((original-price)/original)*100 >= 70;
     return true;
   };
   const visibleDeals = deals.filter(deal => matchesBudget(deal.current_price_inr, deal.original_price_inr));
@@ -299,7 +300,7 @@ export default function HomePage() {
       <div className="moodFilterHeading"><span>QUICK DISCOVERY</span><b>What are you in the mood for?</b></div>
       <div className="moodFilterRail">
         <button className={activeMood==="all"?"moodActive":""} onClick={()=>{setActiveMood("all");setBudgetFilter("all");}}>All picks</button>
-        <button className={activeMood==="loot"?"moodActive":""} onClick={()=>{setActiveMood("loot");setBudgetFilter("halfOff");}}>Loot Deals · 50%+ <ArrowUpRight size={12}/></button>
+        <button className={activeMood==="loot"?"moodActive":""} onClick={()=>{setActiveMood("loot");setBudgetFilter("seventyOff");}}>Loot Deals · 70%+ <ArrowUpRight size={12}/></button>
         <button className={activeMood==="under499"?"moodActive":""} onClick={()=>{setActiveMood("under499");setBudgetFilter("under499");}}>Under ₹499</button>
         <button className={activeMood==="under999"?"moodActive":""} onClick={()=>{setActiveMood("under999");setBudgetFilter("under999");}}>Under ₹999</button>
         <button className={activeMood==="under10000"?"moodActive":""} onClick={()=>{setActiveMood("under10000");setBudgetFilter("under10000");}}>Under ₹10,000</button>
