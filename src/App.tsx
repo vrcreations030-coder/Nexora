@@ -174,6 +174,29 @@ export default function HomePage() {
       document.getElementById("discover")?.scrollIntoView({ behavior: "smooth" });
     }
   };
+  const startVoiceSearch = () => {
+    type VoiceResult = { transcript: string };
+    type VoiceRecognition = {
+      lang: string;
+      interimResults: boolean;
+      onresult: ((event: { results: ArrayLike<ArrayLike<VoiceResult>> }) => void) | null;
+      onerror: (() => void) | null;
+      start: () => void;
+    };
+    type VoiceConstructor = new () => VoiceRecognition;
+    const voiceWindow = window as Window & { SpeechRecognition?: VoiceConstructor; webkitSpeechRecognition?: VoiceConstructor };
+    const Recognition = voiceWindow.SpeechRecognition ?? voiceWindow.webkitSpeechRecognition;
+    if (!Recognition) { setNotice("Voice search is not supported by this browser. Please type your search."); return; }
+    const recognition = new Recognition();
+    recognition.lang = "en-IN";
+    recognition.interimResults = false;
+    recognition.onresult = (event) => {
+      const spokenQuery = event.results[0]?.[0]?.transcript ?? "";
+      if (spokenQuery) { setQuery(spokenQuery); void submitSearch(spokenQuery); }
+    };
+    recognition.onerror = () => setNotice("Voice search could not start. Please type your search.");
+    recognition.start();
+  };
   const openRetailerCompare = async (product: {slug:string;name:string}) => {
     setSelectedOfferProduct(product);
     setRetailerOffers([]);
@@ -221,7 +244,7 @@ export default function HomePage() {
     <div className="trendTicker" aria-label="Popular shopping searches"><div className="tickerLead"><span className="tickerPulse"/> SHOPPING INSPIRATION</div><div className="tickerTrack"><div className="tickerItems">{["Winter jackets & hoodies","Budget smartphones","Trending sneakers","Winter skincare","Wireless earbuds","Laptop launch watch","Beauty & makeup","Winter jackets & hoodies","Budget smartphones","Trending sneakers","Winter skincare","Wireless earbuds","Laptop launch watch","Beauty & makeup"].map((item,i)=><button key={item+"-"+i} onClick={()=>submitSearch(item)}><b>{String(i+1).padStart(2,"0")}</b>{item}<ArrowUpRight size={11}/></button>)}</div></div><span className="tickerStatus">SEARCH IDEAS</span></div>
     <header className={"header" + (headerHidden ? " header-hidden" : "")} id="top">
       <a className={"brand"} href="/" aria-label="NEXORA home"><Brand3D size={44}/><span className={"brandWord"}>NEXORA<small>THE RED EDITION</small></span></a>
-      <form className="headerSearch" onSubmit={(e)=>{e.preventDefault();void submitSearch(query);}} role="search"><Search size={18}/><input id="header-search" aria-label="Search products and deals" autoComplete="off" value={query} onFocus={()=>setSearchOpen(true)} onChange={e=>{setQuery(e.target.value);setSearchOpen(true);}} placeholder="Search products, brands, budgets and deals"/><kbd className="searchShortcut"><Command size={11}/> K</kbd><button type="button" className="voiceSearchButton" aria-label="Voice search" onClick={()=>setNotice("Voice search is not supported in this browser yet. Please type your search.")}><Mic size={16}/></button><button type="submit">Search</button>
+      <form className="headerSearch" onSubmit={(e)=>{e.preventDefault();void submitSearch(query);}} role="search"><Search size={18}/><input id="header-search" aria-label="Search products and deals" autoComplete="off" value={query} onFocus={()=>setSearchOpen(true)} onChange={e=>{setQuery(e.target.value);setSearchOpen(true);}} placeholder="Search products, brands, budgets and deals"/><kbd className="searchShortcut"><Command size={11}/> K</kbd><button type="button" className="voiceSearchButton" aria-label="Voice search" onClick={startVoiceSearch}><Mic size={16}/></button><button type="submit">Search</button>
         {searchOpen && <div className="searchSuggestPanel"><div className="searchSuggestHead"><span>{query ? "SEARCH SUGGESTION" : "RECENT & TRENDING"}</span><button type="button" onClick={()=>setSearchOpen(false)} aria-label="Close suggestions"><X size={14}/></button></div>{(query ? [query, ...intents.slice(0,3)] : [...recentSearches,...intents.slice(0,4)]).filter((item,index,array)=>item && array.indexOf(item)===index).slice(0,6).map((item,index)=><button type="button" className="searchSuggestItem" key={item+index} onClick={()=>void submitSearch(item)}><Search size={13}/><span>{item}</span><ArrowUpRight size={13}/></button>)}</div>}
       </form>
       <div className={"headerActions"}><button className="themeToggle" type="button" onClick={()=>setTheme(value=>value==="light"?"dark":"light")} aria-label="Toggle light and dark theme" title="Toggle theme">{theme==="light"?<Moon size={17}/>:<Sun size={17}/>}</button><button className={"iconButton"} onClick={() => setNotice(saved.length ? saved.length + " saved category shortcuts in this preview." : "Your saved list is empty. Save a category to find it here.")} aria-label="Saved items"><Bookmark size={18}/><span>{saved.length}</span><small>Saved</small></button><a className={"headerCta nx-magnetic"} href="#deals"><Flame size={16}/> Hot Deals</a></div>
