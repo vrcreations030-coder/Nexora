@@ -17,7 +17,8 @@ function bootstrapApplication(): void {
   }
 
   const root = createRoot(rootElement);
-  const isAdminRoute = window.location.pathname.replace(/\\/+$/, "") === "/admin";
+  const currentPath = window.location.pathname;
+  const isAdminRoute = currentPath === "/admin" || currentPath === "/admin/";
 
   root.render(
     <StrictMode>
