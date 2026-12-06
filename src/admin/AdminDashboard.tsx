@@ -7,6 +7,7 @@ import {
   TrendingUp, Users, X
 } from "lucide-react";
 import "./admin.css";
+import Brand3D from "../components/Brand3D";
 
 type RangeKey = "7D" | "30D" | "90D";
 const samplePosts = [
@@ -28,11 +29,7 @@ const chartValues: Record<RangeKey, number[]> = {
 };
 
 function BrandMark() {
-  return <div className="admin-brand-mark" aria-label="NEXORA 3D mark">
-    <span className="brand-face face-front"><Bolt size={24} strokeWidth={2.4} /></span>
-    <span className="brand-face face-side" />
-    <span className="brand-face face-top" />
-  </div>;
+  return <span className="admin-brand-mark" aria-label="NEXORA Three.js brand emblem"><Brand3D size={42} compact /></span>;
 }
 function TrendChart({ range }: { range: RangeKey }) {
   const values = chartValues[range];
