@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import {
-  Activity, ArrowDownRight, ArrowUpRight, Bell, Bolt, CalendarDays,
-  CheckCircle2, ChevronDown, CircleAlert, Clock3, Eye, FileCheck2,
+  Activity, ArrowUpRight, Bell, Bolt, CalendarDays,
+  CheckCircle2, ChevronDown, CircleAlert, Clock3, FileCheck2,
   Flame, LayoutDashboard, Menu, MessageCircle, MoreHorizontal, Plus,
   Search, Settings2, Share2, ShieldCheck, ShoppingBag, Sparkles,
   TrendingUp, Users, X
