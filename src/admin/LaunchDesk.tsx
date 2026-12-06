@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowLeft, ArrowUpRight, BadgeCheck, CalendarDays, Check, ChevronDown, CircleAlert, Clock3, ExternalLink, FilePlus2, Filter, Laptop, Plus, Search, ShieldCheck, Smartphone, Sparkles, Trash2, X } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, BadgeCheck, CalendarDays, Check, CircleAlert, Clock3, ExternalLink, FilePlus2, Filter, Laptop, Plus, Search, ShieldCheck, Smartphone, Sparkles, Trash2, X } from "lucide-react";
 import "./launch-desk.css";
 
 type Device = "smartphones" | "laptops";
