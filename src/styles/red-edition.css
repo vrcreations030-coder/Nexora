@@ -195,3 +195,64 @@ body,.site{background:var(--nx-pearl);color:var(--nx-ink);font-family:'Plus Jaka
 @media(max-width:900px){.nx-skeleton-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.nx-skeleton-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.nx-skeleton-card{padding:9px}.nx-skeleton-image{height:120px}}
 @media(prefers-reduced-motion:reduce){.nx-skeleton{animation:none;background:#e5e7eb}:root[data-theme="dark"] .nx-skeleton{background:#252b36}}
+
+
+/* PHASE 2 — editorial discovery, seasonal collections and payment filter */
+.storyCategorySection{margin:24px clamp(14px,3.4vw,52px) 8px;padding:19px 22px;border:1px solid var(--nx-line);border-radius:15px;background:var(--nx-white);box-shadow:0 8px 26px rgba(15,23,42,.045)}
+.storyHeading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:15px}
+.storyHeading span,.moodFilterHeading>span,.bankOfferIntro>span{color:var(--nx-red);font-size:8px;font-weight:900;letter-spacing:1.4px}
+.storyHeading b,.moodFilterHeading>b,.bankOfferIntro>b{color:var(--nx-ink);font-size:15px;font-weight:900}
+.storyCategoryRail{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+.storyCategory{display:flex;align-items:center;flex-direction:column;gap:8px;min-width:0;border:0;background:transparent;color:var(--nx-ink);cursor:pointer}
+.storyImage{position:relative;display:block;width:clamp(58px,7vw,82px);aspect-ratio:1;overflow:hidden;border:2px solid #fff;border-radius:50%;background:#f1f5f9;box-shadow:0 0 0 1px rgba(220,38,38,.24),0 5px 15px rgba(15,23,42,.1);transition:transform .22s,box-shadow .22s}
+.storyCategory:hover .storyImage{transform:translateY(-3px) scale(1.04);box-shadow:0 0 0 2px var(--nx-red),0 8px 20px rgba(220,38,38,.15)}
+.storyImage img{width:100%;height:100%;object-fit:cover}
+.storyImage i{position:absolute;right:4px;bottom:4px;display:grid;place-items:center;width:18px;height:18px;border:1px solid rgba(255,255,255,.8);border-radius:50%;background:rgba(11,13,18,.72);color:#fff;font-size:7px;font-style:normal;font-weight:900}
+.storyCategory>b{max-width:100%;overflow:hidden;color:var(--nx-muted);font-size:9px;font-weight:800;text-align:center;text-overflow:ellipsis;white-space:nowrap}
+.moodFilterSection{margin:12px clamp(14px,3.4vw,52px);padding:17px 20px;border:1px solid var(--nx-line);border-radius:13px;background:var(--nx-white)}
+.moodFilterHeading{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.moodFilterRail{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 4px;scrollbar-width:none}
+.moodFilterRail::-webkit-scrollbar{display:none}
+.moodFilterRail button{display:inline-flex;align-items:center;gap:7px;flex:none;padding:9px 13px;border:1px solid var(--nx-line);border-radius:999px;background:var(--nx-pearl);color:var(--nx-ink);font-size:9px;font-weight:850;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.moodFilterRail button:hover,.moodFilterRail button.moodActive{border-color:var(--nx-red);background:var(--nx-red);color:#fff}
+.bankOfferSection{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:22px;margin:12px clamp(14px,3.4vw,52px) 18px;padding:17px 20px;border:1px solid var(--nx-line);border-radius:13px;background:linear-gradient(110deg,#fff,#fff5f5)}
+.bankOfferIntro{display:flex;flex-direction:column;gap:5px}
+.bankOfferIntro small{color:var(--nx-muted);font-size:9px;line-height:1.5}
+.bankOfferControls{display:grid;grid-template-columns:auto minmax(150px,.7fr);align-items:center;gap:7px 12px}
+.bankOfferControls label{color:var(--nx-muted);font-size:9px;font-weight:800}
+.bankOfferControls select{width:100%;padding:9px 11px;border:1px solid var(--nx-line);border-radius:8px;background:#fff;color:#111827;font:800 10px 'Plus Jakarta Sans',sans-serif}
+.bankOfferNotice{grid-column:1/-1;color:#9a3412;font-size:8px;line-height:1.5}
+:root[data-theme="dark"] .storyCategorySection,:root[data-theme="dark"] .moodFilterSection{background:#121722;border-color:#29303b}
+:root[data-theme="dark"] .storyHeading b,:root[data-theme="dark"] .moodFilterHeading>b,:root[data-theme="dark"] .storyCategory>b{color:#f3f4f6}
+:root[data-theme="dark"] .moodFilterRail button{background:#1b2230;border-color:#30394a;color:#d1d5db}
+:root[data-theme="dark"] .moodFilterRail button.moodActive,:root[data-theme="dark"] .moodFilterRail button:hover{background:var(--nx-red);border-color:var(--nx-red);color:white}
+:root[data-theme="dark"] .bankOfferSection{background:linear-gradient(110deg,#171d28,#21151b);border-color:#303847}
+:root[data-theme="dark"] .bankOfferIntro>b{color:#f3f4f6}
+:root[data-theme="dark"] .bankOfferControls select{background:#111722;border-color:#303847;color:#f3f4f6}
+:root[data-theme="dark"] .bankOfferNotice{color:#fca5a5}
+@media(min-width:1100px){
+ .hero.heroRetail{grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(18px,2.5vw,38px)}
+ .heroCampaign{grid-column:span 8;max-width:none}
+ .heroDealOfDay{grid-column:span 4;min-width:0}
+}
+@media(hover:hover) and (min-width:761px){
+ .seasonEditGrid:hover .seasonTile{transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s}
+ .seasonEditGrid:hover .seasonTile:nth-child(1){transform:translateY(5px) rotate(-2deg)}
+ .seasonEditGrid:hover .seasonTile:nth-child(2){z-index:2;transform:translateY(-5px) scale(1.025)}
+ .seasonEditGrid:hover .seasonTile:nth-child(3){transform:translateY(5px) rotate(2deg)}
+}
+@media(max-width:900px){.storyCategoryRail{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:15px}}
+@media(max-width:700px){
+ .storyCategorySection{margin:14px 10px 8px;padding:14px 12px}
+ .storyCategoryRail{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
+ .storyCategoryRail::-webkit-scrollbar{display:none}
+ .storyCategory{flex:0 0 68px}
+ .storyImage{width:61px}
+ .storyCategory>b{font-size:8px}
+ .moodFilterSection,.bankOfferSection{margin:10px 10px;padding:14px}
+ .moodFilterHeading>b,.storyHeading b{font-size:13px}
+ .bankOfferSection{grid-template-columns:1fr;gap:13px}
+ .bankOfferControls{grid-template-columns:1fr}
+ .bankOfferControls select{grid-column:1}
+ .bankOfferNotice{grid-column:1}
+}
