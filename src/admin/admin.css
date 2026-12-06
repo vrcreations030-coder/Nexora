@@ -69,3 +69,33 @@
 .admin-footer{border-color:#e3e8df;color:#87948b}.admin-footer>a{color:#167052}
 .mobile-menu-trigger{border-color:#e5e9e0;color:#315b49}.admin-scrim{background:#0d2c225e}
 @media(prefers-reduced-motion:reduce){.nex-admin *{transition:none!important;animation:none!important}}
+
+/* Admin command centre — unified retail brand colours */
+.nex-admin{--adm-bg:#f8f6ef;--adm-ink:#234638;--adm-muted:#78877d;--adm-line:#e8e3d8;background:#f8f6ef;color:#234638}
+.admin-sidebar{background:linear-gradient(160deg,#174b3b 0%,#123d31 58%,#0e3329 100%)}
+.admin-brand-mark{width:42px;height:42px;display:flex;align-items:center;justify-content:center;transform:none;filter:drop-shadow(0 7px 12px #071f1877)}
+.admin-brand-mark .brand3d{display:block}
+.admin-brand-mark .brand3d canvas{display:block;width:100%;height:100%}
+.admin-brand-mark .brand-face{display:none}
+.admin-welcome h1 span{color:#ed6548}
+.admin-eyebrow,.panel-kicker{color:#26785b}
+.primary-action{background:#174b3b;box-shadow:0 7px 16px #174b3b24}
+.primary-action:hover{background:#22664e}
+.nav-group>button.active{background:linear-gradient(100deg,#ed7656,#d95d43);box-shadow:0 8px 18px #082b2055}
+.admin-user>span{background:linear-gradient(135deg,#174b3b,#287a59)}
+.metric-indigo{--metric-glow:#e6f0e5;--metric-color:#287653}
+.metric-orange{--metric-glow:#fff0df;--metric-color:#e28a42}
+.metric-green{--metric-glow:#e3f2e5;--metric-color:#31966b}
+.metric-pink{--metric-glow:#ffebe4;--metric-color:#e46f55}
+.metric-value,.traffic-total>b{color:#1d4334}
+.range-switch button.selected{color:#174b3b}
+.panel-kicker{color:#b16b3e}
+.legend-purple{background:#174b3b}
+.trend-lilac{background:#e5f1e6;color:#287653}
+.trend-cyan{background:#e5f2ec;color:#318b76}
+.chart-legend i{border-radius:50%}
+.text-action,.admin-footer>a{color:#1c6c4e}
+.source-api{background:#e5f1e7;color:#246e50}
+.source-db{background:#e8f1ec;color:#478775}
+.source-aff{background:#fff0e8;color:#d66d50}
+@media(prefers-reduced-motion:reduce){.admin-brand-mark *{animation:none!important}}
