@@ -113,6 +113,10 @@ export default function HomePage() {
   };
   const toggleSaved = (id: string) => setSaved((old) => old.includes(id) ? old.filter((x) => x !== id) : [...old, id]);
   const compareProducts = products.filter((product) => compareIds.includes(product.id));
+  const heroProducts = [
+    ...trendingProducts.map((p) => ({ id: "trend-" + p.id, name: p.name, image: p.image_url, price: p.price_inr, store: p.source_name ?? "Verified listing", slug: p.slug })),
+    ...deals.map((d) => ({ id: "deal-" + d.id, name: d.product_name ?? d.title, image: d.image_url, price: d.current_price_inr, store: d.merchant_name, slug: "" }))
+  ].filter((p) => p.image);
   return <main className={"site"}>
     <div className="trendTicker" aria-label="Shopping trend watch"><div className="tickerLead"><span className="tickerPulse"/> TREND WATCH</div><div className="tickerTrack"><div className="tickerItems">{["Winter jackets & hoodies","Budget smartphones","Trending sneakers","Winter skincare","Wireless earbuds","Laptop launch watch","Beauty & makeup","Winter jackets & hoodies","Budget smartphones","Trending sneakers","Winter skincare","Wireless earbuds","Laptop launch watch","Beauty & makeup"].map((item,i)=><button key={item+"-"+i} onClick={()=>submitSearch(item)}><b>{String(i+1).padStart(2,"0")}</b>{item}<ArrowUpRight size={11}/></button>)}</div></div><span className="tickerStatus">DISCOVERY FEED</span></div>
     <header className={"header"} id="top">
@@ -129,7 +133,7 @@ export default function HomePage() {
         <form className={"searchBox"} onSubmit={(e) => { e.preventDefault(); submitSearch(query); }}><Search size={19}/><input aria-label="Search products" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="What are you looking for today?"/><button type="submit">Find best deals <ArrowUpRight size={16}/></button></form>
         <div className={"heroMeta"}><span><ShieldCheck size={14}/> Verified deal discovery</span><span><BarChart3 size={14}/> Compare store prices</span><span><BellRing size={14}/> Price-drop tracking</span></div>
       </div>
-      <div className={"heroAside"}><span>THE NEXORA PROMISE</span><b>Good choices<br/>start here.</b><i>01 — 04</i></div><a className={"scrollCue"} href="#discover"><span>SCROLL TO DISCOVER</span><ArrowDown size={14}/></a>
+      <div className="heroProductShowcase" aria-label="Featured products auto-scrolling carousel"><div className="heroShowcaseTop"><span><i/> DISCOVERING NOW</span><small>FEATURED FINDS</small></div>{heroProducts.length ? <div className="heroProductViewport"><div className="heroProductTrack">{[...heroProducts,...heroProducts].map((product,index)=><button className="heroProductCard" key={product.id+"-"+index} onClick={()=>{setQuery(product.name);void submitSearch(product.name);}}><span className="heroProductImage"><img src={product.image!} alt={product.name} loading={index>3?"lazy":"eager"}/><i>EXPLORE</i></span><span className="heroProductDetails"><small>{product.store}</small><b>{product.name}</b><strong>{product.price === null ? "View latest price" : "₹"+product.price.toLocaleString("en-IN")}</strong></span></button>)}</div></div> : <div className="heroProductEmpty"><ShoppingBag size={27}/><b>Your next great find.</b><span>Verified product picks will animate here as retailer feeds connect.</span></div>}<div className="heroShowcaseFoot"><span>PRODUCT DISCOVERY</span><span>SCROLLING PICKS <ArrowUpRight size={12}/></span></div></div><a className={"scrollCue"} href="#discover"><span>SCROLL TO DISCOVER</span><ArrowDown size={14}/></a>
     </section>
     <section className="homeDeals" id="deals">
       <div className="homeSectionHeading"><div><span className="homeEyebrow">HANDPICKED PRICE DROPS</span><h2>Top deals <em>right now.</em></h2><p>Offers from multiple shopping stores, with source and price checks.</p></div><a href="#discover">Explore catalogue <ArrowUpRight size={15}/></a></div>
