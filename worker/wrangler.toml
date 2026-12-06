@@ -6,3 +6,11 @@ workers_dev = true
 
 [observability]
 enabled = true
+
+# Create the D1 database first, then uncomment and replace database_id.
+# Keep the real database ID in the repository config; never commit API tokens.
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "nexora-catalog"
+# database_id = "REPLACE_WITH_REAL_D1_DATABASE_ID"
+# migrations_dir = "migrations"
