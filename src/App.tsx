@@ -30,7 +30,7 @@ export default function HomePage() {
     const controller = new AbortController();
     const loadDeals = async () => {
       try {
-        const base = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\\/+$/, "");
+        const base = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
         const response = await fetch(base + "/api/v1/deals?limit=6", { signal: controller.signal, headers: { Accept: "application/json" } });
         if (!response.ok) return;
         const payload = await response.json();
