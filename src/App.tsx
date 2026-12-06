@@ -120,15 +120,24 @@ export default function HomePage() {
   }, []);
   useEffect(() => {
     if (!window.matchMedia("(pointer: fine)").matches) return;
+    const magneticNodes = Array.from(document.querySelectorAll<HTMLElement>(".nx-magnetic"));
+    const resetMagnetic = () => magneticNodes.forEach((node) => { node.style.transform = ""; });
     const onPointerMove = (event: PointerEvent) => {
       document.querySelectorAll<HTMLElement>(".heroRetail, .footer").forEach((node) => {
         const rect = node.getBoundingClientRect();
         node.style.setProperty("--spot-x", (event.clientX - rect.left) + "px");
         node.style.setProperty("--spot-y", (event.clientY - rect.top) + "px");
       });
+      magneticNodes.forEach((node) => {
+        const rect = node.getBoundingClientRect();
+        if (event.clientX < rect.left - 30 || event.clientX > rect.right + 30 || event.clientY < rect.top - 30 || event.clientY > rect.bottom + 30) { node.style.transform = ""; return; }
+        const dx = (event.clientX - rect.left - rect.width / 2) / Math.max(rect.width, 1);
+        const dy = (event.clientY - rect.top - rect.height / 2) / Math.max(rect.height, 1);
+        node.style.transform = "translate(" + (dx * 5) + "px," + (dy * 4) + "px)";
+      });
     };
     window.addEventListener("pointermove", onPointerMove, { passive: true });
-    return () => window.removeEventListener("pointermove", onPointerMove);
+    return () => { window.removeEventListener("pointermove", onPointerMove); resetMagnetic(); };
   }, []);
   const visibleCategories = categories.filter((c) => activeCategory === "all" || c.id === activeCategory);
   const submitSearch = async (value: string, categoryId?: string) => {
