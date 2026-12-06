@@ -362,3 +362,72 @@ body,.site{background:#f4f6ff;color:#18213d}.trendTicker{background:linear-gradi
   .brandWord{font-size:20px}
   .footer-brand-lockup .brandWord{font-size:22px}
 }
+
+
+/* NEXORA navigation and typography refinement — deep sapphire retail palette */
+:root{
+  --nx-nav:#172554;
+  --nx-nav-deep:#101b43;
+  --nx-accent:#4f46e5;
+  --nx-accent-bright:#6366f1;
+}
+.shopNav{
+  background:linear-gradient(105deg,var(--nx-nav-deep),#1e326b 58%,#273b7c);
+  border-bottom:1px solid rgba(255,255,255,.12);
+  box-shadow:0 7px 20px rgba(20,35,83,.14);
+}
+.shopNavInner>a,
+.departmentsMenu summary{color:#e9edff}
+.shopNavInner>a:hover,
+.shopNavInner>a.shopNavHome,
+.departmentsMenu[open] summary{color:#ffd66b}
+.departmentsMenu summary span{color:#ffd66b}
+.navPromise{color:#cbd5ff}
+.navPromise svg{color:#7ee7d5}
+.megaMenuPanel{
+  background:#fff;
+  border-color:#dce3f5;
+  border-top:3px solid #6878ed;
+  box-shadow:0 24px 50px rgba(18,31,77,.24);
+}
+.megaMenuPanel>div>b,.megaMenuPanel aside>span{color:#4f46e5}
+.megaMenuPanel a:hover{color:#4f46e5}
+.megaMenuPanel aside{background:linear-gradient(135deg,#eef1ff,#e9f8ff)}
+.megaMenuPanel aside strong{color:#172554}
+.category-nav{
+  background:linear-gradient(90deg,#edf1ff,#f3f6ff 55%,#edf8ff);
+  border-color:#dce4f6;
+}
+.category-nav-inner button,.category-nav-inner a{color:#34446f}
+.category-nav-inner button:hover,.category-nav-inner a{color:#4f46e5}
+.homeSectionHeading h2,.seasonEditHead h2,.sectionTop h2,.intelCopy h2,.methodHead h2,.newsletter h2{
+  font-family:'DM Sans',sans-serif;
+  font-weight:850;
+  letter-spacing:-1.15px;
+  line-height:1.12;
+}
+.homeSectionHeading p,.seasonEditHead>p,.sectionLead,.heroLead{
+  font-size:12px;
+  line-height:1.75;
+  letter-spacing:.02px;
+}
+.homeEyebrow,.kicker,.seasonEditHead>div>span{
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:1.45px;
+}
+.homeSectionHeading h2 em,.seasonEditHead h2 em,.sectionTop h2 em,.intelCopy h2 em,.methodHead h2 em{
+  font-style:normal;
+}
+.homeEmptyState b{font-size:13px;font-weight:800;letter-spacing:-.1px}
+.homeEmptyState span{font-size:11px;line-height:1.7}
+@media(max-width:760px){
+ .shopNav{background:linear-gradient(160deg,#172554,#223b7d)}
+ .shopNavInner>a{color:#edf0ff;border-bottom-color:rgba(255,255,255,.12)}
+ .shopNavInner>a:hover,.shopNavInner>a.shopNavHome{color:#ffd66b}
+ .departmentsMenu{border-bottom:1px solid rgba(255,255,255,.12)}
+ .departmentsMenu summary{min-height:40px;color:#edf0ff}
+ .megaMenuPanel{position:static;width:100%;grid-template-columns:1fr 1fr;padding:16px;margin:0 0 10px;border-radius:9px}
+ .navPromise{padding:12px 0}
+ .homeSectionHeading h2,.seasonEditHead h2,.sectionTop h2{letter-spacing:-.8px}
+}
