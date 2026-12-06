@@ -46,7 +46,7 @@ npm run typecheck
 npm run dev
 ```
 
-Before deploying the Worker, create a Cloudflare D1 database named nexora-catalog, add a DB D1 binding in worker/wrangler.toml, then apply worker/migrations/0001_catalog.sql. The database ID and Cloudflare account credentials must come from the project owner; no placeholder credentials are committed.
+Before deploying the Worker, create a Cloudflare D1 database named nexora-catalog, add a DB D1 binding in worker/wrangler.toml, then apply worker/migrations/0001_catalog.sql. Set the frontend build variable VITE_API_BASE_URL to the deployed Worker origin so search and deal radar reach the API. The database ID and Cloudflare account credentials must come from the project owner; no placeholder credentials are committed.
 
 ## Brand
 
