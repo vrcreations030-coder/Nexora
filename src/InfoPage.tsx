@@ -12,6 +12,7 @@ const pages: Record<string, { title: string; intro: string; sections: { heading:
 export default function InfoPage() {
   const slug = window.location.pathname.split("/").filter(Boolean).join("/") || "about";
   const key = slug === "privacy-policy" ? "privacy" : slug === "terms-of-use" ? "terms" : slug === "affiliate-disclosure" ? "affiliate" : slug === "shopping-disclaimer" ? "disclaimer" : slug;
-  const page = pages[key] ?? pages.about;
+  const fallbackPage = { title: "NEXORA", intro: "Discover better. Shop smarter.", sections: [{ heading: "About NEXORA", body: "NEXORA is a shopping discovery platform by BASARI. Browse products, compare retailer information and verify final details with the merchant before purchasing." }] };
+  const page = pages[key] ?? fallbackPage;
   return <main className="info-page"><header className="info-top"><a href="/" className="info-brand"><Brand3D size={42}/><b>NEXORA <small>BY BASARI</small></b></a><a href="/" className="info-back"><ArrowLeft size={15}/> Back to shopping</a></header><article className="info-content"><span className="info-kicker"><ShieldCheck size={15}/> NEXORA / BASARI</span><h1>{page.title}</h1><p className="info-intro">{page.intro}</p>{page.sections.map(s=><section key={s.heading}><h2>{s.heading}</h2><p>{s.body}</p></section>)}<a className="info-home" href="/">Explore NEXORA <ArrowUpRight size={15}/></a></article><footer className="info-footer">© 2026 NEXORA by BASARI · Village Post Basari, District Chhatarpur, Madhya Pradesh 471105, India</footer></main>;
 }
