@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 import App from "./App";
 import AdminDashboard from "./admin/AdminDashboard";
 import "./styles/index.css";
+import "./styles/commerce-theme.css";
 
 const ROOT_ELEMENT_ID = "root";
 
