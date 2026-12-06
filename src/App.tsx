@@ -26,7 +26,7 @@ const heroSlides = [
 ];
 const searchAliases: Record<string, string> = { ifone: "iPhone", iphnoe: "iPhone", samsng: "Samsung", samung: "Samsung", onepls: "OnePlus", redme: "Redmi", realmi: "Realme", boat: "boAt", filpkart: "Flipkart", myntraa: "Myntra" };
 function correctSearchQuery(value: string): string {
-  return value.split(/(\\s+)/).map((part) => searchAliases[part.toLowerCase()] ?? part).join("");
+  return value.split(/(\s+)/).map((part) => searchAliases[part.toLowerCase()] ?? part).join("");
 }
 
 const principles = [
@@ -156,7 +156,7 @@ export default function HomePage() {
       <div className={"heroVeil"}/>
       <div className="heroCampaign" key={activeHeroSlide}>
         <div className="eyebrow"><span className="eyebrowLine"/> {heroSlides[activeHeroSlide].eyebrow} <span className="eyebrowNo">NEXORA / INDIA</span></div>
-        <h1>{heroSlides[activeHeroSlide].title.split("\\n").map((line,index)=><span key={line}>{line}{index===0&&<br/>}</span>)}</h1>
+        <h1>{heroSlides[activeHeroSlide].title.split("\n").map((line,index)=><span key={line}>{line}{index===0&&<br/>}</span>)}</h1>
         <p className="heroLead">{heroSlides[activeHeroSlide].description}</p>
         <button className="heroGrabDeal" onClick={()=>void submitSearch(heroSlides[activeHeroSlide].query)}>{heroSlides[activeHeroSlide].cta} <ArrowUpRight size={17}/></button>
         <div className="heroSlideControls" aria-label="Campaign slides">
