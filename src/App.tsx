@@ -36,7 +36,7 @@ export default function HomePage() {
   const [searching, setSearching] = useState(false);
   const [hasSearched, setHasSearched] = useState(false);
   const [compareIds, setCompareIds] = useState<string[]>([]);
-  const [deals, setDeals] = useState<Array<{id:string;title:string;description:string|null;product_name:string|null;merchant_name:string;offer_url:string;affiliate_url:string|null;current_price_inr:number|null;original_price_inr:number|null;verified_at:string}>>([]);
+  const [deals, setDeals] = useState<Array<{id:string;title:string;description:string|null;product_name:string|null;merchant_name:string;offer_url:string;affiliate_url:string|null;current_price_inr:number|null;original_price_inr:number|null;image_url:string|null;verified_at:string}>>([]);
   const [trendingProducts, setTrendingProducts] = useState<Array<{id:string;slug:string;name:string;brand:string|null;category:string;image_url:string|null;price_inr:number|null;availability:string;source_name:string|null;affiliate_url:string|null;verified_at:string|null}>>([]);
   useEffect(() => {
     const controller = new AbortController();
