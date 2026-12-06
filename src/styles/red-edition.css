@@ -339,3 +339,28 @@ body,.site{background:var(--nx-pearl);color:var(--nx-ink);font-family:'Plus Jaka
 :root[data-theme="dark"] .priceHistoryPanel{background:#111722;border-color:#303847}
 :root[data-theme="dark"] .priceHistoryHeading b,:root[data-theme="dark"] .priceHistoryList b{color:#f3f4f6}
 :root[data-theme="dark"] .priceHistoryStats span{background:#171d28;border-color:#303847}
+
+
+/* PHASE 5 — local price watch and target alerts */
+.priceWatchForm{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px;width:100%;margin-top:8px;padding:12px;border:1px solid var(--nx-line);border-radius:10px;background:var(--nx-pearl)}
+.priceWatchForm label{grid-column:1/-1;color:var(--nx-muted);font-size:9px;font-weight:850}
+.priceWatchForm input{width:100%;min-width:0;padding:10px;border:1px solid var(--nx-line);border-radius:7px;background:var(--nx-white);color:var(--nx-ink);font:800 11px 'Plus Jakarta Sans',sans-serif}
+.priceWatchForm button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:8px 11px;border:0;border-radius:7px;background:var(--nx-red);color:#fff;font-size:9px;font-weight:900;cursor:pointer}
+.priceWatchPanel{margin:18px 0;padding:18px;border:1px solid rgba(220,38,38,.22);border-radius:13px;background:var(--nx-white)}
+.priceWatchGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.priceWatchGrid article{display:grid;grid-template-columns:minmax(0,1fr) auto 28px;align-items:center;gap:9px;min-width:0;padding:10px;border:1px solid var(--nx-line);border-radius:9px;background:var(--nx-pearl)}
+.priceWatchProduct{display:flex;align-items:center;gap:8px;min-width:0}
+.priceWatchProduct img{width:42px;height:42px;flex:none;object-fit:contain;border-radius:6px;background:#fff}
+.priceWatchProduct span,.priceWatchCurrent{display:flex;flex-direction:column;gap:4px;min-width:0}
+.priceWatchProduct b{overflow:hidden;color:var(--nx-ink);font-size:9px;text-overflow:ellipsis;white-space:nowrap}
+.priceWatchProduct small,.priceWatchCurrent small{color:var(--nx-muted);font-size:8px}
+.priceWatchCurrent b{color:var(--nx-red);font-size:11px;font-weight:950;white-space:nowrap}
+.priceWatchCurrent em{color:var(--nx-muted);font-size:7px;font-style:normal;white-space:nowrap}
+.priceWatchCurrent em.priceWatchReached{color:#15803d;font-weight:950}
+.priceWatchRemove{display:grid;place-items:center;width:27px;height:27px;border:0;border-radius:7px;background:var(--nx-red-soft);color:var(--nx-red);cursor:pointer}
+.priceWatchDisclaimer{display:block;margin-top:12px;color:var(--nx-muted);font-size:8px;line-height:1.55}
+:root[data-theme="dark"] .priceWatchPanel{background:#121722;border-color:#49303a}
+:root[data-theme="dark"] .priceWatchGrid article,:root[data-theme="dark"] .priceWatchForm{background:#171d28;border-color:#303847}
+:root[data-theme="dark"] .priceWatchProduct b{color:#f3f4f6}
+:root[data-theme="dark"] .priceWatchForm input{background:#111722;border-color:#303847;color:#f3f4f6}
+@media(max-width:760px){.priceWatchGrid{grid-template-columns:1fr}.priceWatchGrid article{grid-template-columns:minmax(0,1fr) auto 28px}.priceWatchForm{grid-template-columns:1fr}.priceWatchForm label{grid-column:1}}
