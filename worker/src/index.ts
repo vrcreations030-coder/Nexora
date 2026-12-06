@@ -3,6 +3,7 @@ import { applySecurityHeaders } from "./middleware/security";
 import { applyCorsHeaders, handleCorsPreflight } from "./middleware/cors";
 import { handleError } from "./utils/errors";
 import { healthRoute } from "./routes/health";
+import { categoriesRoute } from "./routes/categories";
 import { productsRoute } from "./routes/products";
 import { dealsRoute } from "./routes/deals";
 import { priceHistoryRoute } from "./routes/price-history";
@@ -15,6 +16,7 @@ interface Env {
 
 const router = new Router<Env>();
 router.get("/api/v1/health", ({ request, env }) => healthRoute(request, env));
+router.get("/api/v1/categories", ({ request, env }) => categoriesRoute(request, env));
 router.get("/api/v1/products", ({ request, env }) => productsRoute(request, env));
 router.get("/api/v1/deals", ({ request, env }) => dealsRoute(request, env));
 router.get("/api/v1/products/:slug/prices", ({ request, env, params }) => priceHistoryRoute(request, env, params.slug));
