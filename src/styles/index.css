@@ -60,3 +60,11 @@
 .liveDeals article>b{font-size:10px;color:#eaf1ff}
 .liveDeals article>small{font:10px 'IBM Plex Mono',monospace;color:#d6e7ff}
 .liveDeals article>a{grid-column:1/-1;color:#9bc7ff;font-size:9px;text-decoration:none}
+
+.disclosureSection{padding:0 8.5% 90px;display:grid;grid-template-columns:.7fr 1.3fr;gap:30px;align-items:start}
+.disclosureSection h2{font:400 clamp(34px,4vw,48px)/1 var(--font-family-display);margin:14px 0;color:#eef4ff}
+.disclosureSection>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.disclosureSection article{padding:17px;border:1px solid #263958;background:#0b1425}
+.disclosureSection article b{font-size:11px;color:#dceaff}
+.disclosureSection article p{font-size:9px;line-height:1.8;color:#91a5c5;margin:9px 0 0}
+@media(max-width:720px){.disclosureSection{padding:0 18px 60px;grid-template-columns:1fr;gap:10px}.disclosureSection>div{grid-template-columns:1fr}.disclosureSection h2{font-size:38px}}
