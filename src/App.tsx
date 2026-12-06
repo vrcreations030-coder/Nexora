@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { ArrowDown, ArrowRight, ArrowUpRight, AudioLines, BadgeCheck, BarChart3, BellRing, Bookmark, Check, Clock3, Cpu, Filter, Headphones, Heart, Menu, Search, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Zap, X } from "lucide-react";
+import { useState } from "react";
+import { ArrowDown, ArrowUpRight, AudioLines, BadgeCheck, BarChart3, BellRing, Bookmark, Clock3, Cpu, Filter, Headphones, Heart, Menu, Search, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Zap, X } from "lucide-react";
 
 
 const categories = [
