@@ -1,12 +1,9 @@
-
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="nexora" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#42e8ff"/>
-      <stop offset="100%" stop-color="#9274ff"/>
-    </linearGradient>
+    <linearGradient id="forest" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#28745a"/><stop offset="100%" stop-color="#10392e"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffe0a0"/><stop offset="100%" stop-color="#d79a4d"/></linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="#080b16"/>
-  <path d="M17 48V16h7l23 21V16h-7v32h-7L24 27v21z" fill="url(#nexora)"/>
-  <path d="M13 12h38" stroke="#42e8ff" stroke-opacity=".45" stroke-width="1.5"/>
+  <rect width="64" height="64" rx="15" fill="url(#forest)"/>
+  <path d="M15 49V15h7l20 21V15h7v34h-7L22 28v21z" fill="none" stroke="url(#gold)" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M9 10h46" stroke="#ffffff" stroke-opacity=".28" stroke-width="1.2"/>
 </svg>
