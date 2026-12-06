@@ -44,3 +44,12 @@
 .compareTray{position:sticky;bottom:12px;z-index:10;margin:16px auto 0;width:max-content;max-width:100%;display:flex;align-items:center;gap:16px;padding:12px 16px;background:#d9eaff;color:#08172d;box-shadow:0 12px 32px #02061199;font-size:10px;font-weight:700}
 .compareTray button{border:0;border-left:1px solid #8aaed8;padding-left:14px;background:none;color:#0c3264;font-size:9px;cursor:pointer}
 @media(max-width:720px){.resultsPanel{padding:15px}.resultsGrid{grid-template-columns:1fr}.resultCard{grid-template-columns:82px 1fr;gap:11px;padding:10px}.resultImage{height:100px}.resultsHeading h3{font-size:25px}.compareTray{bottom:8px}}
+
+.comparisonPanel{margin:20px 0 0;padding:22px;border:1px solid #4779bb;background:#0b172b}
+.comparisonTable{display:grid;grid-template-columns:minmax(105px,.8fr) repeat(3,minmax(0,1fr));align-items:stretch;overflow-x:auto}
+.comparisonTable>*{padding:13px 12px;border-top:1px solid #263958;font-size:10px;color:#c8d9f1;min-width:0;overflow-wrap:anywhere}
+.comparisonTable>b{font:500 12px 'DM Sans',sans-serif;color:#f0f5ff}
+.comparisonTable>.comparisonLabel{font:8px 'IBM Plex Mono',monospace;letter-spacing:1px;color:#7f9bc4}
+.comparisonTable a{color:#9bc7ff}
+.compareTray button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:720px){.comparisonPanel{padding:14px}.comparisonTable{grid-template-columns:88px repeat(3,minmax(130px,1fr));overflow-x:auto}.comparisonTable>*{padding:11px 8px;font-size:9px}}
