@@ -5,6 +5,7 @@ import { handleError } from "./utils/errors";
 import { healthRoute } from "./routes/health";
 import { productsRoute } from "./routes/products";
 import { dealsRoute } from "./routes/deals";
+import { priceHistoryRoute } from "./routes/price-history";
 
 interface Env {
   APP_ENV?: string;
@@ -16,6 +17,7 @@ const router = new Router<Env>();
 router.get("/api/v1/health", ({ request, env }) => healthRoute(request, env));
 router.get("/api/v1/products", ({ request, env }) => productsRoute(request, env));
 router.get("/api/v1/deals", ({ request, env }) => dealsRoute(request, env));
+router.get("/api/v1/products/:slug/prices", ({ request, env, params }) => priceHistoryRoute(request, env, params.slug));
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
