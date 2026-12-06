@@ -6,6 +6,7 @@ import AdminDashboard from "./admin/AdminDashboard";
 import InfoPage from "./InfoPage";
 import "./styles/index.css";
 import "./styles/commerce-theme.css";
+import "./styles/marketplace-final.css";
 
 const ROOT_ELEMENT_ID = "root";
 
@@ -22,7 +23,7 @@ function bootstrapApplication(): void {
   const currentPath = window.location.pathname;
   const isAdminRoute = currentPath === "/admin" || currentPath === "/admin/";
   const normalizedPath = currentPath.endsWith("/") ? currentPath.slice(0, -1) : currentPath;
-  const isInfoRoute = ["/about", "/contact", "/privacy-policy", "/terms-of-use", "/affiliate-disclosure", "/shopping-disclaimer"].includes(normalizedPath);
+  const isInfoRoute = normalizedPath !== "" && !isAdminRoute;
 
   root.render(
     <StrictMode>
