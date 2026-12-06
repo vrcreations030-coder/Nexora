@@ -1,565 +1,65 @@
-import { useMemo, useState } from "react";
-import {
-  ArrowRight,
-  BarChart3,
-  Bell,
-  BookOpen,
-  BrainCircuit,
-  Camera,
-  Cable,
-  ChevronDown,
-  CircleDollarSign,
-  Gamepad2,
-  GitCompareArrows,
-  Headphones,
-  Heart,
-  Laptop,
-  Menu,
-  Search,
-  ShieldCheck,
-  Smartphone,
-  Sparkles,
-  Speaker,
-  Tablet,
-  Tag,
-  TrendingDown,
-  Tv,
-  UserRound,
-  Watch,
-  X,
-  Zap
-} from "lucide-react";
+import React, { useState } from "react";
+import { ArrowDown, ArrowRight, ArrowUpRight, AudioLines, BadgeCheck, BarChart3, BellRing, Bookmark, Check, Clock3, Cpu, Filter, Headphones, Heart, Menu, Search, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Zap, X } from "lucide-react";
 
-const productCategories = [
-  { name: "Smartphones", description: "Latest phones and flagship devices", icon: Smartphone },
-  { name: "Laptops", description: "Workstations, notebooks and ultrabooks", icon: Laptop },
-  { name: "Tablets", description: "Powerful portable screens", icon: Tablet },
-  { name: "Smart TVs", description: "Entertainment and home cinema", icon: Tv },
-  { name: "Smartwatches", description: "Wearables and fitness technology", icon: Watch },
-  { name: "Audio & Earbuds", description: "Earbuds, headphones and speakers", icon: Headphones },
-  { name: "Cameras", description: "Photography and creator gear", icon: Camera },
-  { name: "Gaming", description: "Consoles, gaming PCs and accessories", icon: Gamepad2 },
-  { name: "Speakers", description: "Portable and home audio", icon: Speaker },
-  { name: "Accessories", description: "Chargers, cables and essentials", icon: Cable }
+
+const categories = [
+  { id: "phones", title: "Smartphones", eyebrow: "01 / POCKET POWER", description: "Find the right phone for the way you work, play and create.", image: "/images/category-smartphones.png", icon: Smartphone },
+  { id: "audio", title: "Audio & earbuds", eyebrow: "02 / SOUND MATTERS", description: "Compare earbuds, neckbands and headphones with clarity.", image: "/images/category-audio.png", icon: Headphones },
+  { id: "charging", title: "Charging gear", eyebrow: "03 / POWER, PRECISELY", description: "Chargers, cables and power essentials without the guesswork.", image: "/images/category-charging.png", icon: Zap },
+  { id: "accessories", title: "Accessories", eyebrow: "04 / THE EXTRAS", description: "Useful everyday tech, chosen with the details in view.", image: "/images/category-accessories.png", icon: ShoppingBag },
+];
+const intents = ["Best phone under ₹30,000", "ANC earbuds under ₹2,000", "Fast charger for my phone", "Best neckband for calls"];
+const principles = [
+  { n: "01", icon: BadgeCheck, title: "Evidence before hype", text: "Specifications, prices and availability should be traceable to a source — never filled in just to complete a card." },
+  { n: "02", icon: BarChart3, title: "Compare what matters", text: "Put the important differences side by side, from battery and display to codec support and charging." },
+  { n: "03", icon: BellRing, title: "Know when prices move", text: "Follow a product and get an alert when a verified price crosses the target you choose." },
 ];
 
-const platformLinks = [
-  { label: "Discover", href: "#discover", icon: Sparkles },
-  { label: "Deals & Offers", href: "#deals", icon: Tag },
-  { label: "Compare Products", href: "#compare", icon: GitCompareArrows },
-  { label: "Price Tracker", href: "#price-tracker", icon: TrendingDown },
-  { label: "AI Shopping Advisor", href: "#advisor", icon: BrainCircuit },
-  { label: "Tech Insights", href: "#insights", icon: BookOpen }
-];
-
-const dealHighlights = [
-  {
-    number: "01",
-    title: "Today's Deals",
-    description: "Explore currently verified technology offers.",
-    icon: Tag,
-    href: "#deals"
-  },
-  {
-    number: "02",
-    title: "Sale Radar",
-    description: "Keep an eye on noteworthy sale opportunities.",
-    icon: TrendingDown,
-    href: "#sale-radar"
-  },
-  {
-    number: "03",
-    title: "Price Intelligence",
-    description: "Understand product prices and price movements.",
-    icon: BarChart3,
-    href: "#price-tracker"
-  }
-];
-
-function App() {
-  const [activeMenu, setActiveMenu] = useState<string | null>(null);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
-
-  const searchItems = useMemo(() => {
-    const allItems = [
-      ...productCategories.map((item) => ({
-        name: item.name,
-        href: "#categories",
-        type: "Product category"
-      })),
-      ...platformLinks.map((item) => ({
-        name: item.label,
-        href: item.href,
-        type: "Platform"
-      }))
-    ];
-
-    const query = searchQuery.trim().toLowerCase();
-
-    if (!query) return allItems.slice(0, 6);
-
-    return allItems.filter((item) =>
-      item.name.toLowerCase().includes(query)
-    );
-  }, [searchQuery]);
-
-  function closeNavigation() {
-    setActiveMenu(null);
-    setMobileMenuOpen(false);
-  }
-
-  function openSearch() {
-    closeNavigation();
-    setSearchOpen(true);
-  }
-
-  return (
-    <main className="app-shell">
-      <div className="announcement-bar">
-        <span className="announcement-indicator" />
-        <span>THE FUTURE OF SMARTER TECH DISCOVERY</span>
-        <span className="announcement-divider">/</span>
-        <span className="announcement-highlight">EXPLORE NEXORA</span>
+export default function HomePage() {
+  const [query, setQuery] = useState("");
+  const [activeCategory, setActiveCategory] = useState("all");
+  const [mobileMenu, setMobileMenu] = useState(false);
+  const [saved, setSaved] = useState<string[]>([]);
+  const [notice, setNotice] = useState("");
+  const visibleCategories = categories.filter((c) => activeCategory === "all" || c.id === activeCategory);
+  const submitSearch = (value: string) => {
+    const clean = value.trim();
+    if (!clean) { setNotice("Type what you are looking for — for example, best phone under ₹30,000."); return; }
+    setQuery(clean);
+    setNotice("Search received. Verified catalogue sources are being connected before live product results are shown.");
+    document.getElementById("discover")?.scrollIntoView({ behavior: "smooth" });
+  };
+  const toggleSaved = (id: string) => setSaved((old) => old.includes(id) ? old.filter((x) => x !== id) : [...old, id]);
+  return <main className={"site"}>
+    <div className={"announcement"}><span className={"pulse"}/> TECHNOLOGY, WITH THE DETAILS IN FOCUS <span className={"announceRight"}>BUILT IN INDIA · BY BASARI</span></div>
+    <header className={"header"}>
+      <a className={"brand"} href="#"><span className={"brandMark"}><Cpu size={22}/></span><span className={"brandWord"}>NEXORA<small>TECHNOLOGY. DECODED.</small></span></a>
+      <nav className={mobileMenu ? "navOpen" : "nav"}><a href="#discover" onClick={() => setMobileMenu(false)}>Discover</a><a href="#intelligence" onClick={() => setMobileMenu(false)}>Intelligence</a><a href="#deals" onClick={() => setMobileMenu(false)}>Deals radar</a><a href="#method" onClick={() => setMobileMenu(false)}>Our method</a></nav>
+      <div className={"headerActions"}><button className={"iconButton"} onClick={() => setNotice(saved.length ? saved.length + " category shortcuts saved in this preview." : "Your saved list is empty in this preview.")} aria-label="Saved categories"><Bookmark size={17}/><span>{saved.length}</span></button><a className={"headerCta"} href="#discover">Explore tech <ArrowUpRight size={15}/></a><button className={"menuButton"} onClick={() => setMobileMenu(!mobileMenu)} aria-label="Toggle menu">{mobileMenu ? <X/> : <Menu/>}</button></div>
+    </header>
+    <section className={"hero"}>
+      <img className={"heroImage"} src="/images/nexora-hero.png" alt="Premium consumer technology products in a dark sapphire studio"/>
+      <div className={"heroVeil"}/>
+      <div className={"heroContent"}><div className={"eyebrow"}><span className={"eyebrowLine"}/> THE SMARTER WAY TO CHOOSE TECH <span className={"eyebrowNo"}>Nº 001</span></div><h1>Buy better.<br/><em>Know why.</em></h1><p className={"heroLead"}>A clearer way to discover, compare and track the technology you actually need. Less noise. More signal.</p>
+        <form className={"searchBox"} onSubmit={(e) => { e.preventDefault(); submitSearch(query); }}><Search size={19}/><input aria-label="Search products" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="What are you looking for today?"/><button type="submit">Find my tech <ArrowUpRight size={16}/></button></form>
+        <div className={"heroMeta"}><span><ShieldCheck size={14}/> Evidence-led discovery</span><span><BarChart3 size={14}/> Clear comparisons</span><span><BellRing size={14}/> Price-watch ready</span></div>
       </div>
-
-      <header className="site-header">
-        <a
-          className="brand"
-          href="/"
-          aria-label="NEXORA home"
-          onClick={closeNavigation}
-        >
-          <span className="brand-mark">N</span>
-          <span className="brand-name">NEXORA</span>
-        </a>
-
-        <nav className="nav-links" aria-label="Main navigation">
-          <a href="#discover" onClick={closeNavigation}>Discover</a>
-
-          <button
-            className={`nav-menu-trigger ${activeMenu === "products" ? "active" : ""}`}
-            onClick={() =>
-              setActiveMenu(activeMenu === "products" ? null : "products")
-            }
-            aria-expanded={activeMenu === "products"}
-          >
-            Products <ChevronDown size={14} />
-          </button>
-
-          <a href="#deals" onClick={closeNavigation}>Deals</a>
-          <a href="#compare" onClick={closeNavigation}>Compare</a>
-          <a href="#insights" onClick={closeNavigation}>Insights</a>
-        </nav>
-
-        <div className="header-actions">
-          <button
-            className="icon-button"
-            aria-label="Open search"
-            onClick={openSearch}
-          >
-            <Search size={19} />
-          </button>
-
-          <a className="account-button" href="#account">
-            <UserRound size={17} />
-            <span>Account</span>
-          </a>
-
-          <button
-            className="menu-button"
-            onClick={() => {
-              setMobileMenuOpen(!mobileMenuOpen);
-              setActiveMenu(null);
-            }}
-            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileMenuOpen}
-          >
-            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
-        </div>
-
-        {activeMenu === "products" && (
-          <div className="mega-menu">
-            <div className="mega-menu-heading">
-              <div>
-                <span className="section-kicker">EXPLORE THE ECOSYSTEM</span>
-                <h3>Technology, all in one place.</h3>
-              </div>
-              <a href="#categories" onClick={closeNavigation}>
-                All categories <ArrowRight size={15} />
-              </a>
-            </div>
-
-            <div className="mega-menu-grid">
-              {productCategories.map((category) => {
-                const Icon = category.icon;
-
-                return (
-                  <a
-                    className="mega-category"
-                    href="#categories"
-                    key={category.name}
-                    onClick={closeNavigation}
-                  >
-                    <span className="mega-category-icon">
-                      <Icon size={20} />
-                    </span>
-                    <span className="mega-category-copy">
-                      <strong>{category.name}</strong>
-                      <small>{category.description}</small>
-                    </span>
-                    <ArrowRight className="mega-category-arrow" size={15} />
-                  </a>
-                );
-              })}
-            </div>
-
-            <div className="mega-menu-footer">
-              <span><Sparkles size={15} /> Discover technology that fits your world.</span>
-              <span>MORE CATEGORIES COMING SOON</span>
-            </div>
-          </div>
-        )}
-      </header>
-
-      {mobileMenuOpen && (
-        <nav className="mobile-navigation" aria-label="Mobile navigation">
-          <a href="#discover" onClick={closeNavigation}>Discover</a>
-          <a href="#categories" onClick={closeNavigation}>All Products & Categories</a>
-          <a href="#deals" onClick={closeNavigation}>Deals & Offers</a>
-          <a href="#sale-radar" onClick={closeNavigation}>Sale Radar</a>
-          <a href="#compare" onClick={closeNavigation}>Compare Products</a>
-          <a href="#price-tracker" onClick={closeNavigation}>Price Tracker</a>
-          <a href="#advisor" onClick={closeNavigation}>AI Shopping Advisor</a>
-          <a href="#insights" onClick={closeNavigation}>Tech Insights</a>
-          <a href="#wishlist" onClick={closeNavigation}>Wishlist</a>
-          <a href="#account" onClick={closeNavigation}>My Account</a>
-
-          <button className="mobile-search-button" onClick={openSearch}>
-            <Search size={17} /> Search NEXORA
-          </button>
-        </nav>
-      )}
-
-      {searchOpen && (
-        <div
-          className="search-overlay"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Search NEXORA"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              setSearchOpen(false);
-              setSearchQuery("");
-            }
-          }}
-        >
-          <div className="search-panel">
-            <div className="search-panel-heading">
-              <div>
-                <span className="section-kicker">NEXORA INTELLIGENCE</span>
-                <h2>What are you looking for?</h2>
-              </div>
-              <button
-                className="icon-button"
-                onClick={() => {
-                  setSearchOpen(false);
-                  setSearchQuery("");
-                }}
-                aria-label="Close search"
-              >
-                <X size={20} />
-              </button>
-            </div>
-
-            <div className="search-input-wrap">
-              <Search size={20} />
-              <input
-                autoFocus
-                type="search"
-                placeholder="Search products, categories and insights..."
-                value={searchQuery}
-                onChange={(event) => setSearchQuery(event.target.value)}
-              />
-              <span>SEARCH</span>
-            </div>
-
-            <div className="search-results">
-              <span className="search-results-label">
-                {searchQuery ? "MATCHING RESULTS" : "POPULAR DESTINATIONS"}
-              </span>
-
-              {searchItems.length > 0 ? (
-                searchItems.map((item) => (
-                  <a
-                    href={item.href}
-                    key={`${item.type}-${item.name}`}
-                    onClick={() => {
-                      setSearchOpen(false);
-                      setSearchQuery("");
-                    }}
-                  >
-                    <span>{item.name}</span>
-                    <small>{item.type}</small>
-                    <ArrowRight size={15} />
-                  </a>
-                ))
-              ) : (
-                <p className="empty-search">
-                  No matching destinations found. Try another search.
-                </p>
-              )}
-            </div>
-
-            <p className="search-disclaimer">
-              Product search will connect to the live product catalogue in a later development phase.
-            </p>
-          </div>
-        </div>
-      )}
-
-      <section className="hero-section" id="discover">
-        <div className="hero-glow" />
-
-        <div className="hero-content">
-          <div className="eyebrow">
-            <span className="status-dot" />
-            THE NEXT ERA OF SMARTER TECHNOLOGY
-          </div>
-
-          <h1>
-            Technology.
-            <br />
-            <span>Decoded.</span>
-          </h1>
-
-          <p className="hero-description">
-            Discover smarter technology, compare products,
-            explore verified deals and make confident
-            buying decisions.
-          </p>
-
-          <div className="hero-actions">
-            <a href="#categories" className="primary-button">
-              Explore Platform <ArrowRight size={18} />
-            </a>
-
-            <a href="#compare" className="secondary-button">
-              Compare Products
-            </a>
-          </div>
-
-          <div className="hero-note">
-            <span>INTELLIGENCE</span>
-            <span className="note-divider" />
-            <span>DISCOVERY</span>
-            <span className="note-divider" />
-            <span>TECHNOLOGY</span>
-          </div>
-        </div>
-
-        <div className="hero-visual" aria-hidden="true">
-          <div className="orbit orbit-one" />
-          <div className="orbit orbit-two" />
-          <div className="orbit orbit-three" />
-
-          <div className="core-glow" />
-
-          <div className="core-emblem">
-            <span>N</span>
-          </div>
-
-          <div className="visual-caption">
-            <span className="status-dot" />
-            INTELLIGENCE ENGINE
-          </div>
-
-          <div className="floating-chip floating-chip-one">
-            <Zap size={15} /> SMART DISCOVERY
-          </div>
-
-          <div className="floating-chip floating-chip-two">
-            <ShieldCheck size={15} /> VERIFIED INTELLIGENCE
-          </div>
-        </div>
-      </section>
-
-      <section className="platform-section" id="categories">
-        <div className="section-heading">
-          <span className="section-kicker">EXPLORE THE TECHNOLOGY UNIVERSE</span>
-          <h2>Find your next upgrade.</h2>
-          <p>Explore technology across the categories that power your world.</p>
-        </div>
-
-        <div className="category-grid">
-          {productCategories.map((category) => {
-            const Icon = category.icon;
-
-            return (
-              <a className="category-card" href="#deals" key={category.name}>
-                <span className="category-icon"><Icon size={23} /></span>
-                <span className="category-card-copy">
-                  <strong>{category.name}</strong>
-                  <small>{category.description}</small>
-                </span>
-                <ArrowRight size={16} className="category-arrow" />
-              </a>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="platform-section intelligence-section" id="deals">
-        <div className="section-heading">
-          <span className="section-kicker">BUILT FOR SMARTER DECISIONS</span>
-          <h2>Intelligence beyond shopping.</h2>
-          <p>Tools designed to make technology discovery more informed.</p>
-        </div>
-
-        <div className="feature-grid">
-          {dealHighlights.map((item) => {
-            const Icon = item.icon;
-
-            return (
-              <a className="feature-card" href={item.href} key={item.number}>
-                <span className="feature-topline">
-                  <span className="feature-number">{item.number}</span>
-                  <Icon size={21} />
-                </span>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-                <span className="feature-link">Explore <ArrowRight size={15} /></span>
-              </a>
-            );
-          })}
-
-          <a className="feature-card advisor-card" id="advisor" href="#account">
-            <span className="feature-topline">
-              <span className="feature-number">04</span>
-              <BrainCircuit size={21} />
-            </span>
-            <h3>AI Shopping Advisor</h3>
-            <p>Get intelligent guidance to make more confident buying decisions.</p>
-            <span className="feature-link">Discover AI <ArrowRight size={15} /></span>
-          </a>
-        </div>
-      </section>
-
-      <section className="insight-strip" id="compare">
-        <div className="insight-strip-icon"><GitCompareArrows size={25} /></div>
-        <div>
-          <span className="section-kicker">MAKE EVERY DECISION COUNT</span>
-          <h2>Compare smarter. Choose better.</h2>
-          <p>Product comparisons and detailed buying insights are part of the NEXORA roadmap.</p>
-        </div>
-        <a href="#insights" className="secondary-button">
-          Explore Insights <ArrowRight size={17} />
-        </a>
-      </section>
-
-      <section className="platform-section tools-section" id="price-tracker">
-        <div className="section-heading">
-          <span className="section-kicker">YOUR PERSONAL TECH TOOLKIT</span>
-          <h2>Stay ahead of every opportunity.</h2>
-        </div>
-
-        <div className="tool-grid">
-          <a href="#sale-radar" className="tool-card" id="sale-radar">
-            <TrendingDown size={22} />
-            <strong>Sale Radar</strong>
-            <span>Discover noteworthy sale opportunities.</span>
-          </a>
-          <a href="#price-tracker" className="tool-card">
-            <CircleDollarSign size={22} />
-            <strong>Price Tracker</strong>
-            <span>Follow product price movements.</span>
-          </a>
-          <a href="#wishlist" className="tool-card" id="wishlist">
-            <Heart size={22} />
-            <strong>Wishlist</strong>
-            <span>Keep your favourite products together.</span>
-          </a>
-          <a href="#account" className="tool-card">
-            <Bell size={22} />
-            <strong>Price Alerts</strong>
-            <span>Plan future alerts and preferences.</span>
-          </a>
-        </div>
-      </section>
-
-      <section className="insights-section" id="insights">
-        <div>
-          <span className="section-kicker">KNOW MORE. CHOOSE BETTER.</span>
-          <h2>Technology insights<br />for a smarter tomorrow.</h2>
-          <p>Buying guides, product explainers, reviews and technology intelligence will come together here.</p>
-        </div>
-        <div className="insights-visual">
-          <BookOpen size={42} />
-          <span>THE NEXORA KNOWLEDGE HUB</span>
-        </div>
-      </section>
-
-      <section className="account-section" id="account">
-        <div className="account-icon"><UserRound size={24} /></div>
-        <div>
-          <span className="section-kicker">YOUR EXPERIENCE, YOUR CHOICE</span>
-          <h2>Explore freely. Sign in when you need more.</h2>
-          <p>Guest browsing remains available. Account features will be optional.</p>
-        </div>
-        <span className="account-note"><ShieldCheck size={16} /> OPTIONAL ACCOUNT</span>
-      </section>
-
-      <footer className="site-footer">
-        <div className="footer-main">
-          <div className="footer-brand-column">
-            <a className="brand footer-brand" href="/">
-              <span className="brand-mark">N</span>
-              <span className="brand-name">NEXORA</span>
-            </a>
-            <p>Technology. Decoded.</p>
-            <span className="footer-powered">Powered by BASARI</span>
-            <p className="footer-tagline">Building Beyond Boundaries.</p>
-          </div>
-
-          <div className="footer-links-column">
-            <strong>EXPLORE</strong>
-            <a href="#categories">Products</a>
-            <a href="#deals">Deals & Offers</a>
-            <a href="#compare">Compare</a>
-            <a href="#insights">Tech Insights</a>
-          </div>
-
-          <div className="footer-links-column">
-            <strong>INTELLIGENCE</strong>
-            <a href="#advisor">AI Shopping Advisor</a>
-            <a href="#price-tracker">Price Tracker</a>
-            <a href="#sale-radar">Sale Radar</a>
-            <a href="#wishlist">Wishlist</a>
-          </div>
-
-          <div className="footer-roots">
-            <span className="section-kicker">OUR ROOTS</span>
-            <h3>BASARI</h3>
-            <p>
-              Village & Post – Basari<br />
-              District – Chhatarpur<br />
-              Madhya Pradesh – 471105<br />
-              India
-            </p>
-            <span className="roots-note">Our roots. Our identity.</span>
-          </div>
-        </div>
-
-        <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} NEXORA by BASARI. All rights reserved.</span>
-          <span>BUILT WITH PURPOSE. DESIGNED FOR TOMORROW.</span>
-        </div>
-      </footer>
-    </main>
-  );
+      <div className={"heroAside"}><span>THE NEXORA STANDARD</span><b>Clarity is<br/>a feature.</b><i>01 — 04</i></div><a className={"scrollCue"} href="#discover"><span>SCROLL TO DISCOVER</span><ArrowDown size={14}/></a>
+    </section>
+    <section className={"trustStrip"}><div><span>01</span>NO MADE-UP SPECS</div><div><span>02</span>TRANSPARENT AFFILIATE LINKS</div><div><span>03</span>SHOPPER-FIRST COMPARISONS</div><div><span>04</span>INDIA-FOCUSED DISCOVERY</div></section>
+    <section className={"discover"} id="discover">
+      <div className={"sectionTop"}><div><p className={"kicker"}>THE CATALOGUE / 01</p><h2>Find your next <em>essential.</em></h2><p className={"sectionLead"}>Start with what you need. We’ll help you make sense of the details.</p></div><span className={"sectionMark"}>N / 01</span></div>
+      <div className={"filterBar"}><span><Filter size={14}/> BROWSE BY CATEGORY</span><div>{["all", ...categories.map(c => c.id)].map((id) => <button key={id} className={activeCategory === id ? "filterActive" : ""} onClick={() => setActiveCategory(id)}>{id === "all" ? "All categories" : categories.find(c => c.id === id)?.title}</button>)}</div></div>
+      <div className={"categoryGrid"}>{visibleCategories.map((c, i) => <article className={"categoryCard"} key={c.id}><div className={"categoryImageWrap"}><img src={c.image} alt={c.title} loading="lazy"/><div className={"imageShade"}/><span className={"categoryNumber"}>0{i + 1}</span><button className={saved.includes(c.id) ? "savedButton" : "saveButton"} aria-label="Save category" onClick={() => toggleSaved(c.id)}><Heart size={16} fill={saved.includes(c.id) ? "currentColor" : "none"}/></button><div className={"categoryImageTitle"}><span>{c.eyebrow}</span><h3>{c.title}</h3></div></div><div className={"categoryInfo"}><p>{c.description}</p><button onClick={() => { setActiveCategory(c.id); setNotice(c.title + ": verified product listings will appear once catalogue sources are connected."); }}>Explore category <ArrowUpRight size={15}/></button></div></article>)}</div>
+      {notice && <div className={"notice"} role="status"><span>{notice}</span><button onClick={() => setNotice("")} aria-label="Dismiss"><X size={15}/></button></div>}
+      <div className={"intentBlock"}><div><p className={"kicker"}>NOT SURE WHERE TO START?</p><h3>Try a smarter <em>search.</em></h3></div><div>{intents.map(item => <button key={item} onClick={() => submitSearch(item)}>{item}<ArrowUpRight size={13}/></button>)}</div></div>
+    </section>
+    <section className={"intelligence"} id="intelligence"><div className={"intelVisual"}><div className={"orbit"}/><div className={"orbitTwo"}/><div className={"intelCore"}><Sparkles size={34}/><span>NEXORA<br/>INTELLIGENCE</span></div><div className={"floatTag"}><i/> VERIFIED DATA FIRST</div><div className={"floatMetric"}><span>THE SIGNAL</span><b>Clarity over clutter.</b></div></div>
+      <div className={"intelCopy"}><p className={"kicker"}>SHOPPING INTELLIGENCE / 02</p><h2>Technology is complex.<br/><em>Your decision shouldn’t be.</em></h2><p>We’re building a practical toolkit around the questions that matter: what’s worth buying, what’s genuinely different, and when the price makes sense.</p><div className={"featureList"}>{principles.map(p => { const Icon = p.icon; return <div className={"feature"} key={p.n}><span>{p.n}</span><i><Icon size={17}/></i><div><h3>{p.title}</h3><p>{p.text}</p></div></div>; })}</div></div>
+    </section>
+    <section className={"dealsSection"} id="deals"><div className={"dealsPanel"}><div className={"dealsCopy"}><p className={"kicker"}>THE DEALS RADAR / 03</p><h2>Good deals.<br/><em>Not just red tags.</em></h2><p>Price drops mean little without context. NEXORA is being built to surface traceable offers, clear terms and the details behind every deal.</p><a href="#method">How we verify offers <ArrowUpRight size={15}/></a></div><div className={"radarVisual"}><div className={"radarCircle"}><span/><i/><i/><i/><b><AudioLines size={24}/></b></div><div className={"radarCaption"}><span>RADAR STATUS</span><b><i/> SOURCE INTEGRATION IN PROGRESS</b></div></div></div></section>
+    <section className={"methodSection"} id="method"><div className={"methodHead"}><p className={"kicker"}>THE NEXORA PROMISE / 04</p><h2>Trust is built into<br/><em>the experience.</em></h2><p>We’d rather show what we know — and what we don’t — than dress an unverified claim as a recommendation.</p></div><div className={"methodPoints"}><div><ShieldCheck/><b>Source-aware information</b><span>Product claims need a source and a freshness check.</span></div><div><BadgeCheck/><b>Clear commercial labels</b><span>Affiliate and sponsored placements will be disclosed.</span></div><div><Clock3/><b>Freshness matters</b><span>Prices and availability must carry a checked-at context.</span></div></div></section>
+    <section className={"newsletter"}><div><p className={"kicker"}>STAY IN THE LOOP</p><h2>Less noise. <em>More signal.</em></h2><p>Price alerts and deal updates will be opt-in only. No surprise messages.</p></div><a href="#discover">Explore NEXORA <ArrowUpRight size={16}/></a></section>
+    <footer className={"footer"}><div className={"footerTop"}><div className={"footerBrand"}><a className={"brand"} href="#"><span className={"brandMark"}><Cpu size={22}/></span><span className={"brandWord"}>NEXORA<small>TECHNOLOGY. DECODED.</small></span></a><p>Shopping intelligence for people who want to choose well — not just scroll longer.</p><span>A BASARI INITIATIVE</span></div><div className={"footerCol"}><b>EXPLORE</b><a href="#discover">Smartphones</a><a href="#discover">Audio & earbuds</a><a href="#discover">Charging gear</a><a href="#discover">Accessories</a></div><div className={"footerCol"}><b>INTELLIGENCE</b><a href="#intelligence">How comparisons work</a><a href="#deals">Deals radar</a><a href="#method">Our verification approach</a><a href="#method">Affiliate disclosure</a></div><div className={"footerCol"}><b>COMPANY</b><span>BASARI</span><span>Village Post Basari</span><span>District Chhatarpur</span><span>Madhya Pradesh 471105, India</span></div></div><div className={"footerBottom"}><span>© 2026 NEXORA · BY BASARI</span><span>BUILT FOR BETTER TECH DECISIONS ✳</span><a href="#top" onClick={e => {e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});}}>BACK TO TOP ↑</a></div></footer>
+  </main>;
 }
-
-export default App;
-
