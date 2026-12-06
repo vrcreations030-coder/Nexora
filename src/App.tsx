@@ -37,6 +37,7 @@ export default function HomePage() {
   const [hasSearched, setHasSearched] = useState(false);
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [deals, setDeals] = useState<Array<{id:string;title:string;description:string|null;product_name:string|null;merchant_name:string;offer_url:string;affiliate_url:string|null;current_price_inr:number|null;original_price_inr:number|null;verified_at:string}>>([]);
+  const [trendingProducts, setTrendingProducts] = useState<Array<{id:string;slug:string;name:string;brand:string|null;category:string;image_url:string|null;price_inr:number|null;availability:string;source_name:string|null;affiliate_url:string|null;verified_at:string|null}>>([]);
   useEffect(() => {
     const controller = new AbortController();
     const loadDeals = async () => {
@@ -48,6 +49,16 @@ export default function HomePage() {
         if (payload.success === true && Array.isArray(payload.data)) setDeals(payload.data);
       } catch { /* No live source connection yet; do not substitute sample offers. */ }
     };
+    const loadTrending = async () => {
+      try {
+        const base = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
+        const response = await fetch(base + "/api/v1/products?limit=8&sort=newest", { signal: controller.signal, headers: { Accept: "application/json" } });
+        if (!response.ok) return;
+        const payload = await response.json();
+        if (payload.success === true && Array.isArray(payload.data)) setTrendingProducts(payload.data);
+      } catch { /* Empty until verified product feeds are connected. */ }
+    };
+    void loadTrending();
     void loadDeals();
     return () => controller.abort();
   }, []);
@@ -98,6 +109,14 @@ export default function HomePage() {
         <div className={"heroMeta"}><span><ShieldCheck size={14}/> Verified deal discovery</span><span><BarChart3 size={14}/> Compare store prices</span><span><BellRing size={14}/> Price-drop tracking</span></div>
       </div>
       <div className={"heroAside"}><span>THE NEXORA PROMISE</span><b>Good choices<br/>start here.</b><i>01 — 04</i></div><a className={"scrollCue"} href="#discover"><span>SCROLL TO DISCOVER</span><ArrowDown size={14}/></a>
+    </section>
+    <section className="homeDeals" id="deals">
+      <div className="homeSectionHeading"><div><span className="homeEyebrow">HANDPICKED PRICE DROPS</span><h2>Top deals <em>right now.</em></h2><p>Offers from multiple shopping stores, with source and price checks.</p></div><a href="#discover">Explore catalogue <ArrowUpRight size={15}/></a></div>
+      {deals.length ? <div className="homeDealGrid">{deals.slice(0,8).map(deal=><article className="homeDealCard" key={deal.id}><div className="homeDealImage">{deal.image_url ? <img src={deal.image_url} alt={deal.product_name ?? deal.title}/> : <ShoppingBag size={34}/>}<span>VERIFIED OFFER</span></div><div className="homeDealInfo"><small>{deal.merchant_name}</small><h3>{deal.product_name ?? deal.title}</h3><strong>{deal.current_price_inr === null ? "Check store price" : "₹"+deal.current_price_inr.toLocaleString("en-IN")}</strong><a href={deal.affiliate_url ?? deal.offer_url} target="_blank" rel="sponsored nofollow noreferrer">View deal <ArrowUpRight size={14}/></a></div></article>)}</div> : <div className="homeEmptyState"><ShoppingBag size={22}/><b>Verified deals will appear here</b><span>Product images and prices appear when retailer feeds are connected.</span></div>}
+    </section>
+    <section className="trendingHome" id="trending">
+      <div className="homeSectionHeading"><div><span className="homeEyebrow">POPULAR DISCOVERIES</span><h2>Trending <em>products.</em></h2><p>Freshly verified products across the NEXORA catalogue.</p></div><a href="#discover">Browse catalogue <ArrowUpRight size={15}/></a></div>
+      {trendingProducts.length ? <div className="trendingProductGrid">{trendingProducts.map(product=><article className="trendingProductCard" key={product.id}><div className="trendingProductImage">{product.image_url ? <img src={product.image_url} alt={product.name}/> : <Smartphone size={34}/>}<span>TRENDING</span></div><div className="trendingProductInfo"><small>{product.brand ?? product.category}</small><h3>{product.name}</h3><strong>{product.price_inr === null ? "Price unavailable" : "₹"+product.price_inr.toLocaleString("en-IN")}</strong><span className="productStore">{product.source_name ?? "Verified retailer listing"}</span><button onClick={()=>{setQuery(product.name);void submitSearch(product.name);}}>Compare & explore <ArrowUpRight size={14}/></button></div></article>)}</div> : <div className="homeEmptyState"><Activity size={22}/><b>Trending products will appear here</b><span>No sample products or made-up prices. Connect verified retailer feeds to populate this section.</span></div>}
     </section>
     <section className={"trustStrip"}><div><span>01</span>NO MADE-UP SPECS</div><div><span>02</span>TRANSPARENT AFFILIATE LINKS</div><div><span>03</span>SHOPPER-FIRST COMPARISONS</div><div><span>04</span>INDIA-FOCUSED DISCOVERY</div></section>
 
