@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 
 import App from "./App";
 import AdminDashboard from "./admin/AdminDashboard";
+import InfoPage from "./InfoPage";
 import "./styles/index.css";
 import "./styles/commerce-theme.css";
 
@@ -20,10 +21,11 @@ function bootstrapApplication(): void {
   const root = createRoot(rootElement);
   const currentPath = window.location.pathname;
   const isAdminRoute = currentPath === "/admin" || currentPath === "/admin/";
+  const isInfoRoute = ["/about", "/contact", "/privacy-policy", "/terms-of-use", "/affiliate-disclosure", "/shopping-disclaimer"].includes(currentPath.replace(/\\/$/, ""));
 
   root.render(
     <StrictMode>
-      {isAdminRoute ? <AdminDashboard /> : <App />}
+      {isAdminRoute ? <AdminDashboard /> : isInfoRoute ? <InfoPage /> : <App />}
     </StrictMode>
   );
 }
