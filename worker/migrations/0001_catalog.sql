@@ -35,7 +35,8 @@ CREATE TABLE IF NOT EXISTS products (
   verified_at TEXT,
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CHECK (verification_status != 'verified' OR (source_name IS NOT NULL AND source_url IS NOT NULL AND verified_at IS NOT NULL))
+  CHECK (verification_status != 'verified' OR (source_name IS NOT NULL AND source_url LIKE 'https://%' AND verified_at IS NOT NULL)),
+  CHECK (affiliate_url IS NULL OR affiliate_url LIKE 'https://%')
 );
 CREATE INDEX IF NOT EXISTS idx_products_public_category ON products(publish_status, verification_status, category, updated_at DESC);
 CREATE INDEX IF NOT EXISTS idx_products_name ON products(name);
@@ -71,7 +72,8 @@ CREATE TABLE IF NOT EXISTS deals (
   verified_at TEXT,
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CHECK (verification_status != 'verified' OR (verified_at IS NOT NULL AND offer_url LIKE 'https://%'))
+  CHECK (verification_status != 'verified' OR (verified_at IS NOT NULL AND offer_url LIKE 'https://%')),
+  CHECK (affiliate_url IS NULL OR affiliate_url LIKE 'https://%')
 );
 CREATE INDEX IF NOT EXISTS idx_deals_public ON deals(status, verification_status, ends_at, verified_at DESC);
 
