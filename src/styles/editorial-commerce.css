@@ -86,3 +86,38 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
  .navHotLink,.launchNavLink{font-size:9px!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Navigation and theme corrections — Dec 2026 */
+html[data-theme="dark"] .site{background:#111!important;color:#f4f0ea!important}
+html[data-theme="dark"] .categoryCard,
+html[data-theme="dark"] .categoryTile,
+html[data-theme="dark"] .productCard,
+html[data-theme="dark"] .dealCard,
+html[data-theme="dark"] .featureCard{background:#1b1918!important;border-color:#39312e!important;color:#f4eee6!important}
+html[data-theme="dark"] .categoryInfo p,
+html[data-theme="dark"] .sectionHeading p,
+html[data-theme="dark"] .sectionIntro{color:#b7aaa0!important}
+.megaNavItem{z-index:1}
+.megaNavItem[open]{z-index:120}
+.megaNavItem>summary{cursor:pointer;user-select:none}
+.megaNavItem>summary:focus-visible{outline:2px solid var(--nx-red)!important;outline-offset:-3px!important}
+.megaNavItem[open] .megaMenuPanel{display:grid!important;visibility:visible!important;opacity:1!important}
+.megaMenuPanel{z-index:130!important}
+@media(max-width:900px){
+ .shopNavInner{position:relative}
+ .megaNavItem[open] .megaMenuPanel{
+  position:fixed!important;top:148px!important;left:12px!important;right:12px!important;
+  width:auto!important;min-width:0!important;max-height:calc(100dvh - 166px)!important;
+  overflow-y:auto!important;overscroll-behavior:contain!important;
+  display:grid!important;grid-template-columns:1fr!important;
+  background:#fffdfa!important;color:#211b18!important;
+  box-shadow:0 18px 42px rgba(0,0,0,.22)!important
+ }
+ html[data-theme="dark"] .megaNavItem[open] .megaMenuPanel{background:#211e1d!important;color:#f4eee6!important;border-color:#51443d!important}
+ .megaMenuGroups{grid-template-columns:1fr 1fr!important}
+ .megaMenuGroups section button,.megaMenuPanel aside button{min-height:40px!important;font-size:12px!important}
+}
+@media(max-width:560px){
+ .megaNavItem[open] .megaMenuPanel{top:142px!important;left:8px!important;right:8px!important;max-height:calc(100dvh - 154px)!important}
+ .megaMenuGroups{grid-template-columns:1fr!important;gap:12px!important}
+}
