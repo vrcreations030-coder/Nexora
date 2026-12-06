@@ -320,3 +320,22 @@ body,.site{background:var(--nx-pearl);color:var(--nx-ink);font-family:'Plus Jaka
  .quickViewDetails{padding:8px 2px}
 }
 @media(prefers-reduced-motion:reduce){.dealFinderInput button,.resultCardActions button{transition:none}}
+
+
+/* PHASE 4 — verified price intelligence */
+.priceHistoryPanel{width:100%;margin-top:8px;padding:14px;border:1px solid var(--nx-line);border-radius:11px;background:var(--nx-pearl)}
+.priceHistoryHeading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.priceHistoryHeading b{font-size:11px;font-weight:950;color:var(--nx-ink)}
+.priceHistoryHeading small,.priceHistoryFootnote{font-size:8px;color:var(--nx-muted)}
+.priceHistoryStats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.priceHistoryStats span{display:flex;flex-direction:column;gap:5px;padding:9px;border:1px solid var(--nx-line);border-radius:8px;background:var(--nx-white);font-size:8px;color:var(--nx-muted)}
+.priceHistoryStats strong{font-size:15px;color:var(--nx-red);font-weight:950}
+.priceHistoryList{display:flex;flex-direction:column;gap:0;max-height:180px;overflow:auto}
+.priceHistoryList>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px;border-bottom:1px solid var(--nx-line)}
+.priceHistoryList span{min-width:0;overflow:hidden;color:var(--nx-muted);font-size:8px;text-overflow:ellipsis;white-space:nowrap}
+.priceHistoryList b{flex:none;color:var(--nx-ink);font-size:10px}
+.priceHistoryFootnote{display:block;margin-top:10px;line-height:1.5}
+.priceHistoryPanel>p{margin:0;color:var(--nx-muted);font-size:9px;line-height:1.6}
+:root[data-theme="dark"] .priceHistoryPanel{background:#111722;border-color:#303847}
+:root[data-theme="dark"] .priceHistoryHeading b,:root[data-theme="dark"] .priceHistoryList b{color:#f3f4f6}
+:root[data-theme="dark"] .priceHistoryStats span{background:#171d28;border-color:#303847}
