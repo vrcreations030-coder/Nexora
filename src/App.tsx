@@ -237,7 +237,7 @@ export default function HomePage() {
     setPriceHistoryMessage("");
     setPriceHistoryLoading(true);
     try {
-      const base = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\\/+$/, "");
+      let base = import.meta.env.VITE_API_BASE_URL ?? ""; while (base.endsWith("/")) base = base.slice(0, -1);
       const response = await fetch(base + "/api/v1/products/" + encodeURIComponent(product.slug) + "/prices?limit=90", { headers: { Accept: "application/json" } });
       const payload = await response.json();
       if (!response.ok || payload.success !== true || !Array.isArray(payload.data)) throw new Error("Price history is not available.");
