@@ -17,7 +17,8 @@ const categories = [
   { id: "accessories", title: "Accessories", eyebrow: "THE FINISHING TOUCH", description: "Useful everyday accessories and lifestyle essentials.", image: "/images/category-accessories.png", icon: ShoppingBag },
 ]
 const intents = ["Best phone under ₹30,000", "Winter jackets under ₹1,500", "Trending sneakers under ₹2,000", "Moisturizer for winter under ₹500", "ANC earbuds under ₹2,000", "Best lipstick under ₹400"];
-const categoryApiSlugs: Record<string, string> = { phones: "smartphones", laptops: "laptops", audio: "audio", fashion: "fashion", footwear: "footwear", beauty: "beauty", charging: "charging", wearables: "wearables", tablets: "tablets", home: "home-appliances", gaming: "gaming", accessories: "accessories" };\nconst principles = [
+const categoryApiSlugs: Record<string, string> = { phones: "smartphones", laptops: "laptops", audio: "audio", fashion: "fashion", footwear: "footwear", beauty: "beauty", charging: "charging", wearables: "wearables", tablets: "tablets", home: "home-appliances", gaming: "gaming", accessories: "accessories" };
+const principles = [
   { n: "01", icon: BadgeCheck, title: "Evidence before hype", text: "Specifications, prices and availability should be traceable to a source — never filled in just to complete a card." },
   { n: "02", icon: BarChart3, title: "Compare what matters", text: "Put the important differences side by side, from battery and display to codec support and charging." },
   { n: "03", icon: BellRing, title: "Know when prices move", text: "Follow a product and get an alert when a verified price crosses the target you choose." },
@@ -60,7 +61,10 @@ export default function HomePage() {
     setProducts([]);
     try {
       const base = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
-      const params = new URLSearchParams({ q: clean, limit: "24", sort: sortOrder });\n      const selectedCategory = categoryId ?? (activeCategory === "all" ? "" : activeCategory);\n      if (selectedCategory && categoryApiSlugs[selectedCategory]) params.set("category", categoryApiSlugs[selectedCategory]);\n      const response = await fetch(base + "/api/v1/products?" + params.toString(), { headers: { Accept: "application/json" } });
+      const params = new URLSearchParams({ q: clean, limit: "24", sort: sortOrder });
+      const selectedCategory = categoryId ?? (activeCategory === "all" ? "" : activeCategory);
+      if (selectedCategory && categoryApiSlugs[selectedCategory]) params.set("category", categoryApiSlugs[selectedCategory]);
+      const response = await fetch(base + "/api/v1/products?" + params.toString(), { headers: { Accept: "application/json" } });
       const payload = await response.json();
       if (!response.ok || payload.success !== true || !Array.isArray(payload.data)) {
         throw new Error(payload.error?.message ?? "Catalogue service is not available yet.");
