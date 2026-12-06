@@ -1,0 +1,182 @@
+/* NEXORA Commerce storefront — light, deal-first visual system */
+:root{font-family:Inter,'DM Sans',Arial,sans-serif;color:#17233b;background:#f6f8fc;--font-family-base:Inter,'DM Sans',Arial,sans-serif;--font-family-display:'DM Sans',Arial,sans-serif;--font-family-monospace:'DM Sans',Arial,sans-serif}
+body{background:#f6f8fc;color:#17233b}
+.site{background:#f6f8fc;color:#17233b}
+.announcement{height:30px;background:#152b55;color:#eaf1ff;font:700 9px Inter,Arial,sans-serif;letter-spacing:.8px;padding:0 6%;display:flex;align-items:center;gap:9px}
+.announcement .pulse{background:#59d7a7;box-shadow:0 0 9px #59d7a7}
+.announceRight{margin-left:auto;color:#b9c8e2}
+.header{height:76px;padding:0 6%;background:#fff;border-bottom:1px solid #e8edf5;box-shadow:0 3px 14px #1e37610a;position:sticky;top:0;z-index:30}
+.brand{gap:10px;text-decoration:none}
+.brandMark{width:40px;height:40px;border:0;border-radius:12px;background:linear-gradient(145deg,#4d83f5,#3156bf);color:#fff;box-shadow:0 5px 12px #3156bf38;display:grid;place-items:center}
+.brandWord{font:800 18px Inter,Arial,sans-serif;letter-spacing:1.1px;color:#172d55}
+.brandWord small{font:700 7px Inter,Arial,sans-serif;letter-spacing:1.2px;color:#8492aa;margin-top:3px}
+.nav{gap:27px}
+.nav a,.navOpen a{font-size:11px;font-weight:650;color:#52617a;text-decoration:none}
+.nav a:hover,.navOpen a:hover{color:#315fc7}
+.headerActions{gap:13px}
+.iconButton{width:37px;height:37px;border:1px solid #e7ebf3;border-radius:10px;background:#fff;color:#53627b}
+.iconButton span{font-size:8px}
+.headerCta{height:39px;padding:0 15px;border-radius:8px;background:#315fc7;color:#fff;text-decoration:none;font-size:10px;font-weight:750;box-shadow:0 5px 12px #315fc72b}
+.headerCta:hover{background:#244da9}
+.menuButton{color:#243a60}
+.hero{height:min(610px,66vw);min-height:500px;margin:0 3.2%;overflow:hidden;border-radius:0 0 18px 18px;background:#142d57}
+.heroImage{object-position:center 44%;filter:saturate(1.08)}
+.heroVeil{background:linear-gradient(90deg,#10254cf2 0%,#132e59e8 40%,#19355d7a 69%,#10254c20 100%)}
+.heroContent{width:min(650px,64%);padding-left:6.5%}
+.eyebrow{color:#b9d3ff;font:750 9px Inter,Arial,sans-serif;letter-spacing:1.4px}
+.eyebrowLine{background:#ffbd54}
+.eyebrowNo{color:#d6e3fa}
+.hero h1{font:850 clamp(54px,6.5vw,83px)/.98 Inter,Arial,sans-serif;letter-spacing:-4px;color:#fff;margin:25px 0 17px}
+.hero h1 em,.sectionTop h2 em,.intelCopy h2 em,.dealsCopy h2 em,.methodHead h2 em,.newsletter h2 em{font-style:normal;color:#ffd071}
+.heroLead{max-width:520px;color:#e0e9f7;font-size:14px;line-height:1.75}
+.searchBox{height:62px;padding:7px 8px 7px 17px;border:1px solid #ffffff85;border-radius:10px;background:#fff;color:#74829a;box-shadow:0 12px 28px #081a3c38}
+.searchBox input{color:#1e2d48;font-size:12px}
+.searchBox input::placeholder{color:#9aa5b7}
+.searchBox button{height:46px;padding:0 17px;border-radius:7px;background:#f4a93d;color:#312244;font-size:10px;font-weight:800}
+.searchBox button:hover{background:#ffc15e}
+.heroMeta{gap:20px}
+.heroMeta span{color:#e0e9f7;font-size:9px}
+.heroMeta svg{color:#8de0c1}
+.heroAside{right:6%;border-left:1px solid #ffffff66;padding-left:18px}
+.heroAside span{color:#d2e0f5}
+.heroAside b{font:750 23px/1.2 Inter,Arial,sans-serif;color:#fff}
+.heroAside i{color:#ffd071}
+.scrollCue{color:#e4edfb}
+.trustStrip{padding:18px 6%;background:#fff;border-bottom:1px solid #e8edf5}
+.trustStrip>div{color:#586780;border-color:#e7ebf2;font:750 8px Inter,Arial,sans-serif;letter-spacing:.7px}
+.trustStrip>div span{color:#315fc7}
+.discover{padding:78px 6% 82px;background:#f6f8fc}
+.kicker{color:#4169bb;font:800 8px Inter,Arial,sans-serif;letter-spacing:1.4px}
+.sectionTop h2,.intelCopy h2,.dealsCopy h2,.methodHead h2,.newsletter h2{font:800 clamp(34px,4vw,51px)/1.08 Inter,Arial,sans-serif;letter-spacing:-1.8px;color:#182743}
+.sectionTop h2 em,.intelCopy h2 em,.dealsCopy h2 em,.methodHead h2 em,.newsletter h2 em{color:#315fc7}
+.sectionLead{color:#718098;font-size:12px}
+.sectionMark{color:#8d9ab0}
+.filterBar{border-color:#e1e7f0}
+.filterBar>span{color:#687994}
+.filterBar button{border-radius:20px;color:#66758e}
+.filterBar button:hover,.filterBar .filterActive{color:#fff;border-color:#315fc7;background:#315fc7}
+.categoryGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.categoryCard{border:1px solid #e5eaf2;border-radius:12px;background:#fff;box-shadow:0 5px 18px #203b6410}
+.categoryCard:hover{transform:translateY(-5px);border-color:#a9c0ef;box-shadow:0 15px 30px #203b6418}
+.categoryImageWrap{height:205px;background:#e8edf5}
+.categoryImageWrap>img{filter:saturate(1.05)}
+.imageShade{background:linear-gradient(0deg,#101f3bdc 0%,#15294b25 75%,#14294b0a 100%)}
+.categoryNumber{color:#fff;font-weight:700}
+.saveButton,.savedButton{border-radius:50%;border:1px solid #fff9;background:#ffffffdb;color:#3d5275;backdrop-filter:blur(8px)}
+.savedButton{background:#315fc7;color:#fff}
+.categoryImageTitle span{color:#ffe09a}
+.categoryImageTitle h3{font:750 21px Inter,Arial,sans-serif;color:#fff}
+.categoryInfo{padding:14px 15px 15px;gap:12px}
+.categoryInfo p{color:#748198;font-size:10px;line-height:1.65}
+.categoryInfo button{border-color:#edf0f5;color:#315fc7;font-weight:750}
+.categoryInfo button:hover{color:#1f469e}
+.notice{border-radius:8px;background:#edf4ff;border:1px solid #c9dafa;color:#284b83}
+.notice button{color:#284b83}
+.intentBlock{border-color:#e2e8f1}
+.intentBlock h3{font:800 29px Inter,Arial,sans-serif;color:#1b2b49}
+.intentBlock button{border-radius:7px;background:#fff;border:1px solid #e1e7f0;color:#52617b}
+.intentBlock button:hover{border-color:#8ba9e4;color:#244da9;background:#f3f7ff}
+.intelligence{padding:80px 8%;background:linear-gradient(120deg,#eef4ff,#f8faff 58%,#edf3ff);border-color:#e0e8f5}
+.orbit,.orbitTwo{border-color:#91ace0aa}
+.orbit{box-shadow:0 0 60px #5885d51c,inset 0 0 60px #5885d510}
+.orbitTwo{border-color:#7998d577}
+.intelCore{border:1px solid #91aee4;border-radius:50%;color:#fff;background:radial-gradient(circle at 35% 25%,#648de2,#244b9b 72%);box-shadow:0 15px 45px #315fc744,inset 0 1px #fff8}
+.floatTag,.floatMetric{background:#fff;border:1px solid #e0e7f3;box-shadow:0 10px 28px #29436c16}
+.floatTag{color:#49618a}
+.floatTag i{background:#30b98c;box-shadow:0 0 9px #30b98c}
+.floatMetric span{color:#7b8ca9}
+.floatMetric b{color:#21375d}
+.intelCopy>p:not(.kicker){color:#718098}
+.feature{border-color:#dce5f2}
+.feature>span{color:#5578c3}
+.feature>i{border-color:#d5e1f4;background:#fff;color:#4169bb;border-radius:9px}
+.feature h3{color:#263a5d}
+.feature p{color:#74839b}
+.dealsSection{padding:75px 6%;background:#f6f8fc}
+.dealsPanel{border:0;border-radius:16px;background:linear-gradient(112deg,#19396d,#234f91 58%,#18366a);box-shadow:0 16px 38px #1c3e721c}
+.dealsPanel:after{background:radial-gradient(circle at 85% 50%,#8bb5ff44,transparent 40%)}
+.dealsCopy h2{color:#fff}
+.dealsCopy h2 em{color:#ffd071}
+.dealsCopy>p:not(.kicker){color:#d7e4f6}
+.dealsCopy>a{color:#fff;border-color:#a9c7fa}
+.radarCircle{border-color:#a9c8f4;background:repeating-radial-gradient(circle,#244b83 0 1px,transparent 2px 49px),linear-gradient(140deg,#2c5792,#132e58);box-shadow:0 0 60px #a7c8ff33,inset 0 0 45px #8bb5ff22}
+.radarCircle:before,.radarCircle:after{background:#b8d0f477}
+.radarCircle>b{color:#d9e8ff}
+.radarCaption span,.radarCaption b{color:#dce9fb}
+.liveDeals article{border-radius:8px;background:#102b53;border-color:#91b5ed66}
+.liveDeals article>b,.liveDeals article>small{color:#fff}
+.liveDeals article>span,.liveDeals article>a{color:#b9d4ff}
+.methodSection{padding:10px 6% 80px}
+.methodHead h2{color:#1c2d4c}
+.methodHead>p:last-child{color:#718098}
+.methodPoints>div{border:1px solid #e4eaf3;border-radius:10px;background:#fff;box-shadow:0 5px 16px #203b640a}
+.methodPoints svg{color:#315fc7}
+.methodPoints b{color:#2b3d5c}
+.methodPoints span{color:#77859a}
+.disclosureSection{padding:0 6% 75px}
+.disclosureSection h2{font:800 clamp(30px,3.5vw,43px)/1.08 Inter,Arial,sans-serif;color:#1b2c4b;letter-spacing:-1px}
+.disclosureSection article{border:1px solid #e3e9f2;border-radius:9px;background:#fff}
+.disclosureSection article b{color:#293d60}
+.disclosureSection article p{color:#718098}
+.newsletter{margin:0 6% 65px;padding:30px 4%;border:1px solid #dce6f5;border-radius:12px;background:linear-gradient(110deg,#edf4ff,#fff)}
+.newsletter h2{color:#1b2c4b}
+.newsletter>div>p:last-child{color:#718098}
+.newsletter>a{border-radius:8px;background:#315fc7;color:#fff;box-shadow:0 6px 15px #315fc72b}
+.footer{padding:48px 6% 20px;background:#142849;border:0}
+.footerBrand>p{color:#c0cce0}
+.footerBrand>span,.footerCol>b{color:#a9c7ff}
+.footerCol>a,.footerCol>span{color:#c0cce0}
+.footerCol>a:hover{color:#fff}
+.footerBottom{border-color:#ffffff24;color:#9db0ce}
+.footerBottom a{color:#d6e4fb}
+.resultsPanel,.comparisonPanel{border-radius:12px;border-color:#dce5f2;background:#fff;color:#1e2e4c;box-shadow:0 7px 20px #203b640c}
+.resultsHeading h3{font:800 25px Inter,Arial,sans-serif;color:#1d2d4a}
+.resultsHeading>span{color:#6c7b94}
+.resultCard{border-radius:9px;border-color:#e4eaf3;background:#fbfcff}
+.resultImage{border-radius:7px;background:#edf3fc;color:#4772c1}
+.resultDetails>span{color:#4169bb}
+.resultDetails h4{color:#273a5b}
+.resultDetails p{color:#748198}
+.resultMeta{color:#253d67}
+.resultDetails small{color:#27956f}
+.resultDetails>a{color:#315fc7}
+.compareToggle{border-radius:6px;border-color:#cbd9f0;background:#eff5ff;color:#315fc7}
+.compareTray{border-radius:10px;background:#18396d;color:#fff;box-shadow:0 12px 32px #172c4d33}
+.compareTray button{border-color:#ffffff55;color:#fff}
+.comparisonTable>*{border-color:#e7ecf4;color:#4d5d78}
+.comparisonTable>b{color:#253858}
+.comparisonTable>.comparisonLabel{color:#6c80a2}
+.comparisonTable a{color:#315fc7}
+@media(max-width:1050px){.categoryGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){
+ .announcement{font-size:6.5px}
+ .header{padding:0 16px}
+ .navOpen{background:#fff;border-color:#e3e9f2;box-shadow:0 12px 20px #1d35551c}
+ .navOpen a{color:#3f506c}
+ .hero{margin:0;border-radius:0 0 13px 13px;min-height:620px;padding:72px 18px 75px}
+ .heroVeil{background:linear-gradient(0deg,#10254cf7 0%,#132e59e8 53%,#19355d55 100%)}
+ .heroContent{width:100%;padding:0}
+ .hero h1{font-size:clamp(52px,14vw,70px);letter-spacing:-2.8px}
+ .heroLead{font-size:11px}
+ .searchBox{border-radius:9px}
+ .searchBox button{font-size:8px;padding:0 10px}
+ .heroAside{top:20px;right:18px;border-color:#ffffff66}
+ .trustStrip{background:#fff}
+ .discover{padding:56px 16px}
+ .sectionTop h2,.intelCopy h2{font-size:35px}
+ .categoryGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .categoryImageWrap{height:165px}
+ .categoryImageTitle h3{font-size:17px}
+ .categoryInfo{padding:10px}
+ .categoryInfo p{font-size:8px}
+ .intelligence{padding:55px 18px}
+ .dealsSection{padding:52px 15px}
+ .dealsPanel{padding:25px 18px}
+ .dealsCopy h2{font-size:43px}
+ .methodSection{padding:0 16px 55px}
+ .methodHead h2{font-size:39px}
+ .disclosureSection{padding:0 16px 55px}
+ .newsletter{margin:0 16px 48px}
+ .footer{padding:36px 18px 17px}
+}
+@media(max-width:370px){.categoryGrid{grid-template-columns:1fr}.categoryImageWrap{height:215px}}
