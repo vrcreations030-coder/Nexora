@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import Brand3D from "./components/Brand3D";
-import { Activity, ArrowDown, ArrowUpRight, AudioLines, BadgeCheck, BarChart3, BellRing, Bookmark, Clock3, Cpu, Filter, Flame, Gamepad2, GitCompareArrows, Headphones, Heart, House, Search, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Tablet, Zap, X } from "lucide-react";
+import { Activity, ArrowUpRight, AudioLines, BadgeCheck, BarChart3, BellRing, Bookmark, Clock3, Cpu, Filter, Flame, Gamepad2, GitCompareArrows, Headphones, Heart, House, Search, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Tablet, Zap, X } from "lucide-react";
 
 
 const categories = [
@@ -135,6 +135,7 @@ export default function HomePage() {
   const featuredSavingsPercent = featuredSavings !== null && featuredDeal?.original_price_inr
     ? Math.round((featuredSavings / featuredDeal.original_price_inr) * 100)
     : null;
+  const activeSlide = heroSlides[activeHeroSlide] ?? heroSlides[0]!;
   return <main className={"site"}>
     <div className="trendTicker" aria-label="Popular shopping searches"><div className="tickerLead"><span className="tickerPulse"/> SHOPPING INSPIRATION</div><div className="tickerTrack"><div className="tickerItems">{["Winter jackets & hoodies","Budget smartphones","Trending sneakers","Winter skincare","Wireless earbuds","Laptop launch watch","Beauty & makeup","Winter jackets & hoodies","Budget smartphones","Trending sneakers","Winter skincare","Wireless earbuds","Laptop launch watch","Beauty & makeup"].map((item,i)=><button key={item+"-"+i} onClick={()=>submitSearch(item)}><b>{String(i+1).padStart(2,"0")}</b>{item}<ArrowUpRight size={11}/></button>)}</div></div><span className="tickerStatus">SEARCH IDEAS</span></div>
     <header className={"header"} id="top">
@@ -155,10 +156,10 @@ export default function HomePage() {
       <img className={"heroImage"} src="/images/nexora-hero.png" alt="NEXORA shopping campaign backdrop"/>
       <div className={"heroVeil"}/>
       <div className="heroCampaign" key={activeHeroSlide}>
-        <div className="eyebrow"><span className="eyebrowLine"/> {heroSlides[activeHeroSlide].eyebrow} <span className="eyebrowNo">NEXORA / INDIA</span></div>
-        <h1>{heroSlides[activeHeroSlide].title.split("\n").map((line,index)=><span key={line}>{line}{index===0&&<br/>}</span>)}</h1>
-        <p className="heroLead">{heroSlides[activeHeroSlide].description}</p>
-        <button className="heroGrabDeal" onClick={()=>void submitSearch(heroSlides[activeHeroSlide].query)}>{heroSlides[activeHeroSlide].cta} <ArrowUpRight size={17}/></button>
+        <div className="eyebrow"><span className="eyebrowLine"/> {activeSlide.eyebrow} <span className="eyebrowNo">NEXORA / INDIA</span></div>
+        <h1>{activeSlide.title.split("\n").map((line,index)=><span key={line}>{line}{index===0&&<br/>}</span>)}</h1>
+        <p className="heroLead">{activeSlide.description}</p>
+        <button className="heroGrabDeal" onClick={()=>void submitSearch(activeSlide.query)}>{activeSlide.cta} <ArrowUpRight size={17}/></button>
         <div className="heroSlideControls" aria-label="Campaign slides">
           {heroSlides.map((slide,index)=><button key={slide.eyebrow} className={activeHeroSlide===index?"active":""} aria-label={`Show campaign ${index+1}`} onClick={()=>setActiveHeroSlide(index)}/>)}
           <span>0{activeHeroSlide+1} / 0{heroSlides.length}</span>
