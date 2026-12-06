@@ -204,7 +204,7 @@ export default function HomePage() {
 <section className="budgetFilterSection" aria-label="Smart budget filters">
       <div className="budgetFilterHeading"><span className="homeEyebrow">SHOP SMARTER</span><b>Find deals within your budget</b></div>
       <div className="budgetFilterChips">
-        {[["all","All deals"],["under499","Under ₹499"],["under999","Under ₹999"],["under10000","Under ₹10,000"],["halfOff","50%+ off"]].map(([value,label])=><button key={value} className={budgetFilter===value?"active":""} onClick={()=>setBudgetFilter(value)}>{label}</button>)}
+        {[["all","All deals"],["under499","Under ₹499"],["under999","Under ₹999"],["under10000","Under ₹10,000"],["halfOff","50%+ off"]].map(([value,label])=><button key={value} className={budgetFilter===value?"active":""} onClick={()=>setBudgetFilter(value ?? "all")}>{label}</button>)}
       </div>
     </section>
     <section className="homeDeals" id="deals">
