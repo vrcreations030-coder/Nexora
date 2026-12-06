@@ -53,3 +53,10 @@
 .comparisonTable a{color:#9bc7ff}
 .compareTray button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:720px){.comparisonPanel{padding:14px}.comparisonTable{grid-template-columns:88px repeat(3,minmax(130px,1fr));overflow-x:auto}.comparisonTable>*{padding:11px 8px;font-size:9px}}
+
+.liveDeals{width:100%;display:grid;gap:8px;margin-top:8px}
+.liveDeals article{display:grid;grid-template-columns:1fr auto;gap:5px 12px;align-items:center;width:min(390px,100%);padding:12px 14px;background:#0a172b;border:1px solid #4779bb66}
+.liveDeals article>span{grid-column:1/-1;font:8px 'IBM Plex Mono',monospace;color:#7db2ff;letter-spacing:1px;text-transform:uppercase}
+.liveDeals article>b{font-size:10px;color:#eaf1ff}
+.liveDeals article>small{font:10px 'IBM Plex Mono',monospace;color:#d6e7ff}
+.liveDeals article>a{grid-column:1/-1;color:#9bc7ff;font-size:9px;text-decoration:none}
