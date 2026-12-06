@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import "./admin.css";
 import Brand3D from "../components/Brand3D";
+import LaunchDesk from "./LaunchDesk";
 
 type RangeKey = "7D" | "30D" | "90D";
 const samplePosts = [
@@ -51,7 +52,7 @@ export default function AdminDashboard() {
   const [mobileNav, setMobileNav] = useState(false);
   const filteredPosts = useMemo(() => samplePosts.filter(p => (p.title + p.category + p.status).toLowerCase().includes(query.toLowerCase())), [query]);
   const navGroups = [
-    { label: "WORKSPACE", items: [{ name: "Overview", icon: LayoutDashboard }, { name: "Posts & content", icon: FileCheck2 }, { name: "Deal verification", icon: ShieldCheck }, { name: "Trend intelligence", icon: Flame }, { name: "Product catalogue", icon: ShoppingBag }] },
+    { label: "WORKSPACE", items: [{ name: "Overview", icon: LayoutDashboard }, { name: "Posts & content", icon: FileCheck2 }, { name: "Deal verification", icon: ShieldCheck }, { name: "Trend intelligence", icon: Flame }, { name: "Product catalogue", icon: ShoppingBag }, { name: "Launch desk", icon: CalendarDays }] },
     { label: "GROWTH", items: [{ name: "Audience", icon: Users }, { name: "Shares & engagement", icon: Share2 }, { name: "WhatsApp centre", icon: MessageCircle }] },
     { label: "SYSTEM", items: [{ name: "Activity logs", icon: Activity }, { name: "Settings", icon: Settings2 }] }
   ];
@@ -65,7 +66,7 @@ export default function AdminDashboard() {
     {mobileNav && <button className="admin-scrim" onClick={() => setMobileNav(false)} aria-label="Close navigation"/>}
     <main className="admin-main">
       <header className="admin-topbar"><div className="admin-top-left"><button className="mobile-menu-trigger" onClick={() => setMobileNav(true)} aria-label="Open menu"><Menu/></button><div className="breadcrumb">Workspace <span>/</span> <b>{activeNav}</b></div></div><div className="admin-top-actions"><span className="preview-pill"><i/> DEMO DATA</span><button className="top-icon" aria-label="Notifications"><Bell size={18}/><i/></button><div className="admin-user"><span>VS</span><div><b>Admin</b><small>Owner preview</small></div><ChevronDown size={14}/></div></div></header>
-      <div className="admin-content">
+      <div className="admin-content">{activeNav === "Launch desk" ? <LaunchDesk /> : <>
         <section className="admin-welcome"><div><div className="admin-eyebrow"><Sparkles size={14}/> YOUR SHOPPING INTELLIGENCE HQ</div><h1>Good day, Admin <span>✦</span></h1><p>Here’s what’s happening across your NEXORA ecosystem.</p></div><div className="welcome-actions"><button className="outline-action"><CalendarDays size={15}/> Dec 2026 <ChevronDown size={13}/></button><button className="primary-action" onClick={() => setActiveNav("Posts & content")}><Plus size={16}/> Create new post</button></div></section>
         <div className="demo-notice"><CircleAlert size={15}/><span><b>Preview dashboard:</b> All metrics, posts and activity below are illustrative sample data. Live analytics will appear after the secure admin API and database are connected.</span></div>
         <section className="metric-grid">
@@ -87,7 +88,7 @@ export default function AdminDashboard() {
           <article className="admin-panel source-panel"><div className="panel-heading"><div><span className="panel-kicker">AUTOMATION STATUS</span><h2>Source connections</h2><p>Integration readiness overview</p></div><Bolt size={18}/></div><div className="source-row"><span className="source-symbol source-api">API</span><div><b>Product catalogue API</b><small>Awaiting credentials</small></div><span className="source-status waiting">PENDING</span></div><div className="source-row"><span className="source-symbol source-db">DB</span><div><b>Cloudflare D1 database</b><small>Schema setup required</small></div><span className="source-status waiting">PENDING</span></div><div className="source-row"><span className="source-symbol source-aff">AFF</span><div><b>Affiliate networks</b><small>Partner links not supplied</small></div><span className="source-status waiting">PENDING</span></div></article>
         </section>
         <footer className="admin-footer"><span>© 2026 NEXORA BY BASARI</span><span><ShieldCheck size={13}/> ADMIN UI PREVIEW · AUTHENTICATION NOT YET ENABLED</span><a href="/">Open storefront <ArrowUpRight size={13}/></a></footer>
-      </div>
+      </> }</div>
     </main>
   </div>;
 }
