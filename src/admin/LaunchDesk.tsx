@@ -15,7 +15,7 @@ export default function LaunchDesk() {
   const [form, setForm] = useState(blank);
   const [notice, setNotice] = useState("This is a local design preview. Entries are not saved to the live database.");
   const visible = useMemo(() => items.filter(x => (filter === "all" || (filter === "verified" ? x.verified : filter === "pending" ? !x.verified : filter === "published" ? x.published : !x.published)) && (x.name + x.brand).toLowerCase().includes(query.toLowerCase())), [items, filter, query]);
-  const update = (key: keyof typeof blank, value: string) => setForm(old => ({ ...old, [key]: value }));
+  const update = (key: keyof typeof blank, value: string) => setForm(old => ({ ...old, [key]: value as never }));
   const save = () => {
     if (!form.name.trim() || !form.brand.trim() || !form.source.trim() || !/^https:\/\//i.test(form.url)) { setNotice("Product name, brand, source name and a valid HTTPS source URL are required."); return; }
     if (form.price && (!Number.isInteger(Number(form.price)) || Number(form.price) < 0)) { setNotice("Enter a valid whole-number price in INR, or leave it blank."); return; }
