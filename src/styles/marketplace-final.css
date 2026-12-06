@@ -262,3 +262,72 @@ body,.site{background:#f4f6ff;color:#18213d}.trendTicker{background:linear-gradi
 @media(prefers-reduced-motion:reduce){.heroProductTrack,.heroShowcaseTop>span i{animation:none!important}}
 @media(max-width:850px){.hero{min-height:680px;height:auto;padding:42px 0 20px}.heroContent{width:100%;padding:0 7%;align-self:flex-start}.hero h1{font-size:clamp(43px,8vw,65px)}.heroProductShowcase{position:relative;top:auto;right:auto;transform:none;width:calc(100% - 32px);max-width:620px;margin:28px auto 12px}.heroProductCard{width:142px;min-height:215px}.heroProductImage{height:125px}.heroAside{display:none}.scrollCue{display:none}}
 @media(max-width:520px){.hero{margin:10px 10px 0;min-height:710px;border-radius:12px}.heroContent{padding:0 6%}.hero h1{margin:18px 0 12px;letter-spacing:-2px}.heroLead{font-size:11px;line-height:1.65}.heroMeta{flex-wrap:wrap;gap:8px 13px}.heroProductShowcase{margin-top:24px;padding:11px 10px 9px}.heroProductCard{width:132px;min-height:205px}.heroProductImage{height:116px}.heroProductDetails{padding:8px}.heroProductDetails strong{font-size:13px}}
+
+/* NEXORA footer refinement — deliberate grid, clear hierarchy, mobile-first wrapping */
+.footer{
+  position:relative;overflow:hidden;
+  padding:0 clamp(20px,5.5vw,84px) 22px;
+  background:radial-gradient(ellipse at 86% 8%,rgba(112,75,255,.24),transparent 34%),linear-gradient(135deg,#111b52 0%,#20216f 52%,#342078 100%);
+  color:#f4f6ff;
+}
+.footer:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000,transparent 82%)}
+.footer-promo{
+  position:relative;z-index:1;margin:0 calc(clamp(20px,5.5vw,84px)*-1);padding:30px clamp(20px,5.5vw,84px);
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  border-bottom:1px solid rgba(255,255,255,.13);
+  background:linear-gradient(100deg,rgba(74,65,194,.82),rgba(103,48,179,.7) 62%,rgba(223,66,131,.55));
+}
+.footer-promo-copy{max-width:650px}
+.footer-eyebrow{color:#c9d7ff;font-size:9px;font-weight:900;letter-spacing:1.7px}
+.footer-promo h2{margin:8px 0 6px;color:#fff;font-size:clamp(25px,3vw,35px);font-weight:900;letter-spacing:-1.2px}
+.footer-promo h2 em{font-style:normal;color:#ffe17b}
+.footer-promo p{margin:0;color:#e0e5ff;font-size:11px;line-height:1.7}
+.footer-promo>a{display:inline-flex;align-items:center;justify-content:center;gap:9px;flex:none;padding:13px 18px;border:1px solid rgba(255,255,255,.22);border-radius:8px;background:linear-gradient(110deg,#ff5578,#ff842d);color:white;text-decoration:none;font-size:10px;font-weight:850;box-shadow:0 9px 22px rgba(12,14,62,.22);transition:transform .2s,box-shadow .2s}
+.footer-promo>a:hover{transform:translateY(-2px);box-shadow:0 13px 26px rgba(12,14,62,.3)}
+.footerTop{
+  position:relative;z-index:1;display:grid;grid-template-columns:minmax(220px,1.55fr) repeat(3,minmax(125px,.85fr)) minmax(175px,1.05fr);
+  gap:clamp(18px,3vw,42px);padding:43px 0 36px;align-items:start
+}
+.footerBrand{min-width:0}
+.footer-brand-lockup{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
+.footer-brand-lockup .brand3d{flex:none;filter:drop-shadow(0 8px 16px rgba(0,0,0,.3))}
+.footer-brand-lockup .brandWord{color:#fff;font-size:22px;letter-spacing:2.3px}
+.footer-brand-lockup .brandWord small{display:block;margin-top:5px;color:#b9c8ff;font-size:7px;letter-spacing:1.15px}
+.footerBrand>p{max-width:280px;margin:18px 0 16px;color:#c7d0f4;font-size:11px;line-height:1.85}
+.footerBrandTag{display:inline-flex;padding:7px 9px;border:1px solid rgba(255,211,79,.3);border-radius:5px;background:rgba(255,211,79,.08);color:#ffe17b;font-size:8px;font-weight:900;letter-spacing:1px}
+.footer-social-note{margin-top:13px;color:#9eaddd;font-size:9px}
+.footerCol{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:12px}
+.footerCol>b{margin:6px 0 7px;color:#ffd875;font-size:9px;font-weight:900;letter-spacing:1.2px}
+.footerCol>a,.footerCol>span{color:#cbd3f1;font-size:10px;line-height:1.55;text-decoration:none;transition:color .18s,transform .18s}
+.footerCol>a:hover{color:#fff;transform:translateX(3px)}
+.footerCol>strong{margin:0 0 2px;color:#fff;font-size:12px}
+.footer-address{padding-left:17px;border-left:1px solid rgba(255,255,255,.14)}
+.footerCol .footer-address-note{margin-top:5px;color:#9eaddd;font-size:9px}
+.footerBottom{
+  position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding-top:17px;border-top:1px solid rgba(255,255,255,.16);color:#9eaddd;font-size:8px;font-weight:750;letter-spacing:.45px
+}
+.footerBottom a{color:#ffe17b;font-size:8px;font-weight:900;text-decoration:none;white-space:nowrap}
+@media(max-width:1100px){
+ .footerTop{grid-template-columns:minmax(220px,1.4fr) repeat(2,minmax(135px,1fr));gap:28px 24px}
+ .footerBrand{grid-row:span 2}
+ .footer-address{padding-left:0;border-left:0}
+}
+@media(max-width:760px){
+ .footer{padding:0 17px 18px}
+ .footer-promo{margin:0 -17px;padding:25px 18px;align-items:flex-start;flex-direction:column;gap:17px}
+ .footer-promo h2{font-size:28px}
+ .footer-promo>a{padding:12px 15px}
+ .footerTop{grid-template-columns:repeat(2,minmax(0,1fr));gap:27px 18px;padding:29px 0 25px}
+ .footerBrand{grid-column:1/-1;grid-row:auto;padding-bottom:5px}
+ .footerBrand>p{max-width:390px;margin:12px 0}
+ .footer-brand-lockup .brandWord{font-size:20px}
+ .footer-brand-lockup .brand3d{width:60px!important;height:60px!important}
+ .footerCol{gap:10px}
+ .footerCol>b{margin:3px 0 5px;font-size:8px}
+ .footerCol>a,.footerCol>span{font-size:9px}
+ .footer-address{grid-column:1/-1;padding:17px 0 0;border-top:1px solid rgba(255,255,255,.14)}
+ .footerBottom{align-items:flex-start;flex-wrap:wrap;gap:9px 14px;padding-top:14px;font-size:7px;line-height:1.6}
+ .footerBottom span:nth-child(2){display:none}
+}
+@media(max-width:360px){.footerTop{column-gap:12px}.footer-brand-lockup .brandWord{font-size:18px}.footerCol>a,.footerCol>span{font-size:8px}}
