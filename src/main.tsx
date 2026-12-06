@@ -21,7 +21,8 @@ function bootstrapApplication(): void {
   const root = createRoot(rootElement);
   const currentPath = window.location.pathname;
   const isAdminRoute = currentPath === "/admin" || currentPath === "/admin/";
-  const isInfoRoute = ["/about", "/contact", "/privacy-policy", "/terms-of-use", "/affiliate-disclosure", "/shopping-disclaimer"].includes(currentPath.replace(/\\/$/, ""));
+  const normalizedPath = currentPath.endsWith("/") ? currentPath.slice(0, -1) : currentPath;
+  const isInfoRoute = ["/about", "/contact", "/privacy-policy", "/terms-of-use", "/affiliate-disclosure", "/shopping-disclaimer"].includes(normalizedPath);
 
   root.render(
     <StrictMode>
