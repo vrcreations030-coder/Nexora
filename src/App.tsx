@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUpRight, AudioLines, BadgeCheck, BarChart3, BellRing, Bookmark, Clock3, Cpu, Filter, Headphones, Heart, Menu, Search, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Zap, X } from "lucide-react";
 
 
@@ -25,6 +25,21 @@ export default function HomePage() {
   const [searching, setSearching] = useState(false);
   const [hasSearched, setHasSearched] = useState(false);
   const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [deals, setDeals] = useState<Array<{id:string;title:string;description:string|null;product_name:string|null;merchant_name:string;offer_url:string;affiliate_url:string|null;current_price_inr:number|null;original_price_inr:number|null;verified_at:string}>>([]);
+  useEffect(() => {
+    const controller = new AbortController();
+    const loadDeals = async () => {
+      try {
+        const base = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\\/+$/, "");
+        const response = await fetch(base + "/api/v1/deals?limit=6", { signal: controller.signal, headers: { Accept: "application/json" } });
+        if (!response.ok) return;
+        const payload = await response.json();
+        if (payload.success === true && Array.isArray(payload.data)) setDeals(payload.data);
+      } catch { /* No live source connection yet; do not substitute sample offers. */ }
+    };
+    void loadDeals();
+    return () => controller.abort();
+  }, []);
   const visibleCategories = categories.filter((c) => activeCategory === "all" || c.id === activeCategory);
   const submitSearch = async (value: string) => {
     const clean = value.trim();
@@ -83,7 +98,7 @@ export default function HomePage() {
     <section className={"intelligence"} id="intelligence"><div className={"intelVisual"}><div className={"orbit"}/><div className={"orbitTwo"}/><div className={"intelCore"}><Sparkles size={34}/><span>NEXORA<br/>INTELLIGENCE</span></div><div className={"floatTag"}><i/> VERIFIED DATA FIRST</div><div className={"floatMetric"}><span>THE SIGNAL</span><b>Clarity over clutter.</b></div></div>
       <div className={"intelCopy"}><p className={"kicker"}>SHOPPING INTELLIGENCE / 02</p><h2>Technology is complex.<br/><em>Your decision shouldn’t be.</em></h2><p>We’re building a practical toolkit around the questions that matter: what’s worth buying, what’s genuinely different, and when the price makes sense.</p><div className={"featureList"}>{principles.map(p => { const Icon = p.icon; return <div className={"feature"} key={p.n}><span>{p.n}</span><i><Icon size={17}/></i><div><h3>{p.title}</h3><p>{p.text}</p></div></div>; })}</div></div>
     </section>
-    <section className={"dealsSection"} id="deals"><div className={"dealsPanel"}><div className={"dealsCopy"}><p className={"kicker"}>THE DEALS RADAR / 03</p><h2>Good deals.<br/><em>Not just red tags.</em></h2><p>Price drops mean little without context. NEXORA is being built to surface traceable offers, clear terms and the details behind every deal.</p><a href="#method">How we verify offers <ArrowUpRight size={15}/></a></div><div className={"radarVisual"}><div className={"radarCircle"}><span/><i/><i/><i/><b><AudioLines size={24}/></b></div><div className={"radarCaption"}><span>RADAR STATUS</span><b><i/> SOURCE INTEGRATION IN PROGRESS</b></div></div></div></section>
+    <section className={"dealsSection"} id="deals"><div className={"dealsPanel"}><div className={"dealsCopy"}><p className={"kicker"}>THE DEALS RADAR / 03</p><h2>Good deals.<br/><em>Not just red tags.</em></h2><p>Price drops mean little without context. NEXORA is being built to surface traceable offers, clear terms and the details behind every deal.</p><a href="#method">How we verify offers <ArrowUpRight size={15}/></a></div><div className={"radarVisual"}><div className={"radarCircle"}><span/><i/><i/><i/><b><AudioLines size={24}/></b></div><div className={"radarCaption"}><span>VERIFIED DEALS · LIVE FEED</span><b><i/> {deals.length ? deals.length + " verified offers available" : "WAITING FOR VERIFIED SOURCES"}</b></div>{deals.length > 0 && <div className={"liveDeals"}>{deals.map(deal => <article key={deal.id}><span>{deal.merchant_name}</span><b>{deal.title}</b><small>{deal.current_price_inr === null ? "Price not supplied" : "₹" + deal.current_price_inr.toLocaleString("en-IN")}</small><a href={deal.offer_url} target="_blank" rel="noreferrer">View offer ↗</a></article>)}</div>}</div></div></section>
     <section className={"methodSection"} id="method"><div className={"methodHead"}><p className={"kicker"}>THE NEXORA PROMISE / 04</p><h2>Trust is built into<br/><em>the experience.</em></h2><p>We’d rather show what we know — and what we don’t — than dress an unverified claim as a recommendation.</p></div><div className={"methodPoints"}><div><ShieldCheck/><b>Source-aware information</b><span>Product claims need a source and a freshness check.</span></div><div><BadgeCheck/><b>Clear commercial labels</b><span>Affiliate and sponsored placements will be disclosed.</span></div><div><Clock3/><b>Freshness matters</b><span>Prices and availability must carry a checked-at context.</span></div></div></section>
     <section className={"newsletter"}><div><p className={"kicker"}>STAY IN THE LOOP</p><h2>Less noise. <em>More signal.</em></h2><p>Price alerts and deal updates will be opt-in only. No surprise messages.</p></div><a href="#discover">Explore NEXORA <ArrowUpRight size={16}/></a></section>
     <footer className={"footer"}><div className={"footerTop"}><div className={"footerBrand"}><a className={"brand"} href="#"><span className={"brandMark"}><Cpu size={22}/></span><span className={"brandWord"}>NEXORA<small>TECHNOLOGY. DECODED.</small></span></a><p>Shopping intelligence for people who want to choose well — not just scroll longer.</p><span>A BASARI INITIATIVE</span></div><div className={"footerCol"}><b>EXPLORE</b><a href="#discover">Smartphones</a><a href="#discover">Audio & earbuds</a><a href="#discover">Charging gear</a><a href="#discover">Accessories</a></div><div className={"footerCol"}><b>INTELLIGENCE</b><a href="#intelligence">How comparisons work</a><a href="#deals">Deals radar</a><a href="#method">Our verification approach</a><a href="#method">Affiliate disclosure</a></div><div className={"footerCol"}><b>COMPANY</b><span>BASARI</span><span>Village Post Basari</span><span>District Chhatarpur</span><span>Madhya Pradesh 471105, India</span></div></div><div className={"footerBottom"}><span>© 2026 NEXORA · BY BASARI</span><span>BUILT FOR BETTER TECH DECISIONS ✳</span><a href="#top" onClick={e => {e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});}}>BACK TO TOP ↑</a></div></footer>
