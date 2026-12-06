@@ -23,7 +23,7 @@ export default function LaunchTracker() {
     const load = async () => {
       setLoading(true);
       try {
-        const base = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\\/+$/, "");
+        const base = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
         const params = new URLSearchParams({ device, status: confidence, limit: "30" });
         const response = await fetch(base + "/api/v1/launches?" + params.toString(), { signal: controller.signal, headers: { Accept: "application/json" } });
         if (!response.ok) { setUnavailable(true); setEntries([]); return; }
