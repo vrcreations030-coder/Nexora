@@ -38,6 +38,10 @@ export default function HomePage() {
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [deals, setDeals] = useState<Array<{id:string;title:string;description:string|null;product_name:string|null;merchant_name:string;offer_url:string;affiliate_url:string|null;current_price_inr:number|null;original_price_inr:number|null;image_url:string|null;verified_at:string}>>([]);
   const [trendingProducts, setTrendingProducts] = useState<Array<{id:string;slug:string;name:string;brand:string|null;category:string;image_url:string|null;price_inr:number|null;availability:string;source_name:string|null;affiliate_url:string|null;verified_at:string|null}>>([]);
+  const [selectedOfferProduct, setSelectedOfferProduct] = useState<{slug:string;name:string} | null>(null);
+  const [retailerOffers, setRetailerOffers] = useState<Array<{id:string;retailer_name:string;current_price_inr:number|null;original_price_inr:number|null;product_url:string;affiliate_url:string|null;image_url:string|null;availability:string;verified_at:string}>>([]);
+  const [offersLoading, setOffersLoading] = useState(false);
+
   useEffect(() => {
     const controller = new AbortController();
     const loadDeals = async () => {
@@ -90,6 +94,23 @@ export default function HomePage() {
       document.getElementById("discover")?.scrollIntoView({ behavior: "smooth" });
     }
   };
+  const openRetailerCompare = async (product: {slug:string;name:string}) => {
+    setSelectedOfferProduct(product);
+    setRetailerOffers([]);
+    setOffersLoading(true);
+    try {
+      const base = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
+      const response = await fetch(base + "/api/v1/products/" + encodeURIComponent(product.slug) + "/offers", { headers: { Accept: "application/json" } });
+      const payload = await response.json();
+      if (!response.ok || payload.success !== true || !Array.isArray(payload.data)) throw new Error("Retailer comparison is not connected yet.");
+      setRetailerOffers(payload.data);
+    } catch {
+      setNotice("Multi-store comparison will appear when verified retailer offers and the D1 database are connected.");
+    } finally {
+      setOffersLoading(false);
+      document.getElementById("retailer-comparison")?.scrollIntoView({behavior:"smooth",block:"center"});
+    }
+  };
   const toggleSaved = (id: string) => setSaved((old) => old.includes(id) ? old.filter((x) => x !== id) : [...old, id]);
   const compareProducts = products.filter((product) => compareIds.includes(product.id));
   return <main className={"site"}>
@@ -116,8 +137,9 @@ export default function HomePage() {
     </section>
     <section className="trendingHome" id="trending">
       <div className="homeSectionHeading"><div><span className="homeEyebrow">POPULAR DISCOVERIES</span><h2>Trending <em>products.</em></h2><p>Freshly verified products across the NEXORA catalogue.</p></div><a href="#discover">Browse catalogue <ArrowUpRight size={15}/></a></div>
-      {trendingProducts.length ? <div className="trendingProductGrid">{trendingProducts.map(product=><article className="trendingProductCard" key={product.id}><div className="trendingProductImage">{product.image_url ? <img src={product.image_url} alt={product.name}/> : <Smartphone size={34}/>}<span>TRENDING</span></div><div className="trendingProductInfo"><small>{product.brand ?? product.category}</small><h3>{product.name}</h3><strong>{product.price_inr === null ? "Price unavailable" : "₹"+product.price_inr.toLocaleString("en-IN")}</strong><span className="productStore">{product.source_name ?? "Verified retailer listing"}</span><button onClick={()=>{setQuery(product.name);void submitSearch(product.name);}}>Compare & explore <ArrowUpRight size={14}/></button></div></article>)}</div> : <div className="homeEmptyState"><Activity size={22}/><b>Trending products will appear here</b><span>No sample products or made-up prices. Connect verified retailer feeds to populate this section.</span></div>}
+      {trendingProducts.length ? <div className="trendingProductGrid">{trendingProducts.map(product=><article className="trendingProductCard" key={product.id}><div className="trendingProductImage">{product.image_url ? <img src={product.image_url} alt={product.name}/> : <Smartphone size={34}/>}<span>TRENDING</span></div><div className="trendingProductInfo"><small>{product.brand ?? product.category}</small><h3>{product.name}</h3><strong>{product.price_inr === null ? "Price unavailable" : "₹"+product.price_inr.toLocaleString("en-IN")}</strong><span className="productStore">{product.source_name ?? "Verified retailer listing"}</span><button onClick={()=>void openRetailerCompare(product)}>Compare stores <ArrowUpRight size={14}/></button></div></article>)}</div> : <div className="homeEmptyState"><Activity size={22}/><b>Trending products will appear here</b><span>No sample products or made-up prices. Connect verified retailer feeds to populate this section.</span></div>}
     </section>
+    {selectedOfferProduct && <section className="retailerComparePanel" id="retailer-comparison"><div className="homeSectionHeading"><div><span className="homeEyebrow">MULTI-STORE PRICE CHECK</span><h2>{selectedOfferProduct.name}</h2><p>Compare the same product across participating retailers.</p></div><button onClick={()=>setSelectedOfferProduct(null)}>Close</button></div>{offersLoading ? <div className="homeEmptyState">Checking verified retailer offers…</div> : retailerOffers.length ? <div className="retailerOfferList">{retailerOffers.map(offer=><article key={offer.id}><div><b>{offer.retailer_name}</b><small>Checked {new Date(offer.verified_at).toLocaleString("en-IN")}</small></div><strong>{offer.current_price_inr === null ? "Price unavailable" : "₹"+offer.current_price_inr.toLocaleString("en-IN")}</strong><span>{offer.availability.replaceAll("_"," ")}</span><a href={offer.affiliate_url ?? offer.product_url} target="_blank" rel="sponsored nofollow noreferrer">Visit store <ArrowUpRight size={14}/></a></article>)}</div> : <div className="homeEmptyState"><b>No verified retailer offers yet</b><span>As partner feeds are connected, Amazon, Flipkart, Myntra and other supported stores will appear here.</span></div>}</section>}
     <section className={"trustStrip"}><div><span>01</span>NO MADE-UP SPECS</div><div><span>02</span>TRANSPARENT AFFILIATE LINKS</div><div><span>03</span>SHOPPER-FIRST COMPARISONS</div><div><span>04</span>INDIA-FOCUSED DISCOVERY</div></section>
 
     <section className="seasonEdit" aria-label="Curated shopping collections"><div className="seasonEditHead"><div><span>CURATED FOR RIGHT NOW</span><h2>Shop the <em>edit.</em></h2></div><p>Fresh inspiration across the categories you love.</p></div><div className="seasonEditGrid"><button className="seasonTile seasonTileWinter" onClick={()=>{setActiveCategory("fashion");void submitSearch("Winter jackets hoodies sweaters and winter wear","fashion");}}><span>THE WINTER EDIT</span><strong>Layer up.<br/>Step out.</strong><small>Jackets · Hoodies · Shoes <ArrowUpRight size={14}/></small></button><button className="seasonTile seasonTileTech" onClick={()=>{setActiveCategory("phones");void submitSearch("Trending smartphones and gadgets","phones");}}><span>TECH THAT FITS</span><strong>Smarter tech.<br/>Better value.</strong><small>Phones · Audio · Laptops <ArrowUpRight size={14}/></small></button><button className="seasonTile seasonTileBeauty" onClick={()=>{setActiveCategory("beauty");void submitSearch("Winter skincare beauty and makeup","beauty");}}><span>BEAUTY & CARE</span><strong>Your daily<br/>feel-good.</strong><small>Skincare · Makeup · Care <ArrowUpRight size={14}/></small></button></div></section>
