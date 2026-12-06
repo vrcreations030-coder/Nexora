@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import Brand3D from "./components/Brand3D";
-import { Activity, ArrowDown, ArrowUpRight, AudioLines, BadgeCheck, BarChart3, BellRing, Bookmark, Clock3, Cpu, Filter, Gamepad2, Headphones, Heart, House, Menu, Search, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Tablet, Zap, X } from "lucide-react";
+import { Activity, ArrowDown, ArrowUpRight, AudioLines, BadgeCheck, BarChart3, BellRing, Bookmark, Clock3, Cpu, Filter, Flame, Gamepad2, GitCompareArrows, Headphones, Heart, House, Search, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Tablet, Zap, X } from "lucide-react";
 
 
 const categories = [
@@ -19,6 +19,16 @@ const categories = [
 ]
 const intents = ["Best phone under ₹30,000", "Winter jackets under ₹1,500", "Trending sneakers under ₹2,000", "Moisturizer for winter under ₹500", "ANC earbuds under ₹2,000", "Best lipstick under ₹400"];
 const categoryApiSlugs: Record<string, string> = { phones: "smartphones", laptops: "laptops", audio: "audio", fashion: "fashion", footwear: "footwear", beauty: "beauty", charging: "charging", wearables: "wearables", tablets: "tablets", home: "home-appliances", gaming: "gaming", accessories: "accessories" };
+const heroSlides = [
+  { eyebrow: "SMARTPHONE SPOTLIGHT", title: "Find your next\n5G upgrade.", description: "Explore phones by budget, brand and the features that matter — with source-checked listings.", query: "5G smartphones under 15000", cta: "Explore 5G phones" },
+  { eyebrow: "THE WINTER EDIT", title: "Layer up.\nSpend smarter.", description: "Discover jackets, hoodies, shoes and seasonal essentials across popular Indian stores.", query: "Winter jackets hoodies and shoes", cta: "Explore winter picks" },
+  { eyebrow: "EVERYDAY TECH", title: "Better sound.\nBetter value.", description: "Compare earbuds, headphones and audio essentials before choosing your next pair.", query: "Wireless earbuds under 2000", cta: "Explore audio picks" }
+];
+const searchAliases: Record<string, string> = { ifone: "iPhone", iphnoe: "iPhone", samsng: "Samsung", samung: "Samsung", onepls: "OnePlus", redme: "Redmi", realmi: "Realme", boat: "boAt", filpkart: "Flipkart", myntraa: "Myntra" };
+function correctSearchQuery(value: string): string {
+  return value.split(/(\\s+)/).map((part) => searchAliases[part.toLowerCase()] ?? part).join("");
+}
+
 const principles = [
   { n: "01", icon: BadgeCheck, title: "Evidence before hype", text: "Specifications, prices and availability should be traceable to a source — never filled in just to complete a card." },
   { n: "02", icon: BarChart3, title: "Compare what matters", text: "Put the important differences side by side, from battery and display to codec support and charging." },
@@ -29,7 +39,7 @@ export default function HomePage() {
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("all");
   const [sortOrder, setSortOrder] = useState("newest");
-  const [mobileMenu, setMobileMenu] = useState(false);
+  const [activeHeroSlide, setActiveHeroSlide] = useState(0);
   const [saved, setSaved] = useState<string[]>([]);
   const [notice, setNotice] = useState("");
   const [products, setProducts] = useState<Array<{id:string;slug:string;name:string;brand:string|null;category:string;short_description:string|null;image_url:string|null;price_inr:number|null;availability:string;source_name:string|null;source_url:string|null;affiliate_url:string|null;verified_at:string|null}>>([]);
@@ -66,14 +76,19 @@ export default function HomePage() {
     void loadDeals();
     return () => controller.abort();
   }, []);
+  useEffect(() => {
+    const timer = window.setInterval(() => setActiveHeroSlide((current) => (current + 1) % heroSlides.length), 5600);
+    return () => window.clearInterval(timer);
+  }, []);
   const visibleCategories = categories.filter((c) => activeCategory === "all" || c.id === activeCategory);
   const submitSearch = async (value: string, categoryId?: string) => {
-    const clean = value.trim();
-    if (!clean) { setNotice("Type what you are looking for — for example, best phone under ₹30,000."); return; }
+    const raw = value.trim();
+    if (!raw) { setNotice("Type what you are looking for — for example, best phone under ₹30,000."); return; }
+    const clean = correctSearchQuery(raw);
     setQuery(clean);
     setSearching(true);
     setHasSearched(true);
-    setNotice("");
+    setNotice(clean !== raw ? `Showing results for “${clean}”.` : "");
     setProducts([]);
     try {
       const base = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
@@ -113,27 +128,59 @@ export default function HomePage() {
   };
   const toggleSaved = (id: string) => setSaved((old) => old.includes(id) ? old.filter((x) => x !== id) : [...old, id]);
   const compareProducts = products.filter((product) => compareIds.includes(product.id));
-  const heroProducts = [
-    ...trendingProducts.map((p) => ({ id: "trend-" + p.id, name: p.name, image: p.image_url, price: p.price_inr, store: p.source_name ?? "Verified listing", slug: p.slug })),
-    ...deals.map((d) => ({ id: "deal-" + d.id, name: d.product_name ?? d.title, image: d.image_url, price: d.current_price_inr, store: d.merchant_name, slug: "" }))
-  ].filter((p) => p.image);
+  const featuredDeal = deals.find((deal) => deal.image_url && deal.current_price_inr !== null) ?? deals[0] ?? null;
+  const featuredSavings = featuredDeal?.original_price_inr !== null && featuredDeal?.current_price_inr !== null && featuredDeal?.original_price_inr !== undefined && featuredDeal?.current_price_inr !== undefined && featuredDeal.original_price_inr > featuredDeal.current_price_inr
+    ? featuredDeal.original_price_inr - featuredDeal.current_price_inr
+    : null;
+  const featuredSavingsPercent = featuredSavings !== null && featuredDeal?.original_price_inr
+    ? Math.round((featuredSavings / featuredDeal.original_price_inr) * 100)
+    : null;
   return <main className={"site"}>
     <div className="trendTicker" aria-label="Popular shopping searches"><div className="tickerLead"><span className="tickerPulse"/> SHOPPING INSPIRATION</div><div className="tickerTrack"><div className="tickerItems">{["Winter jackets & hoodies","Budget smartphones","Trending sneakers","Winter skincare","Wireless earbuds","Laptop launch watch","Beauty & makeup","Winter jackets & hoodies","Budget smartphones","Trending sneakers","Winter skincare","Wireless earbuds","Laptop launch watch","Beauty & makeup"].map((item,i)=><button key={item+"-"+i} onClick={()=>submitSearch(item)}><b>{String(i+1).padStart(2,"0")}</b>{item}<ArrowUpRight size={11}/></button>)}</div></div><span className="tickerStatus">SEARCH IDEAS</span></div>
     <header className={"header"} id="top">
-      <a className={"brand"} href="#"><Brand3D size={46}/><span className={"brandWord"}>NEXORA<small>DISCOVER BETTER · SHOP SMARTER</small></span></a>
-      <form className="headerSearch" onSubmit={(e)=>{e.preventDefault();submitSearch(query);}}><Search size={17}/><input aria-label="Search products and deals" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search products, brands, categories and deals"/><button type="submit">Search</button></form>
-      <div className={"headerActions"}><button className={"iconButton"} onClick={() => setNotice(saved.length ? saved.length + " category shortcuts saved in this preview." : "Your saved list is empty in this preview.")} aria-label="Saved categories"><Bookmark size={18}/><span>{saved.length}</span><small>Saved</small></button><a className={"headerCta"} href="#deals">Hot deals <Zap size={15}/></a><button className={"menuButton"} onClick={() => setMobileMenu(!mobileMenu)} aria-label="Toggle menu">{mobileMenu ? <X/> : <Menu/>}</button></div>
+      <a className={"brand"} href="/" aria-label="NEXORA home"><Brand3D size={44}/><span className={"brandWord"}>NEXORA<small>DISCOVER BETTER · SHOP SMARTER</small></span><Sparkles className="brandSpark" size={15}/></a>
+      <form className="headerSearch" onSubmit={(e)=>{e.preventDefault();void submitSearch(query);}} role="search"><Search size={18}/><input id="header-search" aria-label="Search products and deals" autoComplete="off" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search mobiles, fashion, beauty, brands & deals"/><button type="submit">Search</button></form>
+      <div className={"headerActions"}><a className={"headerCta"} href="#deals"><Flame size={16}/> Hot Deals</a><button className={"iconButton"} onClick={() => setNotice(saved.length ? saved.length + " saved category shortcuts in this preview." : "Your saved list is empty. Save a category to find it here.")} aria-label="Saved items"><Bookmark size={18}/><span>{saved.length}</span><small>Saved</small></button></div>
     </header>
-    <nav className={mobileMenu ? "shopNav shopNavOpen" : "shopNav"} aria-label="Main shopping navigation"><div className="shopNavInner"><a className="shopNavHome" href="/">Home</a><details className="departmentsMenu"><summary>Departments <span>⌄</span></summary><div className="megaMenuPanel"><div><b>TECH & ELECTRONICS</b><a href="#categories" onClick={()=>{setActiveCategory("phones");void submitSearch("Mobiles","phones");}}>Mobiles & smartphones</a><a href="#categories" onClick={()=>{setActiveCategory("laptops");void submitSearch("Laptops","laptops");}}>Laptops & tablets</a><a href="#categories" onClick={()=>{setActiveCategory("audio");void submitSearch("Audio & earbuds","audio");}}>Audio & earbuds</a><a href="#categories" onClick={()=>{setActiveCategory("gaming");void submitSearch("Gaming","gaming");}}>Gaming & accessories</a></div><div><b>FASHION & FOOTWEAR</b><a href="#categories" onClick={()=>{setActiveCategory("fashion");void submitSearch("Men's and women's fashion","fashion");}}>Men's & women's fashion</a><a href="#categories" onClick={()=>{setActiveCategory("footwear");void submitSearch("Shoes and sneakers","footwear");}}>Shoes & sneakers</a><a href="#categories" onClick={()=>{setActiveCategory("fashion");void submitSearch("Winter wear","fashion");}}>Winter wear & essentials</a></div><div><b>BEAUTY & LIVING</b><a href="#categories" onClick={()=>{setActiveCategory("beauty");void submitSearch("Beauty and skincare","beauty");}}>Beauty & skincare</a><a href="#categories" onClick={()=>{setActiveCategory("home");void submitSearch("Home and living","home");}}>Home & living</a><a href="#categories" onClick={()=>{setActiveCategory("accessories");void submitSearch("Everyday accessories","accessories");}}>Everyday accessories</a></div><aside><span>THE NEXORA EDIT</span><strong>Find your next favourite.</strong><p>Browse curated departments and compare retailer offers.</p><a href="#discover">Explore all categories ↗</a></aside></div></details><a href="#deals">Today's Deals</a><a href="#discover">Compare Prices</a><a href="#intelligence">Price Tracker</a><a href="/launch-tracker">Launch Watch</a><span className="navSpacer"/><span className="navPromise"><ShieldCheck size={13}/> VERIFIED-FIRST SHOPPING</span></div></nav>
-    <div className="category-nav" id="categories"><div className="category-nav-inner">{([["Mobiles","phones"],["Laptops","laptops"],["Men's fashion","fashion"],["Women's fashion","fashion"],["Shoes","footwear"],["Beauty","beauty"],["Audio","audio"],["Tablets","tablets"],["Home & living","home"],["Gaming","gaming"],["Wearables","wearables"],["Accessories","accessories"]] as const).map(([label,id])=><button key={label} onClick={()=>{setActiveCategory(id);void submitSearch(label,id);}}>{label}</button>)}<a href="#discover">All categories <ArrowUpRight size={13}/></a></div></div>
-    <section className={"hero"}>
-      <img className={"heroImage"} src="/images/nexora-hero.png" alt="Premium consumer technology products in a dark sapphire studio"/>
+    <nav className="shopNav" aria-label="Shop categories" id="categories"><div className="shopNavInner">
+      <button onClick={()=>{setActiveCategory("phones");void submitSearch("Mobiles","phones");}}>Mobiles</button>
+      <button onClick={()=>{setActiveCategory("laptops");void submitSearch("Laptops","laptops");}}>Laptops</button>
+      <button onClick={()=>{setActiveCategory("fashion");void submitSearch("Fashion and winter wear","fashion");}}>Fashion</button>
+      <button onClick={()=>{setActiveCategory("beauty");void submitSearch("Beauty and skincare","beauty");}}>Beauty</button>
+      <button onClick={()=>{setActiveCategory("audio");void submitSearch("Audio and earbuds","audio");}}>Audio</button>
+      <button onClick={()=>{setActiveCategory("home");void submitSearch("Home appliances","home");}}>Appliances</button>
+      <a className="navHotLink" href="#deals"><Flame size={14}/> Today's Deals</a>
+    </div></nav>
+    <section className="hero heroRetail" aria-label="Featured shopping campaigns">
+      <img className={"heroImage"} src="/images/nexora-hero.png" alt="NEXORA shopping campaign backdrop"/>
       <div className={"heroVeil"}/>
-      <div className={"heroContent"}><div className={"eyebrow"}><span className={"eyebrowLine"}/> SMARTER SHOPPING STARTS HERE <span className={"eyebrowNo"}>INDIA / 001</span></div><h1>Discover better.<br/><em>Shop with confidence.</em></h1><p className={"heroLead"}>Explore products across technology, fashion, beauty and everyday essentials. Compare available retailer offers, review source-checked details and find value that fits your needs.</p>
-        <form className={"searchBox"} onSubmit={(e) => { e.preventDefault(); submitSearch(query); }}><Search size={19}/><input aria-label="Search products" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search products, brands or categories"/><button type="submit">Explore deals <ArrowUpRight size={16}/></button></form>
-        <div className={"heroMeta"}><span><ShieldCheck size={14}/> Source-checked offers</span><span><BarChart3 size={14}/> Compare retailer prices</span><span><BellRing size={14}/> Smarter price research</span></div>
+      <div className="heroCampaign" key={activeHeroSlide}>
+        <div className="eyebrow"><span className="eyebrowLine"/> {heroSlides[activeHeroSlide].eyebrow} <span className="eyebrowNo">NEXORA / INDIA</span></div>
+        <h1>{heroSlides[activeHeroSlide].title.split("\\n").map((line,index)=><span key={line}>{line}{index===0&&<br/>}</span>)}</h1>
+        <p className="heroLead">{heroSlides[activeHeroSlide].description}</p>
+        <button className="heroGrabDeal" onClick={()=>void submitSearch(heroSlides[activeHeroSlide].query)}>{heroSlides[activeHeroSlide].cta} <ArrowUpRight size={17}/></button>
+        <div className="heroSlideControls" aria-label="Campaign slides">
+          {heroSlides.map((slide,index)=><button key={slide.eyebrow} className={activeHeroSlide===index?"active":""} aria-label={`Show campaign ${index+1}`} onClick={()=>setActiveHeroSlide(index)}/>)}
+          <span>0{activeHeroSlide+1} / 0{heroSlides.length}</span>
+        </div>
+        <div className="heroMeta"><span><ShieldCheck size={14}/> Source-checked listings</span><span><BarChart3 size={14}/> Compare store offers</span></div>
       </div>
-      <div className="heroProductShowcase" aria-label="Featured products auto-scrolling carousel"><div className="heroShowcaseTop"><span><i/> DISCOVERING NOW</span><small>FEATURED FINDS</small></div>{heroProducts.length ? <div className="heroProductViewport"><div className="heroProductTrack">{[...heroProducts,...heroProducts].map((product,index)=><button className="heroProductCard" key={product.id+"-"+index} onClick={()=>{setQuery(product.name);void submitSearch(product.name);}}><span className="heroProductImage"><img src={product.image!} alt={product.name} loading={index>3?"lazy":"eager"}/><i>EXPLORE</i></span><span className="heroProductDetails"><small>{product.store}</small><b>{product.name}</b><strong>{product.price === null ? "View latest price" : "₹"+product.price.toLocaleString("en-IN")}</strong></span></button>)}</div></div> : <div className="heroProductEmpty"><ShoppingBag size={27}/><b>Your next great find.</b><span>Verified product picks will animate here as retailer feeds connect.</span></div>}<div className="heroShowcaseFoot"><span>PRODUCT DISCOVERY</span><span>SCROLLING PICKS <ArrowUpRight size={12}/></span></div></div><a className={"scrollCue"} href="#discover"><span>SCROLL TO DISCOVER</span><ArrowDown size={14}/></a>
+      <aside className="heroDealOfDay" aria-label="Deal of the day">
+        <div className="dealDayTop"><span><i/> DEAL OF THE DAY</span><small>{featuredDeal ? "VERIFIED OFFER" : "CURATED DISCOVERY"}</small></div>
+        {featuredDeal ? <>
+          <div className="dealDayImage">{featuredDeal.image_url ? <img src={featuredDeal.image_url} alt={featuredDeal.product_name ?? featuredDeal.title}/> : <ShoppingBag size={34}/>}</div>
+          <div className="dealDayInfo"><small>{featuredDeal.merchant_name}</small><h2>{featuredDeal.product_name ?? featuredDeal.title}</h2>
+            <div className="dealDayPrices"><strong>{featuredDeal.current_price_inr === null ? "Check store price" : "₹"+featuredDeal.current_price_inr.toLocaleString("en-IN")}</strong>{featuredDeal.original_price_inr !== null && featuredDeal.current_price_inr !== null && featuredDeal.original_price_inr > featuredDeal.current_price_inr && <del>₹{featuredDeal.original_price_inr.toLocaleString("en-IN")}</del>}</div>
+            {featuredSavingsPercent !== null && <span className="dealSavings">SAVE {featuredSavingsPercent}% · ₹{featuredSavings?.toLocaleString("en-IN")}</span>}
+            <small className="dealVerifiedAt">Source checked {new Date(featuredDeal.verified_at).toLocaleDateString("en-IN")}</small>
+            <a href={featuredDeal.affiliate_url ?? featuredDeal.offer_url} target="_blank" rel="sponsored nofollow noreferrer" className="dealDayButton">Check verified deal <ArrowUpRight size={15}/></a>
+          </div>
+        </> : <div className="dealDayEmpty"><div className="dealDayEmptyIcon"><Sparkles size={26}/></div><h2>Your next deal discovery.</h2><p>Verified retailer offers will appear here when live partner data is connected. No guessed prices or countdowns.</p><a href="#deals">Explore deal section <ArrowUpRight size={14}/></a></div>}
+      </aside>
+    </section>
+    <section className="popularSearchStrip" aria-label="Popular searches">
+      <div><span className="popularSearchLabel">POPULAR SEARCHES</span><b>What are you shopping for?</b></div>
+      <div className="popularSearchPills">{intents.map(item=><button key={item} onClick={()=>void submitSearch(item)}>{item}<ArrowUpRight size={12}/></button>)}</div>
     </section>
     <section className="homeDeals" id="deals">
       <div className="homeSectionHeading"><div><span className="homeEyebrow">DEALS & OFFERS</span><h2>Offers worth <em>a closer look.</em></h2><p>Explore published offers with retailer details and the latest available source checks.</p></div><a href="#discover">Explore catalogue <ArrowUpRight size={15}/></a></div>
@@ -156,7 +203,6 @@ export default function HomePage() {
       {notice && <div className={"notice"} role="status"><span>{notice}</span><button onClick={() => setNotice("")} aria-label="Dismiss"><X size={15}/></button></div>}
       {compareIds.length > 0 && <div className={"compareTray"}><span>{compareIds.length} of 3 products selected</span><button disabled={compareIds.length < 2} onClick={() => document.getElementById("compare-results")?.scrollIntoView({behavior:"smooth"})}>Compare now</button><button onClick={() => setCompareIds([])}>Clear</button></div>}
       {compareProducts.length >= 2 && <section className={"comparisonPanel"} id="compare-results"><div className={"resultsHeading"}><div><p className={"kicker"}>SIDE BY SIDE</p><h3>Product comparison</h3></div><span>Only verified fields shown</span></div><div className={"comparisonTable"}><div className={"comparisonLabel"}>PRODUCT</div>{compareProducts.map(p => <b key={p.id}>{p.name}</b>)}<div className={"comparisonLabel"}>BRAND</div>{compareProducts.map(p => <span key={p.id}>{p.brand ?? "Not supplied"}</span>)}<div className={"comparisonLabel"}>CATEGORY</div>{compareProducts.map(p => <span key={p.id}>{p.category}</span>)}<div className={"comparisonLabel"}>CURRENT PRICE</div>{compareProducts.map(p => <span key={p.id}>{p.price_inr === null ? "Not supplied" : "₹" + p.price_inr.toLocaleString("en-IN")}</span>)}<div className={"comparisonLabel"}>AVAILABILITY</div>{compareProducts.map(p => <span key={p.id}>{p.availability.replaceAll("_"," ")}</span>)}<div className={"comparisonLabel"}>VERIFIED SOURCE</div>{compareProducts.map(p => <span key={p.id}>{p.source_url ? <a href={p.source_url} target="_blank" rel="noreferrer">{p.source_name ?? "Open source"} ↗</a> : "Not supplied"}</span>)}</div></section>}
-      <div className={"intentBlock"}><div><p className={"kicker"}>NEED A LITTLE INSPIRATION?</p><h3>Start with a <em>popular search.</em></h3></div><div>{intents.map(item => <button key={item} onClick={() => submitSearch(item)}>{item}<ArrowUpRight size={13}/></button>)}</div></div>
     </section>
     <section className={"intelligence"} id="intelligence"><div className={"intelVisual"}><div className={"orbit"}/><div className={"orbitTwo"}/><div className={"intelCore"}><Sparkles size={34}/><span>NEXORA<br/>INTELLIGENCE</span></div><div className={"floatTag"}><i/> VERIFIED DATA FIRST</div><div className={"floatMetric"}><span>THE SIGNAL</span><b>Clarity over clutter.</b></div></div>
       <div className={"intelCopy"}><p className={"kicker"}>BUYING WITH CLARITY / 02</p><h2>Better information.<br/><em>More confident decisions.</em></h2><p>NEXORA brings product research, side-by-side comparisons and price context together to help you evaluate your options before you buy.</p><div className={"featureList"}>{principles.map(p => { const Icon = p.icon; return <div className={"feature"} key={p.n}><span>{p.n}</span><i><Icon size={17}/></i><div><h3>{p.title}</h3><p>{p.text}</p></div></div>; })}</div></div>
@@ -184,5 +230,12 @@ export default function HomePage() {
       </div>
       <div className="footerBottom"><span>© 2026 NEXORA BY BASARI. ALL RIGHTS RESERVED.</span><span>DISCOVER BETTER · SHOP SMARTER</span><a href="#top" onClick={e => {e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});}}>BACK TO TOP ↑</a></div>
     </footer>
+    <nav className="mobileBottomNav" aria-label="Quick shopping navigation">
+      <button onClick={()=>window.scrollTo({top:0,behavior:"smooth"})}><House size={19}/><span>Home</span></button>
+      <button onClick={()=>{document.getElementById("header-search")?.focus();window.scrollTo({top:0,behavior:"smooth"});}}><Search size={19}/><span>Search</span></button>
+      <button className="mobileDealsTab" onClick={()=>document.getElementById("deals")?.scrollIntoView({behavior:"smooth"})}><Flame size={19}/><span>Hot Deals</span></button>
+      <button onClick={()=>{document.getElementById(compareIds.length>=2?"compare-results":"discover")?.scrollIntoView({behavior:"smooth"});if(compareIds.length<2)setNotice("Select at least two verified products to compare.");}}><GitCompareArrows size={19}/><span>Compare</span></button>
+      <button onClick={()=>{setNotice(saved.length?saved.length+" saved category shortcuts in this preview.":"Your saved list is empty. Save a category to find it here.");document.getElementById("discover")?.scrollIntoView({behavior:"smooth"});}}><Bookmark size={19}/><span>Saved</span></button>
+    </nav>
   </main>;
 }
