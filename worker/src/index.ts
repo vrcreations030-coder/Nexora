@@ -1,47 +1,35 @@
-
 import { Router } from "./utils/router";
 import { applySecurityHeaders } from "./middleware/security";
-import {
-  applyCorsHeaders,
-  handleCorsPreflight,
-} from "./middleware/cors";
+import { applyCorsHeaders, handleCorsPreflight } from "./middleware/cors";
 import { handleError } from "./utils/errors";
 import { healthRoute } from "./routes/health";
+import { productsRoute } from "./routes/products";
+import { dealsRoute } from "./routes/deals";
 
 interface Env {
   APP_ENV?: string;
   FRONTEND_ORIGIN?: string;
+  DB?: D1Database;
 }
 
 const router = new Router<Env>();
-
-router.get("/api/v1/health", ({ request, env }) => {
-  return healthRoute(request, env);
-});
+router.get("/api/v1/health", ({ request, env }) => healthRoute(request, env));
+router.get("/api/v1/products", ({ request, env }) => productsRoute(request, env));
+router.get("/api/v1/deals", ({ request, env }) => dealsRoute(request, env));
 
 export default {
-  async fetch(
-    request: Request,
-    env: Env
-  ): Promise<Response> {
+  async fetch(request: Request, env: Env): Promise<Response> {
     try {
       let response: Response;
-
       if (request.method === "OPTIONS") {
         response = handleCorsPreflight(request, env);
       } else {
         response = await router.handle(request, env);
       }
-
       response = applyCorsHeaders(request, response, env);
       return applySecurityHeaders(response);
     } catch (error) {
-      const response = applyCorsHeaders(
-        request,
-        handleError(error),
-        env
-      );
-
+      const response = applyCorsHeaders(request, handleError(error), env);
       return applySecurityHeaders(response);
     }
   },
