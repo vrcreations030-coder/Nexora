@@ -21,13 +21,34 @@ export default function HomePage() {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [saved, setSaved] = useState<string[]>([]);
   const [notice, setNotice] = useState("");
+  const [products, setProducts] = useState<Array<{id:string;slug:string;name:string;brand:string|null;category:string;short_description:string|null;image_url:string|null;price_inr:number|null;availability:string;source_name:string|null;source_url:string|null;affiliate_url:string|null;verified_at:string|null}>>([]);
+  const [searching, setSearching] = useState(false);
+  const [hasSearched, setHasSearched] = useState(false);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
   const visibleCategories = categories.filter((c) => activeCategory === "all" || c.id === activeCategory);
-  const submitSearch = (value: string) => {
+  const submitSearch = async (value: string) => {
     const clean = value.trim();
     if (!clean) { setNotice("Type what you are looking for — for example, best phone under ₹30,000."); return; }
     setQuery(clean);
-    setNotice("Search received. Verified catalogue sources are being connected before live product results are shown.");
-    document.getElementById("discover")?.scrollIntoView({ behavior: "smooth" });
+    setSearching(true);
+    setHasSearched(true);
+    setNotice("");
+    setProducts([]);
+    try {
+      const base = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
+      const response = await fetch(base + "/api/v1/products?q=" + encodeURIComponent(clean) + "&limit=24", { headers: { Accept: "application/json" } });
+      const payload = await response.json();
+      if (!response.ok || payload.success !== true || !Array.isArray(payload.data)) {
+        throw new Error(payload.error?.message ?? "Catalogue service is not available yet.");
+      }
+      setProducts(payload.data);
+      if (payload.data.length === 0) setNotice("No verified products match this search yet. We only show products after source verification.");
+    } catch {
+      setNotice("Live catalogue is not connected yet. The search interface is ready; D1 and verified product sources still need to be connected.");
+    } finally {
+      setSearching(false);
+      document.getElementById("discover")?.scrollIntoView({ behavior: "smooth" });
+    }
   };
   const toggleSaved = (id: string) => setSaved((old) => old.includes(id) ? old.filter((x) => x !== id) : [...old, id]);
   return <main className={"site"}>
@@ -51,7 +72,10 @@ export default function HomePage() {
       <div className={"sectionTop"}><div><p className={"kicker"}>THE CATALOGUE / 01</p><h2>Find your next <em>essential.</em></h2><p className={"sectionLead"}>Start with what you need. We’ll help you make sense of the details.</p></div><span className={"sectionMark"}>N / 01</span></div>
       <div className={"filterBar"}><span><Filter size={14}/> BROWSE BY CATEGORY</span><div>{["all", ...categories.map(c => c.id)].map((id) => <button key={id} className={activeCategory === id ? "filterActive" : ""} onClick={() => setActiveCategory(id)}>{id === "all" ? "All categories" : categories.find(c => c.id === id)?.title}</button>)}</div></div>
       <div className={"categoryGrid"}>{visibleCategories.map((c, i) => <article className={"categoryCard"} key={c.id}><div className={"categoryImageWrap"}><img src={c.image} alt={c.title} loading="lazy"/><div className={"imageShade"}/><span className={"categoryNumber"}>0{i + 1}</span><button className={saved.includes(c.id) ? "savedButton" : "saveButton"} aria-label="Save category" onClick={() => toggleSaved(c.id)}><Heart size={16} fill={saved.includes(c.id) ? "currentColor" : "none"}/></button><div className={"categoryImageTitle"}><span>{c.eyebrow}</span><h3>{c.title}</h3></div></div><div className={"categoryInfo"}><p>{c.description}</p><button onClick={() => { setActiveCategory(c.id); setNotice(c.title + ": verified product listings will appear once catalogue sources are connected."); }}>Explore category <ArrowUpRight size={15}/></button></div></article>)}</div>
+      {searching && <div className={"notice"} role="status">Checking verified catalogue sources…</div>}
+      {hasSearched && !searching && products.length > 0 && <section className={"resultsPanel"} aria-live="polite"><div className={"resultsHeading"}><div><p className={"kicker"}>VERIFIED MATCHES</p><h3>Search results</h3></div><span>{products.length} products</span></div><div className={"resultsGrid"}>{products.map((product) => <article className={"resultCard"} key={product.id}><div className={"resultImage"}>{product.image_url ? <img src={product.image_url} alt={product.name} loading="lazy"/> : <Smartphone size={28}/>}</div><div className={"resultDetails"}><span>{product.brand ?? product.category}</span><h4>{product.name}</h4><p>{product.short_description ?? "Verified product listing"}</p><div className={"resultMeta"}>{product.price_inr === null ? "Price not supplied" : "₹" + product.price_inr.toLocaleString("en-IN")} · {product.availability.replaceAll("_"," ")}</div><small><BadgeCheck size={12}/> Source checked {product.verified_at ? new Date(product.verified_at).toLocaleDateString("en-IN") : "date unavailable"}</small>{product.source_url && <a href={product.source_url} target="_blank" rel="noreferrer">View source ↗</a>}{product.affiliate_url && <a href={product.affiliate_url} target="_blank" rel="sponsored nofollow noreferrer">Affiliate link · disclosed ↗</a>}</div><button className={"compareToggle"} onClick={() => setCompareIds(old => old.includes(product.id) ? old.filter(id => id !== product.id) : old.length < 3 ? [...old, product.id] : old)}>{compareIds.includes(product.id) ? "Added to compare ✓" : "Add to compare +"}</button></article>)}</div></section>}
       {notice && <div className={"notice"} role="status"><span>{notice}</span><button onClick={() => setNotice("")} aria-label="Dismiss"><X size={15}/></button></div>}
+      {compareIds.length > 0 && <div className={"compareTray"}><span>{compareIds.length} of 3 products selected</span><button onClick={() => setCompareIds([])}>Clear selection</button></div>}
       <div className={"intentBlock"}><div><p className={"kicker"}>NOT SURE WHERE TO START?</p><h3>Try a smarter <em>search.</em></h3></div><div>{intents.map(item => <button key={item} onClick={() => submitSearch(item)}>{item}<ArrowUpRight size={13}/></button>)}</div></div>
     </section>
     <section className={"intelligence"} id="intelligence"><div className={"intelVisual"}><div className={"orbit"}/><div className={"orbitTwo"}/><div className={"intelCore"}><Sparkles size={34}/><span>NEXORA<br/>INTELLIGENCE</span></div><div className={"floatTag"}><i/> VERIFIED DATA FIRST</div><div className={"floatMetric"}><span>THE SIGNAL</span><b>Clarity over clutter.</b></div></div>
