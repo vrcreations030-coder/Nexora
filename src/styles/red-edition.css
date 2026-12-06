@@ -167,3 +167,11 @@ body,.site{background:var(--nx-pearl);color:var(--nx-ink);font-family:'Plus Jaka
  .header,.shopNav,.nx-cube,.nx-magnetic,.heroDealOfDay,.heroGrabDeal{transition:none!important}
  .brand:hover .nx-cube-logo .nx-cube,.footer-brand-lockup:hover .nx-cube{transform:rotateX(-25deg) rotateY(35deg)}
 }
+
+/* Native details/summary mega-menu interaction */
+.megaNavItem>summary{display:inline-flex;align-items:center;gap:6px;height:100%;padding:0;list-style:none;color:var(--nx-muted);font:800 9px 'Plus Jakarta Sans',sans-serif;white-space:nowrap;cursor:pointer}
+.megaNavItem>summary::-webkit-details-marker{display:none}
+.megaNavItem>summary:hover,.megaNavItem[open]>summary{color:var(--nx-red)}
+.megaNavItem[open] .megaMenuPanel{display:grid}
+.megaMenuPanel aside button{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:7px;background:var(--nx-red);color:#fff;padding:8px 10px;font-size:8px;font-weight:900;cursor:pointer}
+@media(max-width:700px){.megaNavItem>summary{font-size:9px}.megaMenuPanel{display:none!important}}
