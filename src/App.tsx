@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import Brand3D from "./components/Brand3D";
-import { Activity, ArrowUpRight, AudioLines, BadgeCheck, BarChart3, BellRing, Bookmark, Clock3, Cpu, Filter, Flame, Gamepad2, GitCompareArrows, Headphones, Heart, House, Search, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Tablet, Zap, X, Share2, Bell } from "lucide-react";
+import { Activity, ArrowUpRight, AudioLines, BadgeCheck, BarChart3, BellRing, Bookmark, Clock3, Cpu, Filter, Flame, Gamepad2, GitCompareArrows, Headphones, Heart, House, Search, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Tablet, Zap, X, Share2, Bell, Moon, Sun, Mic, Command, ChevronDown } from "lucide-react";
 
 
 const categories = [
@@ -37,6 +37,11 @@ const principles = [
 
 export default function HomePage() {
   const [query, setQuery] = useState("");
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [headerHidden, setHeaderHidden] = useState(false);
+  const [openMega, setOpenMega] = useState<string | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [recentSearches, setRecentSearches] = useState<string[]>([]);
   const [activeCategory, setActiveCategory] = useState("all");
   const [sortOrder, setSortOrder] = useState("newest");
   const [activeHeroSlide, setActiveHeroSlide] = useState(0);
@@ -82,12 +87,61 @@ export default function HomePage() {
     const timer = window.setInterval(() => setActiveHeroSlide((current) => (current + 1) % heroSlides.length), 5600);
     return () => window.clearInterval(timer);
   }, []);
+  useEffect(() => {
+    try {
+      const savedTheme = window.localStorage.getItem("nexora-theme");
+      if (savedTheme === "dark" || savedTheme === "light") setTheme(savedTheme);
+      const recent = JSON.parse(window.localStorage.getItem("nexora-recent-searches") ?? "[]");
+      if (Array.isArray(recent)) setRecentSearches(recent.filter((item): item is string => typeof item === "string").slice(0, 5));
+    } catch { /* Storage can be unavailable in private browsing. */ }
+  }, []);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try { window.localStorage.setItem("nexora-theme", theme); } catch { /* Theme still works for this session. */ }
+  }, [theme]);
+  useEffect(() => {
+    let previousY = window.scrollY;
+    const onScroll = () => {
+      const currentY = window.scrollY;
+      if (currentY < 72 || currentY < previousY - 5) setHeaderHidden(false);
+      else if (currentY > previousY + 8 && currentY > 150) { setHeaderHidden(true); setOpenMega(null); }
+      previousY = currentY;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") { event.preventDefault(); setSearchOpen(true); document.getElementById("header-search")?.focus(); }
+      if (event.key === "Escape") { setSearchOpen(false); setOpenMega(null); }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+  useEffect(() => {
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+    const onPointerMove = (event: PointerEvent) => {
+      document.querySelectorAll<HTMLElement>(".heroRetail, .footer").forEach((node) => {
+        const rect = node.getBoundingClientRect();
+        node.style.setProperty("--spot-x", (event.clientX - rect.left) + "px");
+        node.style.setProperty("--spot-y", (event.clientY - rect.top) + "px");
+      });
+    };
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onPointerMove);
+  }, []);
   const visibleCategories = categories.filter((c) => activeCategory === "all" || c.id === activeCategory);
   const submitSearch = async (value: string, categoryId?: string) => {
     const raw = value.trim();
     if (!raw) { setNotice("Type what you are looking for — for example, best phone under ₹30,000."); return; }
     const clean = correctSearchQuery(raw);
     setQuery(clean);
+    setSearchOpen(false);
+    setRecentSearches((old) => {
+      const next = [clean, ...old.filter((item) => item.toLowerCase() !== clean.toLowerCase())].slice(0, 5);
+      try { window.localStorage.setItem("nexora-recent-searches", JSON.stringify(next)); } catch { /* Search still proceeds without persistence. */ }
+      return next;
+    });
     setSearching(true);
     setHasSearched(true);
     setNotice(clean !== raw ? `Showing results for “${clean}”.` : "");
