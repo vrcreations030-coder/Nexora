@@ -1,8 +1,8 @@
-
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 import App from "./App";
+import AdminDashboard from "./admin/AdminDashboard";
 import "./styles/index.css";
 
 const ROOT_ELEMENT_ID = "root";
@@ -17,10 +17,11 @@ function bootstrapApplication(): void {
   }
 
   const root = createRoot(rootElement);
+  const isAdminRoute = window.location.pathname.replace(/\\/+$/, "") === "/admin";
 
   root.render(
     <StrictMode>
-      <App />
+      {isAdminRoute ? <AdminDashboard /> : <App />}
     </StrictMode>
   );
 }
