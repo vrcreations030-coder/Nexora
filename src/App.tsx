@@ -17,7 +17,7 @@ const categories = [
   { id: "accessories", title: "Accessories", eyebrow: "THE FINISHING TOUCH", description: "Useful everyday accessories and lifestyle essentials.", image: "/images/category-accessories.png", icon: ShoppingBag },
 ]
 const intents = ["Best phone under ₹30,000", "Winter jackets under ₹1,500", "Trending sneakers under ₹2,000", "Moisturizer for winter under ₹500", "ANC earbuds under ₹2,000", "Best lipstick under ₹400"];
-const principles = [
+const categoryApiSlugs: Record<string, string> = { phones: "smartphones", laptops: "laptops", audio: "audio", fashion: "fashion", footwear: "footwear", beauty: "beauty", charging: "charging", wearables: "wearables", tablets: "tablets", home: "home-appliances", gaming: "gaming", accessories: "accessories" };\nconst principles = [
   { n: "01", icon: BadgeCheck, title: "Evidence before hype", text: "Specifications, prices and availability should be traceable to a source — never filled in just to complete a card." },
   { n: "02", icon: BarChart3, title: "Compare what matters", text: "Put the important differences side by side, from battery and display to codec support and charging." },
   { n: "03", icon: BellRing, title: "Know when prices move", text: "Follow a product and get an alert when a verified price crosses the target you choose." },
@@ -49,7 +49,7 @@ export default function HomePage() {
     return () => controller.abort();
   }, []);
   const visibleCategories = categories.filter((c) => activeCategory === "all" || c.id === activeCategory);
-  const submitSearch = async (value: string) => {
+  const submitSearch = async (value: string, categoryId?: string) => {
     const clean = value.trim();
     if (!clean) { setNotice("Type what you are looking for — for example, best phone under ₹30,000."); return; }
     setQuery(clean);
@@ -59,7 +59,7 @@ export default function HomePage() {
     setProducts([]);
     try {
       const base = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
-      const response = await fetch(base + "/api/v1/products?q=" + encodeURIComponent(clean) + "&limit=24", { headers: { Accept: "application/json" } });
+      const params = new URLSearchParams({ q: clean, limit: "24" });\n      const selectedCategory = categoryId ?? (activeCategory === "all" ? "" : activeCategory);\n      if (selectedCategory && categoryApiSlugs[selectedCategory]) params.set("category", categoryApiSlugs[selectedCategory]);\n      const response = await fetch(base + "/api/v1/products?" + params.toString(), { headers: { Accept: "application/json" } });
       const payload = await response.json();
       if (!response.ok || payload.success !== true || !Array.isArray(payload.data)) {
         throw new Error(payload.error?.message ?? "Catalogue service is not available yet.");
@@ -95,7 +95,7 @@ export default function HomePage() {
     <section className={"discover"} id="discover">
       <div className={"sectionTop"}><div><p className={"kicker"}>THE CATALOGUE / 01</p><h2>Find your next <em>essential.</em></h2><p className={"sectionLead"}>Start with what you need. We’ll help you make sense of the details.</p></div><span className={"sectionMark"}>N / 01</span></div>
       <div className={"filterBar"}><span><Filter size={14}/> BROWSE BY CATEGORY</span><div>{["all", ...categories.map(c => c.id)].map((id) => <button key={id} className={activeCategory === id ? "filterActive" : ""} onClick={() => setActiveCategory(id)}>{id === "all" ? "All categories" : categories.find(c => c.id === id)?.title}</button>)}</div></div>
-      <div className={"categoryGrid"}>{visibleCategories.map((c, i) => <article className={"categoryCard"} key={c.id}><div className={"categoryImageWrap"}><img src={c.image} alt={c.title} loading="lazy"/><div className={"imageShade"}/><span className={"categoryNumber"}>0{i + 1}</span><button className={saved.includes(c.id) ? "savedButton" : "saveButton"} aria-label="Save category" onClick={() => toggleSaved(c.id)}><Heart size={16} fill={saved.includes(c.id) ? "currentColor" : "none"}/></button><div className={"categoryImageTitle"}><span>{c.eyebrow}</span><h3>{c.title}</h3></div></div><div className={"categoryInfo"}><p>{c.description}</p><button onClick={() => { setActiveCategory(c.id); setNotice(c.title + ": verified product listings will appear once catalogue sources are connected."); }}>Explore category <ArrowUpRight size={15}/></button></div></article>)}</div>
+      <div className={"categoryGrid"}>{visibleCategories.map((c, i) => <article className={"categoryCard"} key={c.id}><div className={"categoryImageWrap"}><img src={c.image} alt={c.title} loading="lazy"/><div className={"imageShade"}/><span className={"categoryNumber"}>0{i + 1}</span><button className={saved.includes(c.id) ? "savedButton" : "saveButton"} aria-label="Save category" onClick={() => toggleSaved(c.id)}><Heart size={16} fill={saved.includes(c.id) ? "currentColor" : "none"}/></button><div className={"categoryImageTitle"}><span>{c.eyebrow}</span><h3>{c.title}</h3></div></div><div className={"categoryInfo"}><p>{c.description}</p><button onClick={() => { setActiveCategory(c.id); void submitSearch(c.title, c.id); }}>Explore category <ArrowUpRight size={15}/></button></div></article>)}</div>
       {searching && <div className={"notice"} role="status">Checking verified catalogue sources…</div>}
       {hasSearched && !searching && products.length > 0 && <section className={"resultsPanel"} aria-live="polite"><div className={"resultsHeading"}><div><p className={"kicker"}>VERIFIED MATCHES</p><h3>Search results</h3></div><span>{products.length} products</span></div><div className={"resultsGrid"}>{products.map((product) => <article className={"resultCard"} key={product.id}><div className={"resultImage"}>{product.image_url ? <img src={product.image_url} alt={product.name} loading="lazy"/> : <Smartphone size={28}/>}</div><div className={"resultDetails"}><span>{product.brand ?? product.category}</span><h4>{product.name}</h4><p>{product.short_description ?? "Verified product listing"}</p><div className={"resultMeta"}>{product.price_inr === null ? "Price not supplied" : "₹" + product.price_inr.toLocaleString("en-IN")} · {product.availability.replaceAll("_"," ")}</div><small><BadgeCheck size={12}/> Source checked {product.verified_at ? new Date(product.verified_at).toLocaleDateString("en-IN") : "date unavailable"}</small>{product.source_url && <a href={product.source_url} target="_blank" rel="noreferrer">View source ↗</a>}{product.affiliate_url && <a href={product.affiliate_url} target="_blank" rel="sponsored nofollow noreferrer">Affiliate link · disclosed ↗</a>}</div><button className={"compareToggle"} onClick={() => setCompareIds(old => old.includes(product.id) ? old.filter(id => id !== product.id) : old.length < 3 ? [...old, product.id] : old)}>{compareIds.includes(product.id) ? "Added to compare ✓" : "Add to compare +"}</button></article>)}</div></section>}
       {notice && <div className={"notice"} role="status"><span>{notice}</span><button onClick={() => setNotice("")} aria-label="Dismiss"><X size={15}/></button></div>}
