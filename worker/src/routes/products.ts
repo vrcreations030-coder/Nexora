@@ -17,7 +17,9 @@ export async function productsRoute(request: Request, env: ProductEnv): Promise<
   if (rawQuery.length > 100 || category.length > 40) return json({ success: false, error: { code: "INVALID_QUERY", message: "Search query or category is too long." } }, 400);
   const q = rawQuery.replace(/[%_]/g, "").slice(0, 100);
   const sort = url.searchParams.get("sort") ?? "newest";
-  const orderBy = sort === "price_asc" ? "price_inr ASC" : sort === "price_desc" ? "price_inr DESC" : "updated_at DESC";
+  if (!["newest", "price_asc", "price_desc"].includes(sort)) return json({ success: false, error: { code: "INVALID_SORT", message: "Choose newest, price_asc or price_desc." } }, 400);
+  // Keep products without a verified price after priced products in either direction.
+  const orderBy = sort === "price_asc" ? "price_inr IS NULL ASC, price_inr ASC, updated_at DESC" : sort === "price_desc" ? "price_inr IS NULL ASC, price_inr DESC, updated_at DESC" : "updated_at DESC";
   const limitValue = Number(url.searchParams.get("limit") ?? "24");
   const limit = Number.isInteger(limitValue) ? Math.min(50, Math.max(1, limitValue)) : 24;
   try {
