@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight, ShieldCheck, ShoppingBag } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ShieldCheck } from "lucide-react";
 import Brand3D from "./components/Brand3D";
 
 type InfoSection = { heading: string; body: string };
