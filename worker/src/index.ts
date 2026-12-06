@@ -7,6 +7,7 @@ import { categoriesRoute } from "./routes/categories";
 import { productsRoute } from "./routes/products";
 import { dealsRoute } from "./routes/deals";
 import { priceHistoryRoute } from "./routes/price-history";
+import { productOffersRoute } from "./routes/product-offers";
 
 interface Env {
   APP_ENV?: string;
@@ -20,6 +21,7 @@ router.get("/api/v1/categories", ({ request, env }) => categoriesRoute(request, 
 router.get("/api/v1/products", ({ request, env }) => productsRoute(request, env));
 router.get("/api/v1/deals", ({ request, env }) => dealsRoute(request, env));
 router.get("/api/v1/products/:slug/prices", ({ request, env, params }) => priceHistoryRoute(request, env, params.slug));
+router.get("/api/v1/products/:slug/offers", ({ request, env, params }) => productOffersRoute(request, env, params.slug));
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
