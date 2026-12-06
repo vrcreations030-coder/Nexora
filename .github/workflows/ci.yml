@@ -1,34 +1,30 @@
-
 name: NEXORA Build Check
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
-    branches:
-      - main
+    branches: [main]
 
 permissions:
   contents: read
 
 jobs:
   build:
-    name: Verify Application Build
+    name: Verify Frontend and Worker
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-
-      - name: Install dependencies
+      - name: Install frontend dependencies
         run: npm install
-
-      - name: Run production build
+      - name: Run frontend production build
         run: npm run build
-        
+      - name: Install Worker dependencies
+        run: npm install --prefix worker
+      - name: Typecheck Cloudflare Worker
+        run: npm run typecheck --prefix worker
