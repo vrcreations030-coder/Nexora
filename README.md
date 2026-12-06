@@ -1,69 +1,55 @@
-
 # NEXORA — Technology. Decoded.
 
-**NEXORA by BASARI** is an AI-powered Technology Commerce & Intelligence Platform designed to make technology discovery, product research and buying decisions smarter.
+**NEXORA by BASARI** is an India-focused technology shopping-intelligence platform. It helps people discover devices, compare verified specifications, follow real price movements and evaluate offers without fabricated product claims.
 
-## Vision
+## Current build
 
-Build a trusted technology platform where users can discover products, compare specifications, explore verified deals and make informed buying decisions.
+- Editorial, mobile-first royal-sapphire storefront with original product imagery.
+- Category discovery and natural-language search entry point.
+- Cloudflare Worker API foundation: health, products and verified deals routes.
+- D1 catalogue schema with source attribution, verification state, price history and admin audit trail.
+- CI checks for both the Vite frontend and Cloudflare Worker.
 
-## Core Platform Modules
+## Architecture
 
-- Smart Product Discovery
-- Product Search and Comparisons
-- Verified Deals and Sale Radar
-- Price Tracking and Alerts
-- AI Shopping Advisor
-- Technology Buying Guides
-- Technology Market Intelligence
-- User Wishlist and Saved Comparisons
-- Admin Command Center
+- Frontend: React 19, TypeScript, Vite, Lucide React.
+- API: Cloudflare Workers.
+- Data: Cloudflare D1 (binding and database provisioning still required before catalogue endpoints can return live rows).
+- Static product imagery: public/images.
+- Planned: Cloudflare R2 for managed product media, scheduled source refresh, opt-in alerts, protected admin command centre.
 
-## Technology Stack
+## Data integrity rules
 
-### Frontend
-- React
-- TypeScript
-- Vite
-- Lucide React
-- Three.js
+- No invented specifications, prices, discounts, availability, reviews or affiliate URLs.
+- Public product/deal endpoints expose only records marked both verified and published.
+- Every verified product requires source name, source URL and a verification timestamp.
+- Deal links must use HTTPS before verification.
+- Affiliate and sponsored placements must be disclosed.
+- WhatsApp notifications are opt-in only and must support STOP unsubscribe.
+- Guest browsing remains available; account login is optional.
 
-### Planned Infrastructure
-- Cloudflare Pages
-- Cloudflare Workers
-- Cloudflare D1
-- Cloudflare R2
-- Cloudflare Cron Triggers
+## Local development
 
-## Project Principles
+```bash
+npm install
+npm run dev
+npm run build
+npm run security:audit
+```
 
-- Mobile-first responsive experience
-- Security by design
-- Evidence-based deal and content publishing
-- Guest browsing without mandatory login
-- Privacy-conscious user accounts
-- Free-tier-first infrastructure wherever practical
+Worker checks:
 
-## Privacy and Notifications
+```bash
+cd worker
+npm install
+npm run typecheck
+npm run dev
+```
 
-- Account login remains optional.
-- WhatsApp notifications require explicit opt-in.
-- Users must be able to unsubscribe.
-- OTP verification requires expiry and rate limiting.
-- Paid third-party services require approval before activation.
-
-## Development Status
-
-The project is currently in its foundation and frontend development phase.
-
-Features and infrastructure will be introduced incrementally and tested before production release.
+Before deploying the Worker, create a Cloudflare D1 database named nexora-catalog, add a DB D1 binding in worker/wrangler.toml, then apply worker/migrations/0001_catalog.sql. The database ID and Cloudflare account credentials must come from the project owner; no placeholder credentials are committed.
 
 ## Brand
 
-**NEXORA by BASARI**
+**NEXORA by BASARI** · Village Post Basari, District Chhatarpur, Madhya Pradesh 471105, India.
 
 *Technology. Decoded.*
-
----
-
-This project is under active development.
