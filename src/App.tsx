@@ -58,6 +58,8 @@ export default function HomePage() {
   const [offersLoading, setOffersLoading] = useState(false);
   const [budgetFilter, setBudgetFilter] = useState("all");
   const [dealCompareIds, setDealCompareIds] = useState<string[]>([]);
+  const [selectedBank, setSelectedBank] = useState("all");
+  const [activeMood, setActiveMood] = useState("all");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -285,11 +287,31 @@ export default function HomePage() {
         </> : <div className="dealDayEmpty"><div className="dealDayEmptyIcon"><Sparkles size={26}/></div><h2>Your next deal discovery.</h2><p>Verified retailer offers will appear here when live partner data is connected. No guessed prices or countdowns.</p><a href="#deals">Explore deal section <ArrowUpRight size={14}/></a></div>}
       </aside>
     </section>
+    <section className="storyCategorySection" aria-label="Shop categories">
+      <div className="storyHeading"><span>THE NEXORA SHORTLIST</span><b>Explore by category</b></div>
+      <div className="storyCategoryRail">{categories.slice(0,8).map((category,index)=><button key={category.id} className="storyCategory" onClick={()=>{setActiveCategory(category.id);void submitSearch(category.title,category.id);}}><span className="storyImage"><img src={category.image} alt="" loading="lazy"/><i>{String(index+1).padStart(2,"0")}</i></span><b>{category.title}</b></button>)}</div>
+    </section>
     <section className="popularSearchStrip" aria-label="Popular searches">
       <div><span className="popularSearchLabel">POPULAR SEARCHES</span><b>What are you shopping for?</b></div>
       <div className="popularSearchPills">{intents.map(item=><button key={item} onClick={()=>void submitSearch(item)}>{item}<ArrowUpRight size={12}/></button>)}</div>
     </section>
-<section className="budgetFilterSection" aria-label="Smart budget filters">
+<section className="moodFilterSection" aria-label="Shop by mood and budget">
+      <div className="moodFilterHeading"><span>QUICK DISCOVERY</span><b>What are you in the mood for?</b></div>
+      <div className="moodFilterRail">
+        <button className={activeMood==="all"?"moodActive":""} onClick={()=>{setActiveMood("all");setBudgetFilter("all");}}>All picks</button>
+        <button className={activeMood==="loot"?"moodActive":""} onClick={()=>{setActiveMood("loot");setBudgetFilter("halfOff");}}>Loot Deals · 50%+ <ArrowUpRight size={12}/></button>
+        <button className={activeMood==="under499"?"moodActive":""} onClick={()=>{setActiveMood("under499");setBudgetFilter("under499");}}>Under ₹499</button>
+        <button className={activeMood==="under999"?"moodActive":""} onClick={()=>{setActiveMood("under999");setBudgetFilter("under999");}}>Under ₹999</button>
+        <button className={activeMood==="under10000"?"moodActive":""} onClick={()=>{setActiveMood("under10000");setBudgetFilter("under10000");}}>Under ₹10,000</button>
+        <button className={activeMood==="student"?"moodActive":""} onClick={()=>{setActiveMood("student");void submitSearch("Student essentials");}}>Student essentials</button>
+        <button className={activeMood==="gifts"?"moodActive":""} onClick={()=>{setActiveMood("gifts");void submitSearch("Gift ideas");}}>Best gifts</button>
+      </div>
+    </section>
+    <section className="bankOfferSection" aria-label="Payment and bank offer filter">
+      <div className="bankOfferIntro"><span>PAYMENT BENEFITS</span><b>Check your bank offer</b><small>Choose a payment method to check for verified extra savings.</small></div>
+      <div className="bankOfferControls"><label htmlFor="bank-filter">Payment method</label><select id="bank-filter" value={selectedBank} onChange={event=>setSelectedBank(event.target.value)}><option value="all">All payment methods</option><option value="hdfc">HDFC Bank</option><option value="sbi">SBI Card</option><option value="icici">ICICI Bank</option><option value="axis">Axis Bank</option><option value="upi">UPI</option></select><span className="bankOfferNotice">{selectedBank==="all"?"Listed prices shown without assumed bank discounts.":"No verified "+selectedBank.toUpperCase()+" offer data is connected yet. Listed prices remain unchanged."}</span></div>
+    </section>
+    <section className="budgetFilterSection" aria-label="Smart budget filters">
       <div className="budgetFilterHeading"><span className="homeEyebrow">SHOP SMARTER</span><b>Find deals within your budget</b></div>
       <div className="budgetFilterChips">
         {[["all","All deals"],["under499","Under ₹499"],["under999","Under ₹999"],["under10000","Under ₹10,000"],["halfOff","50%+ off"]].map(([value,label])=><button key={value} className={budgetFilter===value?"active":""} onClick={()=>setBudgetFilter(value ?? "all")}>{label}</button>)}
