@@ -50,7 +50,8 @@ CREATE TABLE IF NOT EXISTS product_price_history (
   source_name TEXT NOT NULL,
   source_url TEXT NOT NULL,
   checked_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  verification_status TEXT NOT NULL DEFAULT 'pending' CHECK (verification_status IN ('pending','verified','rejected'))
+  verification_status TEXT NOT NULL DEFAULT 'pending' CHECK (verification_status IN ('pending','verified','rejected')),
+  CHECK (verification_status != 'verified' OR source_url LIKE 'https://%')
 );
 CREATE INDEX IF NOT EXISTS idx_price_history_product_time ON product_price_history(product_id, checked_at DESC);
 
