@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import Brand3D from "./components/Brand3D";
-import { Activity, ArrowUpRight, AudioLines, BadgeCheck, BarChart3, BellRing, Bookmark, Clock3, Cpu, Filter, Flame, Gamepad2, GitCompareArrows, Headphones, Heart, House, Search, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Tablet, Zap, X, Share2, Bell } from "lucide-react";
+import { Activity, ArrowUpRight, AudioLines, BadgeCheck, BarChart3, BellRing, Bookmark, Clock3, Cpu, Filter, Flame, Gamepad2, GitCompareArrows, Headphones, Heart, House, Search, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Tablet, Zap, X, Share2, Bell, Moon, Sun, Mic, Command, ChevronDown } from "lucide-react";
 
 
 const categories = [
@@ -37,6 +37,11 @@ const principles = [
 
 export default function HomePage() {
   const [query, setQuery] = useState("");
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [headerHidden, setHeaderHidden] = useState(false);
+  const [, setOpenMega] = useState<string | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [recentSearches, setRecentSearches] = useState<string[]>([]);
   const [activeCategory, setActiveCategory] = useState("all");
   const [sortOrder, setSortOrder] = useState("newest");
   const [activeHeroSlide, setActiveHeroSlide] = useState(0);
@@ -82,12 +87,70 @@ export default function HomePage() {
     const timer = window.setInterval(() => setActiveHeroSlide((current) => (current + 1) % heroSlides.length), 5600);
     return () => window.clearInterval(timer);
   }, []);
+  useEffect(() => {
+    try {
+      const savedTheme = window.localStorage.getItem("nexora-theme");
+      if (savedTheme === "dark" || savedTheme === "light") setTheme(savedTheme);
+      const recent = JSON.parse(window.localStorage.getItem("nexora-recent-searches") ?? "[]");
+      if (Array.isArray(recent)) setRecentSearches(recent.filter((item): item is string => typeof item === "string").slice(0, 5));
+    } catch { /* Storage can be unavailable in private browsing. */ }
+  }, []);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try { window.localStorage.setItem("nexora-theme", theme); } catch { /* Theme still works for this session. */ }
+  }, [theme]);
+  useEffect(() => {
+    let previousY = window.scrollY;
+    const onScroll = () => {
+      const currentY = window.scrollY;
+      if (currentY < 72 || currentY < previousY - 5) setHeaderHidden(false);
+      else if (currentY > previousY + 8 && currentY > 150) { setHeaderHidden(true); setOpenMega(null); }
+      previousY = currentY;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") { event.preventDefault(); setSearchOpen(true); document.getElementById("header-search")?.focus(); }
+      if (event.key === "Escape") { setSearchOpen(false); setOpenMega(null); }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+  useEffect(() => {
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+    const magneticNodes = Array.from(document.querySelectorAll<HTMLElement>(".nx-magnetic"));
+    const resetMagnetic = () => magneticNodes.forEach((node) => { node.style.transform = ""; });
+    const onPointerMove = (event: PointerEvent) => {
+      document.querySelectorAll<HTMLElement>(".heroRetail, .footer").forEach((node) => {
+        const rect = node.getBoundingClientRect();
+        node.style.setProperty("--spot-x", (event.clientX - rect.left) + "px");
+        node.style.setProperty("--spot-y", (event.clientY - rect.top) + "px");
+      });
+      magneticNodes.forEach((node) => {
+        const rect = node.getBoundingClientRect();
+        if (event.clientX < rect.left - 30 || event.clientX > rect.right + 30 || event.clientY < rect.top - 30 || event.clientY > rect.bottom + 30) { node.style.transform = ""; return; }
+        const dx = (event.clientX - rect.left - rect.width / 2) / Math.max(rect.width, 1);
+        const dy = (event.clientY - rect.top - rect.height / 2) / Math.max(rect.height, 1);
+        node.style.transform = "translate(" + (dx * 5) + "px," + (dy * 4) + "px)";
+      });
+    };
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    return () => { window.removeEventListener("pointermove", onPointerMove); resetMagnetic(); };
+  }, []);
   const visibleCategories = categories.filter((c) => activeCategory === "all" || c.id === activeCategory);
   const submitSearch = async (value: string, categoryId?: string) => {
     const raw = value.trim();
     if (!raw) { setNotice("Type what you are looking for — for example, best phone under ₹30,000."); return; }
     const clean = correctSearchQuery(raw);
     setQuery(clean);
+    setSearchOpen(false);
+    setRecentSearches((old) => {
+      const next = [clean, ...old.filter((item) => item.toLowerCase() !== clean.toLowerCase())].slice(0, 5);
+      try { window.localStorage.setItem("nexora-recent-searches", JSON.stringify(next)); } catch { /* Search still proceeds without persistence. */ }
+      return next;
+    });
     setSearching(true);
     setHasSearched(true);
     setNotice(clean !== raw ? `Showing results for “${clean}”.` : "");
@@ -110,6 +173,29 @@ export default function HomePage() {
       setSearching(false);
       document.getElementById("discover")?.scrollIntoView({ behavior: "smooth" });
     }
+  };
+  const startVoiceSearch = () => {
+    type VoiceResult = { transcript: string };
+    type VoiceRecognition = {
+      lang: string;
+      interimResults: boolean;
+      onresult: ((event: { results: ArrayLike<ArrayLike<VoiceResult>> }) => void) | null;
+      onerror: (() => void) | null;
+      start: () => void;
+    };
+    type VoiceConstructor = new () => VoiceRecognition;
+    const voiceWindow = window as Window & { SpeechRecognition?: VoiceConstructor; webkitSpeechRecognition?: VoiceConstructor };
+    const Recognition = voiceWindow.SpeechRecognition ?? voiceWindow.webkitSpeechRecognition;
+    if (!Recognition) { setNotice("Voice search is not supported by this browser. Please type your search."); return; }
+    const recognition = new Recognition();
+    recognition.lang = "en-IN";
+    recognition.interimResults = false;
+    recognition.onresult = (event) => {
+      const spokenQuery = event.results[0]?.[0]?.transcript ?? "";
+      if (spokenQuery) { setQuery(spokenQuery); void submitSearch(spokenQuery); }
+    };
+    recognition.onerror = () => setNotice("Voice search could not start. Please type your search.");
+    recognition.start();
   };
   const openRetailerCompare = async (product: {slug:string;name:string}) => {
     setSelectedOfferProduct(product);
@@ -156,19 +242,21 @@ export default function HomePage() {
   };
   return <main className={"site"}>
     <div className="trendTicker" aria-label="Popular shopping searches"><div className="tickerLead"><span className="tickerPulse"/> SHOPPING INSPIRATION</div><div className="tickerTrack"><div className="tickerItems">{["Winter jackets & hoodies","Budget smartphones","Trending sneakers","Winter skincare","Wireless earbuds","Laptop launch watch","Beauty & makeup","Winter jackets & hoodies","Budget smartphones","Trending sneakers","Winter skincare","Wireless earbuds","Laptop launch watch","Beauty & makeup"].map((item,i)=><button key={item+"-"+i} onClick={()=>submitSearch(item)}><b>{String(i+1).padStart(2,"0")}</b>{item}<ArrowUpRight size={11}/></button>)}</div></div><span className="tickerStatus">SEARCH IDEAS</span></div>
-    <header className={"header"} id="top">
-      <a className={"brand"} href="/" aria-label="NEXORA home"><Brand3D size={44}/><span className={"brandWord"}>NEXORA<small>DISCOVER BETTER · SHOP SMARTER</small></span><Sparkles className="brandSpark" size={15}/></a>
-      <form className="headerSearch" onSubmit={(e)=>{e.preventDefault();void submitSearch(query);}} role="search"><Search size={18}/><input id="header-search" aria-label="Search products and deals" autoComplete="off" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search mobiles, fashion, beauty, brands & deals"/><button type="submit">Search</button></form>
-      <div className={"headerActions"}><a className={"headerCta"} href="#deals"><Flame size={16}/> Hot Deals</a><button className={"iconButton"} onClick={() => setNotice(saved.length ? saved.length + " saved category shortcuts in this preview." : "Your saved list is empty. Save a category to find it here.")} aria-label="Saved items"><Bookmark size={18}/><span>{saved.length}</span><small>Saved</small></button></div>
+    <header className={"header" + (headerHidden ? " header-hidden" : "")} id="top">
+      <a className={"brand"} href="/" aria-label="NEXORA home"><Brand3D size={44}/><span className={"brandWord"}>NEXORA<small>THE RED EDITION</small></span></a>
+      <form className="headerSearch" onSubmit={(e)=>{e.preventDefault();void submitSearch(query);}} role="search"><Search size={18}/><input id="header-search" aria-label="Search products and deals" autoComplete="off" value={query} onFocus={()=>setSearchOpen(true)} onChange={e=>{setQuery(e.target.value);setSearchOpen(true);}} placeholder="Search products, brands, budgets and deals"/><kbd className="searchShortcut"><Command size={11}/> K</kbd><button type="button" className="voiceSearchButton" aria-label="Voice search" onClick={startVoiceSearch}><Mic size={16}/></button><button type="submit">Search</button>
+        {searchOpen && <div className="searchSuggestPanel"><div className="searchSuggestHead"><span>{query ? "SEARCH SUGGESTION" : "RECENT & TRENDING"}</span><button type="button" onClick={()=>setSearchOpen(false)} aria-label="Close suggestions"><X size={14}/></button></div>{(query ? [query, ...intents.slice(0,3)] : [...recentSearches,...intents.slice(0,4)]).filter((item,index,array)=>item && array.indexOf(item)===index).slice(0,6).map((item,index)=><button type="button" className="searchSuggestItem" key={item+index} onClick={()=>void submitSearch(item)}><Search size={13}/><span>{item}</span><ArrowUpRight size={13}/></button>)}</div>}
+      </form>
+      <div className={"headerActions"}><button className="themeToggle" type="button" onClick={()=>setTheme(value=>value==="light"?"dark":"light")} aria-label="Toggle light and dark theme" title="Toggle theme">{theme==="light"?<Moon size={17}/>:<Sun size={17}/>}</button><button className={"iconButton"} onClick={() => setNotice(saved.length ? saved.length + " saved category shortcuts in this preview." : "Your saved list is empty. Save a category to find it here.")} aria-label="Saved items"><Bookmark size={18}/><span>{saved.length}</span><small>Saved</small></button><a className={"headerCta nx-magnetic"} href="#deals"><Flame size={16}/> Hot Deals</a></div>
     </header>
-    <nav className="shopNav" aria-label="Shop categories" id="categories"><div className="shopNavInner">
-      <button onClick={()=>{setActiveCategory("phones");void submitSearch("Mobiles","phones");}}>Mobiles</button>
-      <button onClick={()=>{setActiveCategory("laptops");void submitSearch("Laptops","laptops");}}>Laptops</button>
-      <button onClick={()=>{setActiveCategory("fashion");void submitSearch("Fashion and winter wear","fashion");}}>Fashion</button>
-      <button onClick={()=>{setActiveCategory("beauty");void submitSearch("Beauty and skincare","beauty");}}>Beauty</button>
-      <button onClick={()=>{setActiveCategory("audio");void submitSearch("Audio and earbuds","audio");}}>Audio</button>
-      <button onClick={()=>{setActiveCategory("home");void submitSearch("Home appliances","home");}}>Appliances</button>
-      <a className="navHotLink" href="#deals"><Flame size={14}/> Today's Deals</a>
+    <nav className={"shopNav" + (headerHidden ? " nav-hidden" : "")} aria-label="Shop categories" id="categories"><div className="shopNavInner">
+      <details className="megaNavItem"><summary>Mobiles <ChevronDown size={12}/></summary><div className="megaMenuPanel"><div className="megaMenuGroups"><section><b>Shop by type</b><button onClick={()=>void submitSearch("5G smartphones","phones")}>5G smartphones</button><button onClick={()=>void submitSearch("Budget phones","phones")}>Budget phones</button><button onClick={()=>void submitSearch("Camera phones","phones")}>Camera phones</button></section><section><b>Popular brands</b><button onClick={()=>void submitSearch("Apple iPhone","phones")}>Apple</button><button onClick={()=>void submitSearch("Samsung phones","phones")}>Samsung</button><button onClick={()=>void submitSearch("OnePlus phones","phones")}>OnePlus</button></section></div><aside><span>THE NEXORA EDIT</span><strong>Phone finder</strong><p>Compare verified listings by budget and features.</p><button onClick={()=>void submitSearch("Smartphones","phones")}>Explore mobiles <ArrowUpRight size={13}/></button></aside></div></details>
+      <details className="megaNavItem"><summary>Laptops <ChevronDown size={12}/></summary><div className="megaMenuPanel"><div className="megaMenuGroups"><section><b>Shop by use</b><button onClick={()=>void submitSearch("Student laptops","laptops")}>Student laptops</button><button onClick={()=>void submitSearch("Gaming laptops","laptops")}>Gaming laptops</button><button onClick={()=>void submitSearch("Creator laptops","laptops")}>Creator laptops</button></section><section><b>Explore</b><button onClick={()=>void submitSearch("AI PCs","laptops")}>AI PCs</button><button onClick={()=>void submitSearch("Thin and light laptops","laptops")}>Thin & light</button><button onClick={()=>void submitSearch("Laptop launches","laptops")}>Laptop launches</button></section></div><aside><span>THE NEXORA EDIT</span><strong>Find your setup</strong><p>Explore work, study, gaming and creator laptops.</p><button onClick={()=>void submitSearch("Laptops","laptops")}>Explore laptops <ArrowUpRight size={13}/></button></aside></div></details>
+      <details className="megaNavItem"><summary>AI & Wearables <ChevronDown size={12}/></summary><div className="megaMenuPanel"><div className="megaMenuGroups"><section><b>Connected tech</b><button onClick={()=>void submitSearch("Smartwatches","wearables")}>Smartwatches</button><button onClick={()=>void submitSearch("Fitness bands","wearables")}>Fitness bands</button><button onClick={()=>void submitSearch("AI wearables","wearables")}>AI wearables</button></section><section><b>Audio</b><button onClick={()=>void submitSearch("TWS earbuds","audio")}>TWS earbuds</button><button onClick={()=>void submitSearch("Neckbands","audio")}>Neckbands</button><button onClick={()=>void submitSearch("Headphones","audio")}>Headphones</button></section></div><aside><span>THE NEXORA EDIT</span><strong>Everyday tech</strong><p>Discover useful connected devices and audio.</p><button onClick={()=>void submitSearch("Wearables and audio")}>Explore picks <ArrowUpRight size={13}/></button></aside></div></details>
+      <details className="megaNavItem"><summary>Creator Setup <ChevronDown size={12}/></summary><div className="megaMenuPanel"><div className="megaMenuGroups"><section><b>Desk essentials</b><button onClick={()=>void submitSearch("Monitors")}>Monitors</button><button onClick={()=>void submitSearch("Keyboards")}>Keyboards</button><button onClick={()=>void submitSearch("Webcams")}>Webcams</button></section><section><b>Create more</b><button onClick={()=>void submitSearch("Microphones")}>Microphones</button><button onClick={()=>void submitSearch("Lighting")}>Lighting</button><button onClick={()=>void submitSearch("Streaming gear")}>Streaming gear</button></section></div><aside><span>THE NEXORA EDIT</span><strong>Build a workspace</strong><p>Browse creator and productivity essentials.</p><button onClick={()=>void submitSearch("Creator setup")}>Explore setup <ArrowUpRight size={13}/></button></aside></div></details>
+      <details className="megaNavItem"><summary>Fashion <ChevronDown size={12}/></summary><div className="megaMenuPanel"><div className="megaMenuGroups"><section><b>Clothing</b><button onClick={()=>void submitSearch("Winter jackets","fashion")}>Winter jackets</button><button onClick={()=>void submitSearch("Hoodies","fashion")}>Hoodies</button><button onClick={()=>void submitSearch("Jeans","fashion")}>Jeans</button></section><section><b>Style</b><button onClick={()=>void submitSearch("Sneakers","footwear")}>Sneakers</button><button onClick={()=>void submitSearch("Casual shoes","footwear")}>Casual shoes</button><button onClick={()=>void submitSearch("Innerwear","fashion")}>Innerwear</button></section></div><aside><span>THE NEXORA EDIT</span><strong>The winter edit</strong><p>Seasonal fashion and everyday style picks.</p><button onClick={()=>void submitSearch("Fashion and winter wear","fashion")}>Explore fashion <ArrowUpRight size={13}/></button></aside></div></details>
+      <details className="megaNavItem"><summary>Home Upgrades <ChevronDown size={12}/></summary><div className="megaMenuPanel"><div className="megaMenuGroups"><section><b>Home & kitchen</b><button onClick={()=>void submitSearch("Kitchen appliances","home")}>Kitchen appliances</button><button onClick={()=>void submitSearch("Cleaning appliances","home")}>Cleaning</button><button onClick={()=>void submitSearch("Smart home","home")}>Smart home</button></section><section><b>Personal care</b><button onClick={()=>void submitSearch("Winter skincare","beauty")}>Winter skincare</button><button onClick={()=>void submitSearch("Beauty","beauty")}>Beauty</button><button onClick={()=>void submitSearch("Grooming")}>Grooming</button></section></div><aside><span>THE NEXORA EDIT</span><strong>Upgrade everyday</strong><p>Useful finds for home, kitchen and self-care.</p><button onClick={()=>void submitSearch("Home upgrades","home")}>Explore home <ArrowUpRight size={13}/></button></aside></div></details>
+      <a className="navHotLink" href="#deals"><Flame size={14}/> Hot Deals</a>
     </div></nav>
     <section className="hero heroRetail" aria-label="Featured shopping campaigns">
       <img className={"heroImage"} src="/images/nexora-hero.png" alt="NEXORA shopping campaign backdrop"/>
@@ -177,7 +265,7 @@ export default function HomePage() {
         <div className="eyebrow"><span className="eyebrowLine"/> {activeSlide.eyebrow} <span className="eyebrowNo">NEXORA / INDIA</span></div>
         <h1>{activeSlide.title.split("\n").map((line,index)=><span key={line}>{line}{index===0&&<br/>}</span>)}</h1>
         <p className="heroLead">{activeSlide.description}</p>
-        <button className="heroGrabDeal" onClick={()=>void submitSearch(activeSlide.query)}>{activeSlide.cta} <ArrowUpRight size={17}/></button>
+        <button className="heroGrabDeal nx-magnetic" onClick={()=>void submitSearch(activeSlide.query)}>{activeSlide.cta} <ArrowUpRight size={17}/></button>
         <div className="heroSlideControls" aria-label="Campaign slides">
           {heroSlides.map((slide,index)=><button key={slide.eyebrow} className={activeHeroSlide===index?"active":""} aria-label={`Show campaign ${index+1}`} onClick={()=>setActiveHeroSlide(index)}/>)}
           <span>0{activeHeroSlide+1} / 0{heroSlides.length}</span>
@@ -224,7 +312,7 @@ export default function HomePage() {
       <div className={"sectionTop"}><div><p className={"kicker"}>DISCOVER / 01</p><h2>Explore products that <em>fit your life.</em></h2><p className={"sectionLead"}>Browse by category, search for a specific product and compare the details that matter.</p></div><span className={"sectionMark"}>N / 01</span></div>
       <div className={"filterBar"}><span><Filter size={14}/> BROWSE BY CATEGORY</span><div>{["all", ...categories.map(c => c.id)].map((id) => <button key={id} className={activeCategory === id ? "filterActive" : ""} onClick={() => setActiveCategory(id)}>{id === "all" ? "All categories" : categories.find(c => c.id === id)?.title}</button>)}</div><label className={"sortControl"}>SORT <select value={sortOrder} onChange={(e) => { setSortOrder(e.target.value); if (hasSearched) void submitSearch(query); }}><option value="newest">Recently verified</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option></select></label></div>
       <div className={"categoryGrid"}>{visibleCategories.map((c, i) => <article className={"categoryCard"} key={c.id}><div className={"categoryImageWrap"}><img src={c.image} alt={c.title} loading="lazy"/><div className={"imageShade"}/><span className={"categoryNumber"}>0{i + 1}</span><button className={saved.includes(c.id) ? "savedButton" : "saveButton"} aria-label="Save category" onClick={() => toggleSaved(c.id)}><Heart size={16} fill={saved.includes(c.id) ? "currentColor" : "none"}/></button><div className={"categoryImageTitle"}><span>{c.eyebrow}</span><h3>{c.title}</h3></div></div><div className={"categoryInfo"}><p>{c.description}</p><button onClick={() => { setActiveCategory(c.id); void submitSearch(c.title, c.id); }}>Explore category <ArrowUpRight size={15}/></button></div></article>)}</div>
-      {searching && <div className={"notice"} role="status">Checking verified catalogue sources…</div>}
+      {searching && <div className="nx-skeleton-grid" role="status" aria-label="Loading verified products">{Array.from({length:4},(_,index)=><div className="nx-skeleton-card" key={index}><div className="nx-skeleton nx-skeleton-image"/><div className="nx-skeleton nx-skeleton-line"/><div className="nx-skeleton nx-skeleton-line short"/><div className="nx-skeleton nx-skeleton-button"/></div>)}</div>}
       {hasSearched && !searching && products.length > 0 && <section className={"resultsPanel"} aria-live="polite"><div className={"resultsHeading"}><div><p className={"kicker"}>VERIFIED MATCHES</p><h3>Search results</h3></div><span>{products.length} products</span></div><div className={"resultsGrid"}>{products.map((product) => <article className={"resultCard"} key={product.id}><div className={"resultImage"}>{product.image_url ? <img src={product.image_url} alt={product.name} loading="lazy"/> : <Smartphone size={28}/>}</div><div className={"resultDetails"}><span>{product.brand ?? product.category}</span><h4>{product.name}</h4><p>{product.short_description ?? "Verified product listing"}</p><div className={"resultMeta"}>{product.price_inr === null ? "Price not supplied" : "₹" + product.price_inr.toLocaleString("en-IN")} · {product.availability.replaceAll("_"," ")}</div><small><BadgeCheck size={12}/> Source checked {product.verified_at ? new Date(product.verified_at).toLocaleDateString("en-IN") : "date unavailable"}</small>{product.source_url && <a href={product.source_url} target="_blank" rel="noreferrer">View source ↗</a>}{product.affiliate_url && <a href={product.affiliate_url} target="_blank" rel="sponsored nofollow noreferrer">Affiliate link · disclosed ↗</a>}</div><button className={"compareToggle"} onClick={() => setCompareIds(old => old.includes(product.id) ? old.filter(id => id !== product.id) : old.length < 3 ? [...old, product.id] : old)}>{compareIds.includes(product.id) ? "Added to compare ✓" : "Add to compare +"}</button></article>)}</div></section>}
       {notice && <div className={"notice"} role="status"><span>{notice}</span><button onClick={() => setNotice("")} aria-label="Dismiss"><X size={15}/></button></div>}
       {compareIds.length > 0 && <div className={"compareTray"}><span>{compareIds.length} of 3 products selected</span><button disabled={compareIds.length < 2} onClick={() => document.getElementById("compare-results")?.scrollIntoView({behavior:"smooth"})}>Compare now</button><button onClick={() => setCompareIds([])}>Clear</button></div>}

@@ -7,6 +7,7 @@ import InfoPage from "./InfoPage";
 import "./styles/index.css";
 import "./styles/commerce-theme.css";
 import "./styles/marketplace-final.css";
+import "./styles/red-edition.css";
 
 const ROOT_ELEMENT_ID = "root";
 
