@@ -12,3 +12,10 @@ binding = "DB"
 database_name = "nexora-catalog"
 database_id = "9605ff8a-cfba-4207-a653-05f400be37ed"
 migrations_dir = "migrations"
+
+[previews]
+
+[assets]
+directory = "../dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"

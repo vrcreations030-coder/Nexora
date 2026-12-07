@@ -1,0 +1,430 @@
+/* NEXORA — Editorial Commerce redesign
+   Deliberately retail-led: ink, oxblood, warm paper and restrained brass.
+   No neon, AI motifs, glassmorphism or decorative glow. */
+:root{--nx-ink:#101010;--nx-black:#080808;--nx-paper:#f3f0eb;--nx-white:#fffdfa;--nx-red:#b51224;--nx-red-dark:#7e0d1a;--nx-brass:#b99a68;--nx-muted:#77716b;--nx-line:rgba(20,16,14,.13);--nx-radius:5px}
+html[data-theme="light"] body,.site{background:var(--nx-paper);color:var(--nx-ink)}
+html[data-theme="dark"] body{background:#111;color:#f4f0ea}
+.site{font-family:Inter,Arial,sans-serif;letter-spacing:0}
+.trendTicker{background:#171312!important;color:#f8f2e9!important;border:0!important;min-height:34px!important}
+.trendTicker .tickerLead,.trendTicker .tickerStatus{color:#d8c8b0!important;letter-spacing:.14em!important;font-size:9px!important}
+.tickerPulse{background:var(--nx-red)!important;box-shadow:none!important}
+.header{background:rgba(248,246,242,.97)!important;color:#171313!important;border:0!important;border-bottom:1px solid #ded8d0!important;box-shadow:0 5px 18px rgba(0,0,0,.045)!important;backdrop-filter:none!important;padding:13px clamp(16px,4vw,64px)!important;min-height:82px!important}
+html[data-theme="dark"] .header{background:#151313!important;color:#f8f3ed!important;border-color:#302b29!important}
+.brandWord{font-weight:900!important;letter-spacing:.13em!important;color:inherit!important}
+.brandWord small{font-size:8px!important;letter-spacing:.22em!important;color:var(--nx-red)!important}
+.headerSearch{background:#fff!important;border:1px solid #d9d2c9!important;border-radius:3px!important;box-shadow:none!important;min-height:44px!important}
+html[data-theme="dark"] .headerSearch{background:#211e1d!important;border-color:#403936!important}
+.headerSearch input{color:#171313!important}
+html[data-theme="dark"] .headerSearch input{color:#fff!important}
+.headerSearch>button[type=submit],.headerCta,.heroGrabDeal{background:var(--nx-red)!important;color:#fff!important;border-radius:2px!important;box-shadow:none!important;text-transform:uppercase!important;letter-spacing:.1em!important;font-size:10px!important;font-weight:800!important}
+.headerCta:hover,.heroGrabDeal:hover{background:var(--nx-red-dark)!important;transform:translateY(-1px)}
+.headerActions button,.themeToggle,.iconButton{color:inherit!important}
+.shopNav{background:#fffdfa!important;color:#201a18!important;border:0!important;border-bottom:1px solid #e3ddd5!important;box-shadow:none!important;position:sticky!important;top:0!important;z-index:35!important}
+html[data-theme="dark"] .shopNav{background:#191615!important;color:#f4eee6!important;border-color:#39312e!important}
+.shopNavInner{max-width:1440px!important;margin:auto!important;padding:0 clamp(12px,4vw,60px)!important;min-height:49px!important;display:flex!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;overflow:visible!important}
+.megaNavItem{position:relative!important;flex:0 0 auto!important}
+.megaNavItem>summary{height:49px!important;padding:0 17px!important;display:flex!important;align-items:center!important;gap:7px!important;list-style:none!important;cursor:pointer!important;font-size:11px!important;font-weight:750!important;letter-spacing:.035em!important;border-bottom:2px solid transparent!important}
+.megaNavItem>summary::-webkit-details-marker{display:none}
+.megaNavItem[open]>summary,.megaNavItem>summary:hover{color:var(--nx-red)!important;border-bottom-color:var(--nx-red)!important}
+.megaMenuPanel{top:49px!important;left:0!important;background:#fffdfa!important;color:#211b18!important;border:1px solid #e4ddd4!important;border-top:2px solid var(--nx-red)!important;border-radius:0 0 4px 4px!important;box-shadow:0 16px 30px rgba(0,0,0,.13)!important;min-width:460px!important}
+.megaMenuGroups section b,.megaMenuPanel aside span{color:var(--nx-red)!important;letter-spacing:.12em!important;font-size:9px!important}
+.megaMenuGroups button,.megaMenuPanel aside button{color:#403832!important}
+.megaMenuGroups button:hover{color:var(--nx-red)!important;background:#f6f0ea!important}
+.navHotLink,.launchNavLink{display:flex!important;align-items:center!important;gap:7px!important;padding:0 17px!important;font-size:10px!important;font-weight:800!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:var(--nx-red)!important;white-space:nowrap!important}
+.heroRetail{min-height:510px!important;background:#171312!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important}
+.heroRetail .heroImage{filter:saturate(.72) contrast(1.04)!important;opacity:.76!important}
+.heroRetail .heroVeil{background:linear-gradient(90deg,rgba(9,8,8,.88) 0%,rgba(12,9,9,.64) 48%,rgba(12,9,9,.08) 100%)!important}
+.heroCampaign{max-width:1320px!important;padding:80px clamp(24px,7vw,100px)!important}
+.heroCampaign .eyebrow{color:#e3c9a6!important;font-size:10px!important;letter-spacing:.2em!important}
+.heroCampaign h1{font-family:Georgia,'Times New Roman',serif!important;font-weight:500!important;font-size:clamp(48px,6.6vw,88px)!important;line-height:.98!important;letter-spacing:-.045em!important;color:#fffaf3!important;max-width:680px!important}
+.heroLead{color:#e5ded5!important;font-size:15px!important;line-height:1.75!important;max-width:470px!important}
+.heroGrabDeal{padding:15px 22px!important}
+.heroRetail:after{content:"";position:absolute;inset:auto 0 0;height:5px;background:var(--nx-red)}
+.sectionHeading h2,.sectionTitle,.contentSection h2{font-family:Georgia,'Times New Roman',serif!important;font-weight:500!important;letter-spacing:-.035em!important}
+.sectionHeading p,.sectionIntro{color:var(--nx-muted)!important}
+.categoryCard,.categoryTile,.productCard,.dealCard,.featureCard{border-radius:3px!important;box-shadow:none!important;border:1px solid var(--nx-line)!important;background:var(--nx-white)!important;transition:transform .2s ease,border-color .2s ease!important}
+.categoryCard:hover,.categoryTile:hover,.productCard:hover,.dealCard:hover{transform:translateY(-3px)!important;border-color:rgba(181,18,36,.45)!important;box-shadow:0 12px 26px rgba(0,0,0,.07)!important}
+.productCard img,.dealCard img{border-radius:0!important}
+.productCard button,.dealCard button{border-radius:2px!important}
+.sectionEyebrow,.eyebrow{letter-spacing:.16em!important}
+button,a{ -webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--nx-red)!important;outline-offset:3px!important}
+.footer{background:#11100f!important;color:#f5eee5!important;border-top:4px solid var(--nx-red)!important;border-radius:0!important}
+.footer a:hover{color:#e4bd8b!important}
+@media(max-width:900px){
+ .header{display:grid!important;grid-template-columns:1fr auto!important;gap:10px!important;padding:12px 16px!important}
+ .headerSearch{grid-column:1/-1!important;grid-row:2!important;width:100%!important;max-width:none!important}
+ .headerActions{grid-column:2!important;grid-row:1!important;gap:8px!important}
+ .brand{grid-column:1!important;grid-row:1!important}
+ .shopNav{position:sticky!important;top:0!important;overflow:visible!important}
+ .shopNavInner{overflow-x:auto!important;overflow-y:visible!important;scrollbar-width:none!important;white-space:nowrap!important;padding:0 8px!important;min-height:48px!important;overscroll-behavior-x:contain!important}
+ .shopNavInner::-webkit-scrollbar{display:none}
+ .megaNavItem>summary{padding:0 13px!important;font-size:10px!important}
+ .megaMenuPanel{position:fixed!important;top:auto!important;left:10px!important;right:10px!important;min-width:0!important;width:auto!important;max-height:70vh!important;overflow:auto!important;z-index:100!important}
+ .navHotLink,.launchNavLink{padding:0 13px!important}
+ .heroRetail{min-height:470px!important}
+ .heroCampaign{padding:72px 24px 78px!important}
+}
+@media(max-width:560px){
+ .trendTicker{min-height:30px!important}
+ .trendTicker .tickerStatus{display:none!important}
+ .brandWord{font-size:17px!important}
+ .brandWord small{font-size:7px!important}
+ .headerActions .themeToggle{display:none!important}
+ .headerActions .iconButton small{display:none!important}
+ .headerCta{padding:10px 11px!important;font-size:9px!important}
+ .headerSearch{min-height:42px!important}
+ .headerSearch .searchShortcut{display:none!important}
+ .heroRetail{min-height:420px!important}
+ .heroRetail .heroImage{object-position:62% center!important}
+ .heroRetail .heroVeil{background:linear-gradient(90deg,rgba(9,8,8,.91),rgba(9,8,8,.66))!important}
+ .heroCampaign{padding:64px 21px 72px!important}
+ .heroCampaign h1{font-size:clamp(43px,13vw,62px)!important}
+ .heroLead{font-size:13px!important;max-width:330px!important}
+ .shopNavInner{min-height:46px!important}
+ .megaNavItem>summary{height:46px!important}
+ .navHotLink,.launchNavLink{font-size:9px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Navigation and theme corrections — Dec 2026 */
+html[data-theme="dark"] .site{background:#111!important;color:#f4f0ea!important}
+html[data-theme="dark"] .categoryCard,
+html[data-theme="dark"] .categoryTile,
+html[data-theme="dark"] .productCard,
+html[data-theme="dark"] .dealCard,
+html[data-theme="dark"] .featureCard{background:#1b1918!important;border-color:#39312e!important;color:#f4eee6!important}
+html[data-theme="dark"] .categoryInfo p,
+html[data-theme="dark"] .sectionHeading p,
+html[data-theme="dark"] .sectionIntro{color:#b7aaa0!important}
+.megaNavItem{z-index:1}
+.megaNavItem[open]{z-index:120}
+.megaNavItem>summary{cursor:pointer;user-select:none}
+.megaNavItem>summary:focus-visible{outline:2px solid var(--nx-red)!important;outline-offset:-3px!important}
+.megaNavItem[open] .megaMenuPanel{display:grid!important;visibility:visible!important;opacity:1!important}
+.megaMenuPanel{z-index:130!important}
+@media(max-width:900px){
+ .shopNavInner{position:relative}
+ .megaNavItem[open] .megaMenuPanel{
+  position:fixed!important;top:148px!important;left:12px!important;right:12px!important;
+  width:auto!important;min-width:0!important;max-height:calc(100dvh - 166px)!important;
+  overflow-y:auto!important;overscroll-behavior:contain!important;
+  display:grid!important;grid-template-columns:1fr!important;
+  background:#fffdfa!important;color:#211b18!important;
+  box-shadow:0 18px 42px rgba(0,0,0,.22)!important
+ }
+ html[data-theme="dark"] .megaNavItem[open] .megaMenuPanel{background:#211e1d!important;color:#f4eee6!important;border-color:#51443d!important}
+ .megaMenuGroups{grid-template-columns:1fr 1fr!important}
+ .megaMenuGroups section button,.megaMenuPanel aside button{min-height:40px!important;font-size:12px!important}
+}
+@media(max-width:560px){
+ .megaNavItem[open] .megaMenuPanel{top:142px!important;left:8px!important;right:8px!important;max-height:calc(100dvh - 154px)!important}
+ .megaMenuGroups{grid-template-columns:1fr!important;gap:12px!important}
+}
+
+
+/* NEXORA / RED EDITION — final retail art direction */
+:root{
+ --nx-ink:#191515;--nx-black:#100d0d;--nx-paper:#f5f1eb;--nx-white:#fffdf9;
+ --nx-red:#a90f22;--nx-red-dark:#760b18;--nx-brass:#a88958;
+ --nx-muted:#77706a;--nx-line:#ded7cf;
+}
+html[data-theme="light"] body,.site{background:#f5f1eb!important;color:#191515!important}
+.site{max-width:100%;overflow-x:clip}
+.trendTicker{height:32px!important;min-height:32px!important;padding-inline:clamp(14px,4vw,64px)!important}
+.header{position:sticky!important;top:0!important;display:grid!important;grid-template-columns:auto minmax(220px,1fr) auto!important;gap:clamp(14px,2.4vw,38px)!important;padding:0 clamp(16px,5vw,76px)!important;min-height:86px!important;height:86px!important}
+.brand{min-width:170px!important}
+.brand .brand3d{filter:drop-shadow(0 5px 5px rgba(90,0,12,.14))}
+.brandWord{font-size:23px!important;letter-spacing:.12em!important}
+.brandWord small{margin-top:4px!important;font-size:8px!important;letter-spacing:.24em!important}
+.headerSearch{width:100%!important;max-width:700px!important;justify-self:center!important;border-radius:2px!important;min-height:46px!important}
+.headerSearch>button[type=submit]{border-radius:2px!important;background:#a90f22!important;letter-spacing:.08em!important;text-transform:uppercase!important}
+.headerActions{gap:8px!important}
+.themeToggle,.iconButton{border-radius:2px!important;background:transparent!important}
+.headerCta{border-radius:2px!important;background:#a90f22!important;box-shadow:none!important;letter-spacing:.08em!important;text-transform:uppercase!important}
+.shopNav{position:sticky!important;top:86px!important;height:48px!important;background:#191515!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+.shopNavInner{max-width:1600px!important;padding-inline:clamp(16px,5vw,76px)!important;gap:clamp(20px,3vw,44px)!important}
+.megaNavItem>summary,.shopNavInner>a{color:#f4eee7!important;font-size:10px!important;font-weight:750!important;letter-spacing:.11em!important;text-transform:uppercase!important}
+.megaNavItem>summary:hover,.megaNavItem[open]>summary,.shopNavInner>a:hover{color:#e7b9a9!important}
+.shopNavInner .navHotLink{color:#f2b5b5!important}
+.megaMenuPanel{top:calc(100% + 1px)!important;left:-18px!important;width:min(720px,92vw)!important;padding:26px!important;border:1px solid #3a2c2a!important;border-radius:0 0 3px 3px!important;background:#211a19!important;color:#f5eee7!important;backdrop-filter:none!important;box-shadow:0 24px 45px rgba(0,0,0,.28)!important}
+.megaMenuGroups section b,.megaMenuPanel aside>span{color:#d99a91!important;font-size:9px!important;letter-spacing:.16em!important}
+.megaMenuGroups section button{padding:10px 0!important;color:#f5eee7!important;font-size:11px!important;border-bottom:1px solid rgba(255,255,255,.08)!important}
+.megaMenuGroups section button:hover{color:#f0aaa5!important}
+.megaMenuPanel aside{background:#2a201e!important;border:1px solid #4b3732!important;border-radius:2px!important}
+.megaMenuPanel aside strong{color:#fff8f1!important;font-family:Georgia,serif!important;font-size:24px!important;font-weight:500!important}
+.megaMenuPanel aside p{color:#c7b9ae!important;font-size:11px!important}
+.megaMenuPanel aside button{border-radius:2px!important;background:#a90f22!important;padding:11px 14px!important;font-size:9px!important;letter-spacing:.08em!important;text-transform:uppercase!important}
+.hero.heroRetail{min-height:560px!important;display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr)!important;align-items:center!important;gap:clamp(22px,5vw,72px)!important;padding:clamp(48px,7vw,94px) clamp(22px,7vw,104px)!important;background:#160f10!important}
+.heroRetail .heroImage{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;opacity:.65!important}
+.heroRetail .heroVeil{position:absolute!important;inset:0!important;background:linear-gradient(90deg,rgba(15,9,10,.96) 0%,rgba(25,12,14,.82) 50%,rgba(20,10,11,.36) 100%)!important}
+.heroCampaign{position:relative!important;z-index:2!important;max-width:680px!important;padding:0!important}
+.heroCampaign .eyebrow{font-size:10px!important;letter-spacing:.2em!important;color:#e7b8ad!important}
+.heroCampaign .eyebrowLine{background:#c78b79!important}
+.heroCampaign h1{max-width:680px!important;margin:26px 0 20px!important;color:#fff9f1!important;font-family:Georgia,'Times New Roman',serif!important;font-size:clamp(52px,7.1vw,100px)!important;font-weight:500!important;letter-spacing:-.055em!important;line-height:.94!important}
+.heroCampaign h1 em,.heroCampaign h1 span em{color:#e7b8ad!important;font-style:italic!important}
+.heroCampaign .heroLead{max-width:500px!important;color:#e2d5cd!important;font-size:14px!important;line-height:1.85!important}
+.heroGrabDeal{min-height:48px!important;margin-top:14px!important;padding:0 22px!important;border-radius:2px!important;background:#b0162b!important;box-shadow:none!important;font-size:10px!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+.heroSlideControls{margin-top:42px!important}
+.heroSlideControls button{border-radius:0!important;background:#806e68!important}
+.heroSlideControls button.active{background:#e2a99e!important}
+.heroSlideControls span,.heroMeta{color:#e3d4cc!important}
+.heroMeta{gap:22px!important;font-size:10px!important}
+.heroDealOfDay{position:relative!important;z-index:2!important;max-width:360px!important;justify-self:end!important;width:100%!important;padding:22px!important;border:1px solid rgba(255,255,255,.3)!important;border-radius:2px!important;background:rgba(28,19,18,.88)!important;color:#fff!important;backdrop-filter:none!important;box-shadow:0 22px 50px rgba(0,0,0,.24)!important}
+.dealDayTop{color:#f4d5cb!important}
+.dealDayTop>span{font-size:9px!important;letter-spacing:.15em!important}
+.dealDayTop small{color:#d8b6aa!important}
+.dealDayImage{height:180px!important;background:#fff!important;border-radius:1px!important}
+.dealDayInfo small,.dealVerifiedAt{color:#d1c1b8!important}
+.dealDayInfo h2,.dealDayEmpty h2{color:#fff8f1!important;font-family:Georgia,serif!important;font-size:25px!important;font-weight:500!important}
+.dealDayPrices strong{color:#fff!important;font-size:24px!important}
+.dealDayButton{border-radius:2px!important;background:#b0162b!important;box-shadow:none!important;letter-spacing:.08em!important;text-transform:uppercase!important}
+.dealDayEmpty{color:#e4d6cf!important}
+.dealDayEmpty p{color:#c9b9b1!important;line-height:1.7!important}
+.dealDayEmptyIcon{color:#e1aaa0!important}
+.storyCategorySection,.popularSearchStrip,.dealFinderSection,.moodFilterSection,.bankOfferSection,.budgetFilterSection,.homeDeals,.trendingHome,.discover,.seasonEdit{max-width:1500px!important;margin-inline:auto!important;padding-inline:clamp(18px,5vw,76px)!important}
+.storyCategorySection{padding-block:48px 38px!important}
+.storyHeading{display:flex!important;align-items:baseline!important;gap:16px!important;margin-bottom:20px!important}
+.storyHeading>span,.homeEyebrow,.popularSearchLabel{color:#a90f22!important;font-size:9px!important;font-weight:850!important;letter-spacing:.18em!important}
+.storyHeading>b{font-family:Georgia,serif!important;font-size:26px!important;font-weight:500!important}
+.storyCategoryRail{display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:16px!important}
+.storyCategory{min-width:0!important;gap:9px!important}
+.storyImage{aspect-ratio:1/1!important;border-radius:2px!important;background:#e9e1d8!important}
+.storyImage img{transition:transform .35s ease!important}
+.storyCategory:hover .storyImage img{transform:scale(1.045)!important}
+.storyImage i{background:#191515!important;color:#fff!important;border-radius:0!important}
+.storyCategory>b{font-size:11px!important;font-weight:750!important}
+.popularSearchStrip{border-block:1px solid #ded7cf!important;background:#eee8df!important;padding-block:24px!important}
+.popularSearchStrip>div:first-child b{font-family:Georgia,serif!important;font-size:21px!important;font-weight:500!important}
+.popularSearchPills button,.moodFilterRail button,.budgetFilterChips button{border-radius:2px!important;border-color:#d8cec4!important;background:#fffdf9!important;color:#2b2421!important;font-size:10px!important}
+.popularSearchPills button:hover,.moodFilterRail button:hover,.budgetFilterChips button:hover,.budgetFilterChips button.active{border-color:#a90f22!important;background:#a90f22!important;color:#fff!important}
+.dealFinderSection{margin-block:44px!important;padding-block:40px!important;background:#211918!important;color:#fff!important}
+.dealFinderCopy>span{color:#e0aaa0!important;font-size:9px!important;letter-spacing:.18em!important}
+.dealFinderCopy h2{font-family:Georgia,serif!important;font-size:clamp(30px,4vw,48px)!important;font-weight:500!important;line-height:1.1!important}
+.dealFinderCopy h2 em{color:#e3b5aa!important}
+.dealFinderCopy p,.dealFinderForm small{color:#d1c1b8!important}
+.dealFinderForm label{color:#f3e9e2!important}
+.dealFinderInput{border-radius:2px!important;background:#fff!important}
+.dealFinderInput button{border-radius:0!important;background:#a90f22!important}
+.dealFinderChips button{border-radius:2px!important;border-color:#66514c!important;color:#f0ded5!important}
+.moodFilterSection,.bankOfferSection,.budgetFilterSection{padding-block:26px!important}
+.moodFilterHeading b,.budgetFilterHeading b,.bankOfferIntro b{font-family:Georgia,serif!important;font-size:24px!important;font-weight:500!important}
+.homeDeals,.trendingHome{padding-block:52px!important}
+.homeSectionHeading h2,.sectionTop h2,.seasonEditHead h2{font-family:Georgia,serif!important;font-size:clamp(30px,4vw,46px)!important;font-weight:500!important;letter-spacing:-.035em!important}
+.homeSectionHeading h2 em,.sectionTop h2 em,.seasonEditHead h2 em{color:#a90f22!important;font-style:italic!important}
+.homeSectionHeading p{max-width:560px!important;color:#77706a!important;font-size:12px!important;line-height:1.8!important}
+.homeDealGrid,.trendingProductGrid{gap:16px!important}
+.homeDealCard,.trendingProductCard,.categoryCard{border:1px solid #e1d9d0!important;border-radius:2px!important;background:#fffdf9!important;box-shadow:none!important;transition:transform .22s ease,border-color .22s ease!important}
+.homeDealCard:hover,.trendingProductCard:hover,.categoryCard:hover{transform:translateY(-4px)!important;border-color:#bd9b91!important;box-shadow:0 14px 28px rgba(35,20,15,.08)!important}
+.homeDealImage,.trendingProductImage{background:#eee9e2!important}
+.homeDealImage>span,.trendingProductImage>span{border-radius:0!important;background:#a90f22!important;letter-spacing:.1em!important}
+.homeDealInfo h3,.trendingProductInfo h3{font-family:Georgia,serif!important;font-size:18px!important;font-weight:500!important}
+.homeDealInfo>strong,.trendingProductInfo>strong{color:#a90f22!important;font-size:19px!important}
+.dealCardActions>a,.dealCardActions>button:first-child:not(:only-child){border-radius:2px!important;background:#a90f22!important;box-shadow:none!important}
+.storeBadge,.verifiedStamp{border-radius:0!important}
+.homeEmptyState{border:1px dashed #c9bdb2!important;border-radius:2px!important;background:#f0eae2!important;color:#5d5149!important}
+.footer{background:#171211!important}
+.footer-promo{background:#241a18!important}
+.footer-promo>a{border-radius:2px!important;background:#a90f22!important}
+.footerCol>b,.footerBrandTag{color:#e0aaa0!important}
+.footerBottom{border-color:#473a35!important}
+:focus-visible{outline:2px solid #b0162b!important;outline-offset:3px!important}
+@media(max-width:900px){
+ .header{grid-template-columns:auto 1fr auto!important;gap:10px!important;padding-inline:16px!important}
+ .brand{min-width:0!important}
+ .storyCategoryRail{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .hero.heroRetail{grid-template-columns:1fr minmax(230px,.7fr)!important;padding-inline:28px!important}
+}
+@media(max-width:700px){
+ .trendTicker{padding-inline:12px!important}
+ .header{position:sticky!important;top:0!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:44px 44px!important;min-height:98px!important;height:98px!important;padding:6px 12px!important;gap:4px 8px!important}
+ .header .brand{grid-column:1!important;grid-row:1!important}
+ .headerActions{grid-column:2!important;grid-row:1!important}
+ .headerSearch{grid-column:1/-1!important;grid-row:2!important}
+ .shopNav{top:98px!important;height:44px!important}
+ .shopNavInner{height:44px!important;gap:18px!important;padding-inline:12px!important}
+ .megaNavItem{position:static!important}
+ .megaNavItem[open] .megaMenuPanel{position:fixed!important;display:grid!important;top:148px!important;left:10px!important;right:10px!important;bottom:auto!important;width:auto!important;max-height:calc(100dvh - 160px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;grid-template-columns:1fr!important;gap:16px!important;padding:18px!important;background:#211a19!important;color:#fff!important;border:1px solid #59433e!important;border-radius:2px!important;box-shadow:0 20px 55px rgba(0,0,0,.38)!important}
+ .megaMenuGroups{grid-template-columns:1fr 1fr!important;gap:14px!important}
+ .megaMenuGroups section button{min-height:38px!important}
+ .megaMenuPanel aside{display:none!important}
+ .hero.heroRetail{display:block!important;min-height:unset!important;padding:58px 20px 28px!important}
+ .heroRetail .heroImage{object-position:58% center!important}
+ .heroRetail .heroVeil{background:linear-gradient(90deg,rgba(15,9,10,.94),rgba(15,9,10,.68))!important}
+ .heroCampaign{padding:0!important}
+ .heroCampaign h1{font-size:clamp(48px,13vw,70px)!important;margin:20px 0 14px!important}
+ .heroCampaign .heroLead{font-size:12px!important;max-width:340px!important}
+ .heroMeta{flex-wrap:wrap!important;gap:12px!important;margin-top:18px!important}
+ .heroDealOfDay{max-width:none!important;margin:34px 0 0!important;padding:16px!important}
+ .dealDayImage{height:130px!important}
+ .storyCategorySection{padding-block:30px!important}
+ .storyHeading{display:block!important}
+ .storyHeading>b{display:block!important;margin-top:6px!important}
+ .storyCategoryRail{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px 10px!important}
+ .storyCategory>b{font-size:10px!important}
+ .popularSearchStrip{padding-block:18px!important}
+ .dealFinderSection{margin-block:24px!important;padding-block:28px!important}
+ .homeDeals,.trendingHome{padding-block:34px!important}
+ .homeSectionHeading h2,.sectionTop h2,.seasonEditHead h2{font-size:32px!important}
+}
+@media(max-width:390px){
+ .megaMenuGroups{grid-template-columns:1fr!important}
+ .heroCampaign h1{font-size:46px!important}
+ .storyCategoryRail{gap:12px 8px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .homeDealCard,.trendingProductCard,.categoryCard,.storyCategoryRail img{transition:none!important}
+}
+
+
+/* RED GLASS PASS — remove remaining pale panels and give every retail card depth */
+:root{--nx-glass-red:rgba(91,13,29,.76);--nx-glass-red-soft:rgba(112,18,39,.48);--nx-glass-line:rgba(237,174,173,.22);--nx-red-text:#fff1ed}
+.site{
+ background:
+  radial-gradient(ellipse at 12% 12%,rgba(139,18,48,.26),transparent 34%),
+  radial-gradient(ellipse at 88% 42%,rgba(91,14,34,.3),transparent 38%),
+  linear-gradient(145deg,#10090c 0%,#1b0b11 46%,#10090d 100%)!important;
+ color:#f8eeeb!important;
+}
+.site main,.site section{color:inherit}
+.storyCategorySection,.popularSearchStrip,.moodFilterSection,.bankOfferSection,.budgetFilterSection,.homeDeals,.trendingHome,.discover,.seasonEdit{background:transparent!important}
+.popularSearchStrip{border-block-color:rgba(226,157,158,.17)!important}
+.popularSearchStrip>div:first-child b,.storyHeading>b,.moodFilterHeading b,.budgetFilterHeading b,.bankOfferIntro b{color:#fff2ed!important}
+.storyCategory>b,.homeSectionHeading h2,.homeSectionHeading p,.homeSectionHeading>a,.bankOfferIntro small,.bankOfferControls label,.budgetFilterHeading b{color:#f3e5df!important}
+.storyImage{background:linear-gradient(145deg,#4a1723,#281018)!important;border:1px solid rgba(232,168,166,.2)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important}
+.popularSearchStrip{background:linear-gradient(110deg,rgba(92,13,31,.66),rgba(46,12,22,.72))!important;backdrop-filter:blur(18px)!important}
+.popularSearchPills button,.moodFilterRail button,.budgetFilterChips button{
+ background:rgba(101,18,38,.58)!important;color:#f8e9e5!important;border:1px solid rgba(228,164,165,.22)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.055)!important;backdrop-filter:blur(12px)!important;
+}
+.popularSearchPills button:hover,.moodFilterRail button:hover,.budgetFilterChips button:hover,.budgetFilterChips button.active{
+ background:linear-gradient(135deg,#b21a36,#741126)!important;border-color:#e39b9d!important;color:#fff!important;
+}
+.dealFinderSection{border:1px solid var(--nx-glass-line)!important;border-radius:4px!important;background:linear-gradient(125deg,rgba(119,16,41,.82),rgba(44,12,23,.9))!important;backdrop-filter:blur(22px)!important;box-shadow:0 22px 60px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.08)!important}
+.dealFinderInput{background:rgba(35,11,19,.82)!important;border:1px solid rgba(235,169,169,.3)!important;box-shadow:inset 0 1px 10px rgba(0,0,0,.2)!important}
+.dealFinderInput input{background:transparent!important;color:#fff!important}
+.dealFinderInput input::placeholder{color:#c6a7a5!important}
+.dealFinderInput>svg{color:#e7b1b0!important}
+.dealFinderChips button{background:rgba(255,255,255,.045)!important}
+.bankOfferSection,.budgetFilterSection,.moodFilterSection{border-color:rgba(230,164,164,.12)!important}
+.bankOfferControls select{background:rgba(88,14,33,.8)!important;color:#fff!important;border:1px solid rgba(233,168,168,.28)!important}
+.bankOfferNotice{color:#d9b8b4!important}
+.homeDealCard,.trendingProductCard,.categoryCard,.productCard,.productResultCard,.launchCard,.launchTrackerCard,.quickViewCard,.insightCard,.featureCard,.dealCard,.savedProductCard,.compareCard,.searchResultCard,.categoryTile{
+ position:relative!important;overflow:hidden!important;
+ border:1px solid rgba(224,151,157,.24)!important;border-radius:4px!important;
+ background:linear-gradient(145deg,rgba(111,20,42,.78),rgba(44,13,24,.9))!important;
+ color:#fff1ed!important;backdrop-filter:blur(18px)!important;
+ box-shadow:0 12px 30px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.075)!important;
+ transition:transform .28s cubic-bezier(.2,.75,.25,1),border-color .28s ease,box-shadow .28s ease,background .28s ease!important;
+}
+.homeDealCard::before,.trendingProductCard::before,.categoryCard::before,.productCard::before,.productResultCard::before,.launchCard::before,.launchTrackerCard::before,.quickViewCard::before,.insightCard::before,.featureCard::before,.dealCard::before,.savedProductCard::before,.compareCard::before,.searchResultCard::before,.categoryTile::before{
+ content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+ background:linear-gradient(115deg,transparent 15%,rgba(255,224,220,.12) 48%,transparent 78%);
+ transform:translateX(-70%);transition:transform .55s ease,opacity .25s ease;
+}
+.homeDealCard:hover,.trendingProductCard:hover,.categoryCard:hover,.productCard:hover,.productResultCard:hover,.launchCard:hover,.launchTrackerCard:hover,.quickViewCard:hover,.insightCard:hover,.featureCard:hover,.dealCard:hover,.savedProductCard:hover,.compareCard:hover,.searchResultCard:hover,.categoryTile:hover{
+ transform:translateY(-7px)!important;border-color:rgba(255,190,190,.58)!important;
+ background:linear-gradient(145deg,rgba(143,24,52,.9),rgba(62,13,29,.96))!important;
+ box-shadow:0 24px 48px rgba(0,0,0,.34),0 0 0 1px rgba(224,137,148,.12),inset 0 1px 0 rgba(255,255,255,.13)!important;
+}
+.homeDealCard:hover::before,.trendingProductCard:hover::before,.categoryCard:hover::before,.productCard:hover::before,.productResultCard:hover::before,.launchCard:hover::before,.launchTrackerCard:hover::before,.quickViewCard:hover::before,.insightCard:hover::before,.featureCard:hover::before,.dealCard:hover::before,.savedProductCard:hover::before,.compareCard:hover::before,.searchResultCard:hover::before,.categoryTile:hover::before{opacity:1;transform:translateX(70%)}
+.homeDealInfo,.trendingProductInfo,.categoryCard>*:not(img),.productCard>*:not(img),.productResultCard>*:not(img),.launchCard>*:not(img),.launchTrackerCard>*:not(img){color:#fff0eb!important}
+.homeDealInfo h3,.trendingProductInfo h3,.homeDealInfo small,.trendingProductInfo small,.productCard h3,.productResultCard h3{color:#fff4ef!important}
+.homeDealInfo>strong,.trendingProductInfo>strong{color:#ffd0c7!important}
+.homeDealImage,.trendingProductImage,.dealDayImage{background:linear-gradient(145deg,#3d1a25,#241019)!important}
+.homeDealImage img,.trendingProductImage img,.dealDayImage img{mix-blend-mode:normal!important}
+.storeBadge,.verifiedStamp{background:rgba(32,9,17,.78)!important;color:#f7d9d2!important;border:1px solid rgba(240,177,174,.18)!important}
+.homeEmptyState{background:linear-gradient(135deg,rgba(99,17,39,.65),rgba(42,12,23,.8))!important;border:1px dashed rgba(232,163,164,.36)!important;color:#f5e3de!important;backdrop-filter:blur(16px)!important}
+.homeEmptyState span{color:#d7b9b4!important}
+.searchSuggestPanel{background:rgba(43,12,23,.96)!important;border:1px solid rgba(232,163,164,.25)!important;color:#fff!important;backdrop-filter:blur(20px)!important}
+.searchSuggestItem{color:#f7e9e5!important}
+.searchSuggestItem:hover{background:rgba(155,27,55,.42)!important}
+.headerSearch{background:rgba(77,14,31,.7)!important;border:1px solid rgba(235,169,169,.26)!important;backdrop-filter:blur(18px)!important}
+.headerSearch input{background:transparent!important;color:#fff!important}
+.headerSearch input::placeholder{color:#d1b4b0!important}
+.bankOfferSection select,.dealFinderInput,.searchSuggestPanel{color:#fff!important}
+.footer{background:linear-gradient(145deg,#1b0b11,#10090c)!important;border-top:1px solid rgba(224,151,157,.2)!important}
+.footer-promo{background:linear-gradient(120deg,rgba(119,16,41,.78),rgba(44,12,23,.92))!important;border:1px solid rgba(224,151,157,.2)!important}
+.footerCol a,.footerCol p,.footerBottom{color:#d9c1bc!important}
+@media(hover:hover) and (pointer:fine){
+ .storyCategory:hover .storyImage{border-color:rgba(255,192,190,.65)!important;box-shadow:0 12px 26px rgba(0,0,0,.25)!important}
+ .storyCategory:hover>b{color:#ffc6bd!important}
+}
+@media(max-width:700px){
+ .homeDealCard:hover,.trendingProductCard:hover,.categoryCard:hover,.productCard:hover,.productResultCard:hover,.launchCard:hover,.launchTrackerCard:hover,.quickViewCard:hover,.insightCard:hover,.featureCard:hover,.dealCard:hover,.savedProductCard:hover,.compareCard:hover,.searchResultCard:hover,.categoryTile:hover{transform:translateY(-3px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .homeDealCard,.trendingProductCard,.categoryCard,.productCard,.productResultCard,.launchCard,.launchTrackerCard,.quickViewCard,.insightCard,.featureCard,.dealCard,.savedProductCard,.compareCard,.searchResultCard,.categoryTile{transition:none!important}
+}
+
+
+/* NEXORA CONTRAST + NAV INTERACTION + METALLIC RIBBON BRAND PASS */
+:root{--nx-ink:#171014;--nx-paper:#fff7f4;--nx-crimson:#dc2626;--nx-deep-red:#310811;--nx-nav-red:#4a0918}
+.site,.site main{color:#fff7f4!important}
+.site :is(h1,h2,h3,h4,h5,p,span,small,label,strong,b,em,del,li){text-shadow:none}
+.site :is(.homeSectionHeading,.sectionTop,.resultsHeading,.storyHeading,.budgetFilterHeading,.moodFilterHeading,.bankOfferIntro,.dealFinderCopy,.methodHead,.intelCopy,.disclosureSection,.newsletter) :is(h1,h2,h3,h4,p,span,b,strong,small){color:#fff7f4!important}
+.site :is(.homeSectionHeading p,.sectionLead,.dealFinderCopy p,.methodHead>p,.intelCopy>p,.disclosureSection p,.newsletter p,.bankOfferIntro small,.homeSectionHeading .homeEyebrow,.kicker,.homeEyebrow){color:#e6c9c7!important}
+.site :is(.resultCard,.comparisonPanel,.dealComparePanel,.retailerComparePanel,.savedProductsPanel,.priceWatchPanel,.priceHistoryPanel,.filterBar,.resultsPanel,.quickViewModal,.priceWatchForm,.launchTracker,.launchDesk,.methodPoints>div,.disclosureSection article,.newsletter,.trustStrip,.seasonTile,.heroDealOfDay,.dealDayEmpty){
+ color:#fff!important;background:linear-gradient(145deg,rgba(105,13,34,.92),rgba(35,9,18,.96))!important;border:1px solid rgba(255,190,190,.22)!important;backdrop-filter:blur(18px)!important
+}
+.site :is(.resultCard,.comparisonPanel,.dealComparePanel,.retailerComparePanel,.savedProductsPanel,.priceWatchPanel,.priceHistoryPanel,.filterBar,.resultsPanel,.quickViewModal,.priceWatchForm) :is(h2,h3,h4,p,span,b,strong,small,label,div){color:#fff3ef}
+.site :is(.resultDetails p,.resultDetails small,.priceHistoryFootnote,.priceWatchDisclaimer,.quickViewDetails p,.quickViewDetails small,.methodPoints span){color:#e7cbc7!important}
+.site :is(input,select,textarea){background:rgba(35,7,16,.9)!important;color:#fff!important;border:1px solid rgba(245,178,181,.35)!important}
+.site input::placeholder,.site textarea::placeholder{color:#d7b5b5!important}
+.site :is(button,a){-webkit-tap-highlight-color:transparent}
+.shopNav{
+ background:linear-gradient(180deg,#570d20 0%,#3a0916 100%)!important;
+ border-block:1px solid rgba(255,170,175,.24)!important;
+ box-shadow:0 10px 28px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.07)!important;
+}
+.shopNavInner{background:transparent!important}
+.shopNav .megaNavItem>summary,.shopNav .navHotLink,.shopNav .launchNavLink{
+ color:#fff5f2!important;font-weight:750!important;letter-spacing:.045em!important;
+ transition:color .2s ease,background .25s ease,transform .25s cubic-bezier(.2,.8,.2,1)!important;
+ border-radius:3px!important;padding:10px 13px!important;position:relative!important;isolation:isolate;
+}
+.shopNav .megaNavItem>summary::after,.shopNav .navHotLink::after,.shopNav .launchNavLink::after{
+ content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:linear-gradient(90deg,#ffb2ad,#fff,#ffb2ad);
+ transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.2,.8,.2,1);border-radius:9px;
+}
+.shopNav .megaNavItem>summary:hover,.shopNav .navHotLink:hover,.shopNav .launchNavLink:hover,
+.shopNav .megaNavItem[open]>summary{
+ color:#fff!important;background:rgba(255,255,255,.1)!important;transform:translateY(-1px);
+}
+.shopNav .megaNavItem>summary:hover::after,.shopNav .navHotLink:hover::after,.shopNav .launchNavLink:hover::after,.shopNav .megaNavItem[open]>summary::after{transform:scaleX(1)}
+.shopNav .megaNavItem[open]>summary{box-shadow:inset 0 0 0 1px rgba(255,205,202,.22),0 5px 18px rgba(0,0,0,.2)}
+.shopNav .megaNavItem[open] .megaMenuPanel{
+ animation:nxMenuReveal .32s cubic-bezier(.16,1,.3,1) both!important;
+ transform-origin:top center!important;
+ background:linear-gradient(145deg,rgba(89,9,29,.98),rgba(34,7,17,.99))!important;
+ border:1px solid rgba(255,185,185,.28)!important;color:#fff!important;
+ box-shadow:0 25px 65px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.1)!important;
+}
+.shopNav .megaMenuPanel :is(b,strong,span,p,button){color:#fff3ef!important}
+.shopNav .megaMenuPanel button{transition:background .2s ease,transform .2s ease,padding .2s ease!important;border-radius:3px!important}
+.shopNav .megaMenuPanel button:hover{background:rgba(255,255,255,.11)!important;transform:translateX(4px);padding-left:12px!important}
+.shopNav .megaMenuPanel aside{background:rgba(255,255,255,.075)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:4px!important}
+@keyframes nxMenuReveal{from{opacity:0;transform:translateY(-12px) scale(.97);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:translateY(0) scale(1);clip-path:inset(0 0 0 0)}}
+.shopNav .megaNavItem>summary:active,.shopNav a:active{transform:scale(.96)!important}
+.brand3d.nx-ribbon-logo{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;overflow:visible!important;filter:drop-shadow(0 5px 7px rgba(0,0,0,.28))!important}
+.nx-ribbon-mark{display:block;width:100%;height:100%;overflow:visible;transition:transform .42s cubic-bezier(.2,.8,.2,1),filter .35s ease}
+.brand:hover .nx-ribbon-mark{transform:translateY(-2px) rotate(-4deg) scale(1.06);filter:drop-shadow(0 5px 5px rgba(220,38,38,.35))}
+.brandWord{font-weight:900!important;letter-spacing:.075em!important;color:#fff!important}
+.brandWord small{color:#f0c4c3!important;font-weight:700!important;letter-spacing:.13em!important}
+.footer-brand-lockup .brandWord{color:#fff!important}
+.site :is(.heroMeta,.dealDayTop,.dealVerifiedAt,.productStore,.verifiedStamp,.storeBadge){color:#f8ded9!important}
+.site :is(.dealDayInfo h2,.dealDayInfo strong,.dealDayEmpty h2,.homeDealInfo h3,.trendingProductInfo h3,.categoryInfo h3,.resultDetails h4){color:#fff!important}
+.site :is(.dealDayInfo small,.dealDayInfo p,.dealDayEmpty p,.homeDealInfo small,.trendingProductInfo small){color:#e7c9c5!important}
+.site :is(.dealDayButton,.dealCardActions>a,.dealCardActions>button,.quickViewActions>a,.quickViewActions>button,.resultCardActions>button){font-weight:800!important;color:#fff!important}
+.site :is(.dealDayButton,.dealCardActions>a,.resultCardActions>.quickViewButton){background:linear-gradient(135deg,#ed343c,#9f102b)!important;border:1px solid rgba(255,255,255,.22)!important}
+.site :is(.filterBar button,.sortControl select,.categoryInfo button,.quickViewClose,.savedRemoveButton){color:#fff!important}
+.site .filterBar button{background:rgba(112,15,38,.75)!important;border-color:rgba(255,190,190,.24)!important}
+.site .filterBar button.filterActive{background:#dc2626!important}
+@media(max-width:700px){
+ .shopNav{background:linear-gradient(180deg,#570d20,#3a0916)!important}
+ .shopNavInner{background:transparent!important}
+ .shopNav .megaNavItem[open] .megaMenuPanel{background:linear-gradient(145deg,rgba(89,9,29,.99),rgba(34,7,17,.99))!important;animation:nxMenuReveal .28s cubic-bezier(.16,1,.3,1) both!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .shopNav *,.nx-ribbon-mark{animation:none!important;transition:none!important}
+}
