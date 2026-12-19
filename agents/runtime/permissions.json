@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0",
+  "status": "proposed_runtime_policy_not_credential_grants",
+  "defaults": {
+    "network": "deny_unless_allowlisted",
+    "filesystem": "assigned_scope_only",
+    "production": false,
+    "remote_database": false,
+    "deploy": false,
+    "external_spend": false,
+    "public_posting": false,
+    "secret_access": false,
+    "customer_personal_data": false,
+    "session_token_ceiling": 5000,
+    "daily_token_ceiling": 20000,
+    "max_tool_calls_per_task": 30,
+    "task_timeout_seconds": 120,
+    "approved_spend_usd": 0
+  },
+  "roles": {
+    "AG01": [
+      "task.read",
+      "task.create",
+      "task.assign",
+      "task.report"
+    ],
+    "AG02": [
+      "task.read",
+      "task.update",
+      "task.assign",
+      "task.report"
+    ],
+    "AG03": [
+      "requirements.read",
+      "requirements.draft",
+      "roadmap.draft"
+    ],
+    "AG04": [
+      "design.audit",
+      "design.draft",
+      "accessibility.guidance"
+    ],
+    "AG05": [
+      "architecture.read",
+      "code.review",
+      "task.coordinate"
+    ],
+    "AG06": [
+      "merchant.research",
+      "source.capture"
+    ],
+    "AG07": [
+      "catalogue.read",
+      "catalogue.normalize_draft"
+    ],
+    "AG08": [
+      "offer.evidence_check",
+      "offer.verification_proposal"
+    ],
+    "AG09": [
+      "price_history.read",
+      "price.analysis"
+    ],
+    "AG10": [
+      "launch.research",
+      "availability.source_check"
+    ],
+    "AG11": [
+      "frontend.read",
+      "frontend.patch_proposal"
+    ],
+    "AG12": [
+      "worker.read",
+      "worker.patch_proposal"
+    ],
+    "AG13": [
+      "schema.read",
+      "migration.draft"
+    ],
+    "AG14": [
+      "api.contract.read",
+      "api.research",
+      "api.patch_proposal"
+    ],
+    "AG15": [
+      "performance.audit",
+      "benchmark.design"
+    ],
+    "AG16": [
+      "verified_catalogue.read",
+      "recommendation.draft"
+    ],
+    "AG17": [
+      "search.evaluate",
+      "search.ranking.draft"
+    ],
+    "AG18": [
+      "source.research",
+      "editorial.draft"
+    ],
+    "AG19": [
+      "workflow.design",
+      "automation.test_plan"
+    ],
+    "AG20": [
+      "prompt.read",
+      "prompt.evaluate",
+      "evaluation.draft"
+    ],
+    "AG21": [
+      "security.review",
+      "threat_model.draft"
+    ],
+    "AG22": [
+      "sandbox.security_test",
+      "static_scan"
+    ],
+    "AG23": [
+      "test.read",
+      "test.write",
+      "test.run"
+    ],
+    "AG24": [
+      "accessibility.audit",
+      "mobile_qa"
+    ],
+    "AG25": [
+      "observability.design",
+      "healthcheck.review"
+    ],
+    "AG26": [
+      "affiliate.policy.research",
+      "disclosure.review"
+    ],
+    "AG27": [
+      "seo.audit",
+      "seo.content.draft"
+    ],
+    "AG28": [
+      "anonymized_feedback.read",
+      "cx.analysis"
+    ],
+    "AG29": [
+      "aggregate_analytics.read",
+      "metrics.draft"
+    ],
+    "AG30": [
+      "partnership.research",
+      "merchant.public_info.read"
+    ]
+  },
+  "hard_denies": [
+    "production.write",
+    "production.deploy",
+    "d1.remote.migrate",
+    "secrets.read",
+    "secrets.write",
+    "payments.execute",
+    "purchase.execute",
+    "contract.sign",
+    "public.publish",
+    "customer_pii.read",
+    "credential.export",
+    "permission.escalate"
+  ],
+  "review_rules": {
+    "patch_proposals": "independent reviewer required",
+    "security_changes": "AG21 review plus owner approval for sensitive changes",
+    "database_migrations": "draft only; owner approval required before any remote execution",
+    "external_actions": "owner approval required"
+  }
+}
