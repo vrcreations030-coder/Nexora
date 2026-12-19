@@ -10,7 +10,7 @@
 - Local task queue CLI with role-aware claims, status transitions and append-only JSONL audit events.
 - Five initial pilot tasks for Kittu, Kanistha, Rishabh, Ashish and Aditya.
 - Automated tests for task ownership, reviewer separation, transition rules, provider configuration and blocked production actions.
-- Provider-neutral text-only model adapter and draft runner (requires an owner-configured compatible endpoint).
+- Provider-neutral text-only model adapter and draft runner (requires an owner-configured compatible endpoint); rejects redirects, malformed JSON and responses over 128 KiB.\n- Pilot threat model covering prompt injection, endpoint trust, secret exposure, task scope and residual risks (`agents/runtime/THREAT_MODEL.md`).
 
 ## Commands (Node.js 22+, no third-party package)
 ```bash
@@ -25,7 +25,7 @@ node agents/runtime/queue.mjs claim NEX-PILOT-001 AG01
 node agents/runtime/queue.mjs move NEX-PILOT-001 AG01 REVIEW "Sprint breakdown drafted"
 ```
 
-The queue is local to the checkout in `.nexora-agent-state/`, which is gitignored. It is not a hosted multi-user board yet. Seed refuses to overwrite an existing queue.
+The queue is local to the checkout in `.nexora-agent-state/`, which is gitignored. It is not a hosted multi-user board yet. Seed refuses to overwrite an existing queue. Tasks cannot be claimed or started while dependencies are incomplete.
 
 ## Five-agent pilot
 | Agent | Pilot responsibility |
