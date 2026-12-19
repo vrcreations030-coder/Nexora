@@ -1,0 +1,128 @@
+[
+  {
+    "id": "NEX-PILOT-001",
+    "agent_id": "AG01",
+    "reviewer": "AG02",
+    "goal": "Create the pilot sprint breakdown and dependency map for the five-agent pilot.",
+    "scope_paths": [
+      "agents/runtime/README.md",
+      "agents/runtime/seed-tasks.json"
+    ],
+    "output": "Sprint plan and task dependency report.",
+    "acceptance": [
+      "Five pilot roles have one accountable task each",
+      "Every task has a separate reviewer",
+      "Production work is excluded"
+    ],
+    "target_branch": "ai-upgrade/phase-0-foundation",
+    "mode": "draft",
+    "status": "READY",
+    "dependencies": [],
+    "production_access": false,
+    "remote_d1_migration": false,
+    "deploy": false,
+    "external_spend": false
+  },
+  {
+    "id": "NEX-PILOT-002",
+    "agent_id": "AG02",
+    "reviewer": "AG01",
+    "goal": "Define the task handoff checklist and daily operations report format.",
+    "scope_paths": [
+      "agents/runtime/README.md"
+    ],
+    "output": "Operations checklist and handoff report.",
+    "acceptance": [
+      "Task states and escalation path documented",
+      "Owner approval gates explicit"
+    ],
+    "target_branch": "ai-upgrade/phase-0-foundation",
+    "mode": "draft",
+    "status": "READY",
+    "dependencies": [
+      "NEX-PILOT-001"
+    ],
+    "production_access": false,
+    "remote_d1_migration": false,
+    "deploy": false,
+    "external_spend": false
+  },
+  {
+    "id": "NEX-PILOT-003",
+    "agent_id": "AG05",
+    "reviewer": "AG21",
+    "goal": "Review proposed agent runtime architecture and identify least-privilege boundaries.",
+    "scope_paths": [
+      "agents/runtime/README.md",
+      "agents/roster.json"
+    ],
+    "output": "Architecture review and permission matrix.",
+    "acceptance": [
+      "Tool access separated by role",
+      "No production credentials or deployment path",
+      "Risks and unresolved decisions recorded"
+    ],
+    "target_branch": "ai-upgrade/phase-0-foundation",
+    "mode": "draft",
+    "status": "READY",
+    "dependencies": [
+      "NEX-PILOT-001"
+    ],
+    "production_access": false,
+    "remote_d1_migration": false,
+    "deploy": false,
+    "external_spend": false
+  },
+  {
+    "id": "NEX-PILOT-004",
+    "agent_id": "AG21",
+    "reviewer": "AG23",
+    "goal": "Create a threat-model checklist for the pilot agent task queue.",
+    "scope_paths": [
+      "agents/runtime/README.md",
+      "agents/runtime/queue-core.mjs"
+    ],
+    "output": "Threat model covering prompt injection, path escape, secret leakage and privilege escalation.",
+    "acceptance": [
+      "Threats and mitigations listed",
+      "Production actions remain blocked",
+      "Review evidence is reproducible"
+    ],
+    "target_branch": "ai-upgrade/phase-0-foundation",
+    "mode": "draft",
+    "status": "READY",
+    "dependencies": [
+      "NEX-PILOT-003"
+    ],
+    "production_access": false,
+    "remote_d1_migration": false,
+    "deploy": false,
+    "external_spend": false
+  },
+  {
+    "id": "NEX-PILOT-005",
+    "agent_id": "AG23",
+    "reviewer": "AG05",
+    "goal": "Define automated tests for task ownership, reviewer separation and state transitions.",
+    "scope_paths": [
+      "agents/runtime/queue-core.mjs",
+      "agents/runtime/tests/queue-core.test.mjs"
+    ],
+    "output": "Node test suite and test report.",
+    "acceptance": [
+      "Valid transitions pass",
+      "Invalid transitions fail",
+      "Self-review and unauthorized verification fail"
+    ],
+    "target_branch": "ai-upgrade/phase-0-foundation",
+    "mode": "draft",
+    "status": "READY",
+    "dependencies": [
+      "NEX-PILOT-001"
+    ],
+    "production_access": false,
+    "remote_d1_migration": false,
+    "deploy": false,
+    "external_spend": false
+  }
+]
