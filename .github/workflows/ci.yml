@@ -2,9 +2,12 @@ name: NEXORA Build Check
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      - "ai-upgrade/**"
   pull_request:
-    branches: [main]
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -20,11 +23,14 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
+          cache: npm
       - name: Install frontend dependencies
-        run: npm install
+        run: npm ci
       - name: Run frontend production build
         run: npm run build
       - name: Install Worker dependencies
         run: npm install --prefix worker
       - name: Typecheck Cloudflare Worker
         run: npm run typecheck --prefix worker
+      - name: Build Cloudflare Worker
+        run: npm run build --prefix worker
