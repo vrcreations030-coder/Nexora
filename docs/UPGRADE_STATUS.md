@@ -30,6 +30,22 @@
 - [ ] Add price refresh, alert delivery and real analytics.
 - [ ] Perform mobile, accessibility, security and end-to-end tests.
 
+
+## NEXORA 30-agent pilot foundation
+
+- [x] Defined 30 named specialist roles across six departments.
+- [x] Added role-specific instruction templates for all 30 agents.
+- [x] Added per-agent capability allowlists and global hard-deny rules.
+- [x] Added task envelope validation and a local task queue with an append-only audit log.
+- [x] Added five pilot tasks with dependency ordering and independent reviewer gates.
+- [x] Added a provider-neutral, text-only draft runner; it remains inactive until the owner configures a compatible model endpoint locally.
+- [x] Added automated tests for organization consistency, task transitions, reviewer separation, capability policy and provider configuration.
+- [ ] Confirm the latest complete GitHub Actions run after the model-adapter and queue changes.
+- [ ] Configure and test an approved model provider. No API key or provider credential is stored in Git.
+- [ ] Build isolated execution workers and a hosted multi-user task board before enabling concurrent autonomous agents.
+
+**Important:** The 30 roles and prompts are definitions, not 30 currently running model processes. The local queue and draft runner are pilot infrastructure only; they do not execute repository tools or deploy changes.
+
 ## Production safety
 
 No changes have been made to `main`. No production Worker deployment has been run. No remote D1 migration has been applied. No production secrets or customer data have been accessed or committed.
