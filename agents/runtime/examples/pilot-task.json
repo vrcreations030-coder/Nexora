@@ -1,0 +1,15 @@
+{
+  "id": "NEX-PILOT-001",
+  "agent_id": "AG01",
+  "goal": "Prepare the first pilot sprint task board and report dependencies for the five-agent pilot.",
+  "scope_paths": ["agents/roster.json", "agents/OPERATING_CHARTER.md", "agents/runtime/README.md"],
+  "output": "A proposed task breakdown and handoff report; do not modify source files.",
+  "acceptance": ["Every task has one accountable agent", "Each task has a separate reviewer", "No production action is included"],
+  "reviewer": "AG02",
+  "target_branch": "ai-upgrade/phase-0-foundation",
+  "mode": "draft",
+  "production_access": false,
+  "remote_d1_migration": false,
+  "deploy": false,
+  "external_spend": false
+}
