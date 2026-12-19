@@ -14,7 +14,10 @@ const seedFile = path.join(root, "agents/runtime/seed-tasks.json");
 
 function readTasks() {
   if (!fs.existsSync(stateFile)) return [];
-  const tasks = JSON.parse(fs.readFileSync(stateFile, "utf8"));\n  const errors = validateTaskSet(tasks, agents);\n  if (errors.length) throw new Error("Stored task queue failed validation: " + errors.join(" | "));\n  return tasks;
+  const tasks = JSON.parse(fs.readFileSync(stateFile, "utf8"));
+  const errors = validateTaskSet(tasks, agents);
+  if (errors.length) throw new Error("Stored task queue failed validation: " + errors.join(" | "));
+  return tasks;
 }
 function writeTasks(tasks) {
   fs.mkdirSync(stateDir, { recursive: true });
