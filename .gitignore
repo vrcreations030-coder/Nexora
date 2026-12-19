@@ -39,3 +39,6 @@ Desktop.ini
 *.temp
 *.swp
 *.tsbuildinfo
+
+# Local NEXORA agent task queue and audit log
+.nexora-agent-state/
