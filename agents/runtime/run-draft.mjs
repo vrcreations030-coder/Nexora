@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { generateDraft } from "./model-client.mjs";
+import { generateDraft } from "./model-client.mjs";\nimport { validateTaskSet, dependenciesSatisfied } from "./queue-core.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const roster = JSON.parse(fs.readFileSync(path.join(root, "agents/roster.json"), "utf8"));
@@ -32,7 +32,7 @@ if (!taskId || !agentId || !fs.existsSync(stateFile)) {
       const result = await generateDraft({ systemPrompt: prompt.system_prompt, task });
       const outputDir = path.join(stateDir, "outputs");
       fs.mkdirSync(outputDir, { recursive: true });
-      const outputFile = path.join(outputDir, taskId + "-" + agentId + ".md");
+      const safeTaskId = taskId.replace(/[^A-Z0-9-]/g, "_");\n      const safeAgentId = agentId.replace(/[^A-Z0-9-]/g, "_");\n      const outputFile = path.join(outputDir, safeTaskId + "-" + safeAgentId + ".md");
       const body = "# " + taskId + " — " + agent.name + "\n\n" + result.content + "\n\n---\nModel: " + result.model + "\nGenerated: " + new Date().toISOString() + "\nStatus: DRAFT — independent review required.\n";
       fs.writeFileSync(outputFile, body, { mode: 0o600 });
       fs.appendFileSync(auditFile, JSON.stringify({ at: new Date().toISOString(), action: "MODEL_DRAFT_CREATED", task_id: taskId, agent_id: agentId, model: result.model, output: path.relative(stateDir, outputFile) }) + "\n", { mode: 0o600 });
