@@ -18,7 +18,8 @@
     "agents:queue": "node agents/runtime/queue.mjs list",
     "agents:seed": "node agents/runtime/queue.mjs seed",
     "agents:test": "node --test agents/runtime/tests/*.test.mjs",
-    "agents:policy": "node agents/runtime/policy.mjs"
+    "agents:policy": "node agents/runtime/policy.mjs",
+    "agents:run": "node agents/runtime/run-draft.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
