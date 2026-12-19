@@ -17,7 +17,8 @@
     "agents:validate": "node agents/runtime/guard.mjs validate agents/runtime/examples/pilot-task.json",
     "agents:queue": "node agents/runtime/queue.mjs list",
     "agents:seed": "node agents/runtime/queue.mjs seed",
-    "agents:test": "node --test agents/runtime/tests/*.test.mjs"
+    "agents:test": "node --test agents/runtime/tests/*.test.mjs",
+    "agents:policy": "node agents/runtime/policy.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
