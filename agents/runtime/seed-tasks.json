@@ -2,7 +2,7 @@
   {
     "id": "NEX-PILOT-001",
     "agent_id": "AG01",
-    "reviewer": "AG02",
+    "reviewer": "AG05",
     "goal": "Create the pilot sprint breakdown and dependency map for the five-agent pilot.",
     "scope_paths": [
       "agents/runtime/README.md",
@@ -38,7 +38,7 @@
     ],
     "target_branch": "ai-upgrade/phase-0-foundation",
     "mode": "draft",
-    "status": "READY",
+    "status": "BACKLOG",
     "dependencies": [
       "NEX-PILOT-001"
     ],
@@ -64,7 +64,7 @@
     ],
     "target_branch": "ai-upgrade/phase-0-foundation",
     "mode": "draft",
-    "status": "READY",
+    "status": "BACKLOG",
     "dependencies": [
       "NEX-PILOT-001"
     ],
@@ -90,7 +90,7 @@
     ],
     "target_branch": "ai-upgrade/phase-0-foundation",
     "mode": "draft",
-    "status": "READY",
+    "status": "BACKLOG",
     "dependencies": [
       "NEX-PILOT-003"
     ],
@@ -116,7 +116,7 @@
     ],
     "target_branch": "ai-upgrade/phase-0-foundation",
     "mode": "draft",
-    "status": "READY",
+    "status": "BACKLOG",
     "dependencies": [
       "NEX-PILOT-001"
     ],
