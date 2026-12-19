@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 import App from "./App";
 import AdminDashboard from "./admin/AdminDashboard";
 import InfoPage from "./InfoPage";
+import AgentCommandCentre from "./admin/AgentCommandCentre";
 import "./styles/index.css";
 import "./styles/commerce-theme.css";
 import "./styles/marketplace-final.css";
@@ -24,12 +25,13 @@ function bootstrapApplication(): void {
   const root = createRoot(rootElement);
   const currentPath = window.location.pathname;
   const isAdminRoute = currentPath === "/admin" || currentPath === "/admin/";
+  const isAgentCentreRoute = currentPath === "/agent-command-centre" || currentPath === "/agent-command-centre/";
   const normalizedPath = currentPath.endsWith("/") ? currentPath.slice(0, -1) : currentPath;
-  const isInfoRoute = normalizedPath !== "" && !isAdminRoute;
+  const isInfoRoute = normalizedPath !== "" && !isAdminRoute && !isAgentCentreRoute;
 
   root.render(
     <StrictMode>
-      {isAdminRoute ? <AdminDashboard /> : isInfoRoute ? <InfoPage /> : <App />}
+      {isAgentCentreRoute ? <AgentCommandCentre /> : isAdminRoute ? <AdminDashboard /> : isInfoRoute ? <InfoPage /> : <App />}
     </StrictMode>
   );
 }
