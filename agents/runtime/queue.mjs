@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { validateTaskRecord, transitionTask } from "./queue-core.mjs";
+import { validateTaskRecord, transitionTask, dependenciesSatisfied } from "./queue-core.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const roster = JSON.parse(fs.readFileSync(path.join(root, "agents/roster.json"), "utf8"));
@@ -58,7 +58,9 @@ if (command === "seed") {
   const tasks = readTasks(), task = tasks.find((t) => t.id === id);
   if (!task) { console.error("Task not found."); process.exitCode = 1; }
   else {
-    try { const updated = transitionTask(task, status.toUpperCase(), actor, agents); Object.assign(task, updated); const note = noteParts.join(" "); if (note) task.last_note = note; writeTasks(tasks); audit({ action: "TRANSITION", task_id: id, actor, status: task.status, note }); console.log(id + " -> " + task.status); }
+    try {
+      if (status.toUpperCase() === "READY" && !dependenciesSatisfied(task, tasks)) throw new Error("Dependencies are not complete; task remains blocked in BACKLOG.");
+      const updated = transitionTask(task, status.toUpperCase(), actor, agents); Object.assign(task, updated); const note = noteParts.join(" "); if (note) task.last_note = note; writeTasks(tasks); audit({ action: "TRANSITION", task_id: id, actor, status: task.status, note }); console.log(id + " -> " + task.status); }
     catch (e) { console.error(e.message); process.exitCode = 1; }
   }
 } else { usage(); process.exitCode = command ? 2 : 0; }
