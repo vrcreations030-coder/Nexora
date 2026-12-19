@@ -24,6 +24,8 @@ jobs:
           node agents/runtime/guard.mjs list
           node agents/runtime/guard.mjs validate agents/runtime/examples/pilot-task.json
           node --test agents/runtime/tests/*.test.mjs
+          node agents/runtime/queue.mjs seed
+          node agents/runtime/queue.mjs list
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
