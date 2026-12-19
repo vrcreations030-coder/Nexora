@@ -4,6 +4,7 @@
 - 30 specialist roles and six departments in `agents/roster.json`.
 - Operating charter and permission boundaries in `agents/OPERATING_CHARTER.md`.
 - Policy guard for task envelopes.
+- A per-agent capability allowlist and hard-deny policy for production, secrets and external actions.
 - Local task queue CLI with role-aware claims, status transitions and append-only JSONL audit events.
 - Five initial pilot tasks for Kittu, Kanistha, Rishabh, Ashish and Aditya.
 - Automated tests for task ownership, reviewer separation, transition rules and blocked production actions.
@@ -13,6 +14,8 @@
 npm run agents:list
 npm run agents:validate
 npm run agents:test
+node agents/runtime/policy.mjs AG21 security.review
+node agents/runtime/policy.mjs AG11 merchant.research # expected DENY
 npm run agents:seed
 npm run agents:queue
 node agents/runtime/queue.mjs claim NEX-PILOT-001 AG01
