@@ -19,6 +19,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+      - name: Verify NEXORA agent roster and pilot task policy
+        run: |
+          node agents/runtime/guard.mjs list
+          node agents/runtime/guard.mjs validate agents/runtime/examples/pilot-task.json
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
