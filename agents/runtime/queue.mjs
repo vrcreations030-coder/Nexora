@@ -50,6 +50,7 @@ if (command === "seed") {
   const tasks = readTasks(), task = tasks.find((t) => t.id === id);
   if (!task) { console.error("Task not found."); process.exitCode = 1; }
   else if (task.agent_id !== actor) { console.error("Only the assigned agent can claim this task."); process.exitCode = 1; }
+  else if (!dependenciesSatisfied(task, tasks)) { console.error("Dependencies are not complete; task cannot be claimed."); process.exitCode = 1; }
   else {
     try { const updated = transitionTask(task, "IN_PROGRESS", actor, agents); Object.assign(task, updated, { claimed_by: actor }); writeTasks(tasks); audit({ action: "CLAIM", task_id: id, actor }); console.log("Claimed " + id + " for " + agents.get(actor).name); }
     catch (e) { console.error(e.message); process.exitCode = 1; }
@@ -59,7 +60,7 @@ if (command === "seed") {
   if (!task) { console.error("Task not found."); process.exitCode = 1; }
   else {
     try {
-      if (status.toUpperCase() === "READY" && !dependenciesSatisfied(task, tasks)) throw new Error("Dependencies are not complete; task remains blocked in BACKLOG.");
+      if (["READY", "IN_PROGRESS"].includes(status.toUpperCase()) && !dependenciesSatisfied(task, tasks)) throw new Error("Dependencies are not complete; task cannot be started or requeued.");
       const updated = transitionTask(task, status.toUpperCase(), actor, agents); Object.assign(task, updated); const note = noteParts.join(" "); if (note) task.last_note = note; writeTasks(tasks); audit({ action: "TRANSITION", task_id: id, actor, status: task.status, note }); console.log(id + " -> " + task.status); }
     catch (e) { console.error(e.message); process.exitCode = 1; }
   }
