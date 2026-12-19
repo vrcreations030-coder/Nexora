@@ -9,7 +9,8 @@
 - A per-agent capability allowlist and hard-deny policy for production, secrets and external actions.
 - Local task queue CLI with role-aware claims, status transitions and append-only JSONL audit events.
 - Five initial pilot tasks for Kittu, Kanistha, Rishabh, Ashish and Aditya.
-- Automated tests for task ownership, reviewer separation, transition rules and blocked production actions.
+- Automated tests for task ownership, reviewer separation, transition rules, provider configuration and blocked production actions.
+- Provider-neutral text-only model adapter and draft runner (requires an owner-configured compatible endpoint).
 
 ## Commands (Node.js 22+, no third-party package)
 ```bash
