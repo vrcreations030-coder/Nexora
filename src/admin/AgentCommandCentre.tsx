@@ -3,7 +3,7 @@ import { Activity, ArrowLeft, Bot, CheckCircle2, ChevronRight, CircleAlert, Cloc
 import "./agent-command-centre.css";
 
 type Agent = { id: string; name: string; role: string; team: string; lead: string };
-const agents: Agent[] = [
+const agentRows: Array<[string, string, string, string, string]> = [
   ["AG01","Kittu","Chief of Staff / Orchestrator","Executive Office & Coordination","Kittu"],
   ["AG02","Kanistha Chaudhary","Operations & Delivery Manager","Executive Office & Coordination","Kittu"],
   ["AG03","Bhoopendra Patel","Product Strategy Lead","Executive Office & Coordination","Kittu"],
@@ -34,7 +34,8 @@ const agents: Agent[] = [
   ["AG28","Diya Sharma","Customer Experience Analyst","Growth, Revenue & Customer Experience","Kanistha Chaudhary"],
   ["AG29","Rahul Mishra","Revenue & Analytics Analyst","Growth, Revenue & Customer Experience","Kanistha Chaudhary"],
   ["AG30","Pooja Verma","Partnerships & Growth Researcher","Growth, Revenue & Customer Experience","Kanistha Chaudhary"]
-].map(([id,name,role,team,lead]) => ({id,name,role,team,lead}));
+ ];
+const agents: Agent[] = agentRows.map(([id,name,role,team,lead]) => ({id,name,role,team,lead}));
 const teams = ["Executive Office & Coordination","Product Data & Merchant Intelligence","Engineering & Platform","AI Research & Automation","Security, Quality & Reliability","Growth, Revenue & Customer Experience"];
 export default function AgentCommandCentre() {
   const [selectedTeam,setSelectedTeam] = useState("All departments");
