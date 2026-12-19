@@ -2,6 +2,8 @@
 
 ## Implemented foundation
 - 30 specialist roles and six departments in `agents/roster.json`.
+- 30 role-specific instruction templates in `agents/prompts/agent-instructions.json`.
+- Per-agent capability allowlists and global hard-deny rules in `agents/runtime/permissions.json`.
 - Operating charter and permission boundaries in `agents/OPERATING_CHARTER.md`.
 - Policy guard for task envelopes.
 - A per-agent capability allowlist and hard-deny policy for production, secrets and external actions.
