@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { validateTaskRecord, transitionTask, dependenciesSatisfied } from "./queue-core.mjs";
+import { validateTaskSet, transitionTask, dependenciesSatisfied } from "./queue-core.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const roster = JSON.parse(fs.readFileSync(path.join(root, "agents/roster.json"), "utf8"));
@@ -38,7 +38,7 @@ if (command === "seed") {
   if (fs.existsSync(stateFile)) { console.error("Queue already exists; refusing to overwrite."); process.exitCode = 1; }
   else {
     const tasks = JSON.parse(fs.readFileSync(seedFile, "utf8"));
-    const errors = tasks.flatMap((t) => validateTaskRecord(t, agents).map((e) => t.id + ": " + e));
+    const errors = validateTaskSet(tasks, agents);
     if (errors.length) { console.error(errors.join("\n")); process.exitCode = 1; }
     else { writeTasks(tasks); audit({ action: "QUEUE_SEEDED", count: tasks.length }); console.log("Seeded " + tasks.length + " pilot tasks in " + stateFile); }
   }
