@@ -1,10 +1,10 @@
-
 name: NEXORA Backend Build Check
 
 on:
   push:
     branches:
       - main
+      - "ai-upgrade/**"
     paths:
       - "worker/**"
       - ".github/workflows/backend.yml"
