@@ -24,6 +24,11 @@ export function validateTaskRecord(task, agents) {
   return errors;
 }
 
+export function dependenciesSatisfied(task, tasks) {
+  const dependencies = task.dependencies ?? [];
+  return dependencies.every((dependencyId) => tasks.some((candidate) => candidate.id === dependencyId && candidate.status === "DONE"));
+}
+
 export function transitionTask(task, nextStatus, actorId, agents) {
   if (!ALLOWED_STATUSES.includes(nextStatus)) throw new Error("Unknown status.");
   if (!agents.has(actorId)) throw new Error("Unknown actor.");
